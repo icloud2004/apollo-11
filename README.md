@@ -26,6 +26,10 @@ Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas
 
 ### Calidad y seguridad
 
+[GitHub Actions](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ejecuta `.github/workflows/ci.yml` en cada push y pull request. Usa Windows con Edge preinstalado y Node.js 24.21.0. Tras `npm ci`, comprueba ESLint y Prettier, valida los tipos y compila una sola vez. Playwright prueba esa compilación en los cuatro proyectos con dos trabajadores.
+
+Si falla una prueba, descarga `playwright-traces` desde la ejecución en Actions. Las trazas se conservan cinco días. Para reproducir la suite completa en local, ejecuta `npm run build` y luego `npx playwright test --workers=2` con los navegadores instalados.
+
 - `npm run lint`: ejecuta las reglas recomendadas de ESLint, TypeScript y Astro. Las advertencias hacen fallar la comprobación.
 - `npm run format:check`: comprueba el estilo sin escribir archivos. `npm run format` aplica Prettier, incluido el formato de los componentes Astro.
 - `npm run check`: valida los tipos. `npm audit` revisa las vulnerabilidades conocidas de las dependencias.
