@@ -5,6 +5,8 @@ export const en = {
     description: "Follow Apollo 11 from liftoff to splashdown. Explore the Saturn V, listen to the crew and see photographs from the first crewed Moon landing.",
     previewAlt: "The lunar module Eagle and Earth above the lunar horizon. Michael Collins, NASA.",
     chapters: "Chapters",
+    pauseSky: "Pause starfield",
+    resumeSky: "Resume starfield",
     close: "Close chapters",
     cover: "Cover",
     dates: "July 16–24, 1969",

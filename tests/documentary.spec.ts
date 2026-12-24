@@ -141,6 +141,15 @@ for (const lang of ['es', 'en']) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.mouse.move(250, 350, { steps: 5 });
       await expect.poll(async () => await snapshot() !== still).toBe(true);
+      await page.locator('#chapter-bar button').click();
+      const pause = page.locator('#sky-toggle');
+      await pause.click();
+      await expect(pause).toHaveAttribute('data-paused', '');
+      await expect.poll(async () => await snapshot() === still).toBe(true);
+      await page.mouse.move(80, 110, { steps: 5 });
+      expect(await snapshot() === still).toBe(true);
+      await pause.click();
+      await page.keyboard.press('Escape');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await expect.poll(async () => await snapshot() === still).toBe(true);
       await page.locator('#moonwalk').evaluate(el => el.scrollIntoView());

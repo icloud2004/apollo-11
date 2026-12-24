@@ -53,6 +53,24 @@ body {
   width: 100%;
   height: 100%;
 }
+#space::before, #space::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#space::before {
+  z-index: 1;
+  background: radial-gradient(ellipse 115% 58% at 40% 138%, #020407 85%, #234766 88%, #132a42 92%, transparent 100%);
+}
+#space::after {
+  background: linear-gradient(165deg, #153353, transparent 55%);
+}
+#space[data-scene="saturn"]::before { opacity: 1; }
+#space[data-scene="return"]::after { opacity: .75; }
+#space[data-scene="mission"]::after { opacity: .3; }
+#space[data-static]::before, #space[data-static]::after { transition: none; }
 
 .container {
   max-width: 90rem;

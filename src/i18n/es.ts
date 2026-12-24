@@ -3,6 +3,8 @@ export const es = {
     description: "Revive la misión Apollo 11 del despegue al amerizaje. Explora el Saturn V, escucha a la tripulación y descubre las fotos del primer alunizaje.",
     previewAlt: "El módulo lunar Eagle y la Tierra sobre el horizonte lunar. Michael Collins, NASA.",
     chapters: "Capítulos",
+    pauseSky: "Pausar el fondo estelar",
+    resumeSky: "Reanudar el fondo estelar",
     close: "Cerrar capítulos",
     cover: "Portada",
     dates: "16–24 de julio de 1969",

@@ -129,7 +129,15 @@ const parts = [
   .notes a { font-size: .875rem; }
   @media (max-width: 720px), (max-height: 480px) {
     .explorer { display: block; }
-    .diagram { height: 37svh; width: 100%; top: var(--bar); background: var(--space); z-index: 1; }
+    .diagram { height: 37svh; width: 100%; top: var(--bar); z-index: 1; }
+    .diagram::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(-1 * var(--gutter)) -1.5rem;
+      background: linear-gradient(#050505, #050a11 91%, transparent);
+      z-index: -1;
+      pointer-events: none;
+    }
     svg { height: 100%; width: 52%; }
     .diagram a { left: 16%; right: 10%; }
     .diagram a::before { margin-left: 24%; }
@@ -139,6 +147,7 @@ const parts = [
     .notes a { scroll-margin-top: 43svh; }
   }
   @media (max-height: 650px) {
+    .diagram::before { display: none; }
     .diagram { position: relative; height: 20rem; width: 100%; top: 0; }
     .explorer { display: block; }
     svg { height: 100%; width: 52%; }

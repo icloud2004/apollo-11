@@ -48,6 +48,9 @@ const number = (n: number) => String(n).padStart(2, '0');
     <button autofocus popovertarget="chapters" popovertargetaction="hide" aria-label={t.page.close}>×</button>
   </div>
   {chapters.map(([id, label], i) => <a href={`#${id}`} data-number={number(i + 1)}>{label}</a>)}
+  <button id="sky-toggle" hidden type="button" data-pause={t.page.pauseSky} data-resume={t.page.resumeSky}>
+    {t.page.pauseSky}
+  </button>
 </nav>
 
 <script>
@@ -181,6 +184,18 @@ const number = (n: number) => String(n).padStart(2, '0');
   #chapters::backdrop { background: color-mix(in srgb, var(--sky) 65%, transparent); }
   .chapter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
   #chapters button { font-size: 2rem; }
+  #chapters #sky-toggle {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    color: var(--secondary);
+    font: .94rem var(--body);
+    cursor: pointer;
+  }
+  #sky-toggle::before { content: 'Ⅱ'; margin-right: .7rem; color: var(--signal); }
+  #sky-toggle[data-paused]::before { content: '▷'; }
+  #chapters #sky-toggle:hover { color: var(--moon); }
   #chapters a {
     display: flex;
     min-height: 3.25rem;
