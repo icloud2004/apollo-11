@@ -18,6 +18,10 @@ Astro genera `/dust.webp` con Sharp durante la compilación. La textura conserva
 
 En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y bloque de texto al acercarse a la pantalla. Al activar el movimiento reducido se cancelan las observaciones y se restaura el texto original.
 
+### Prototipo de descenso
+
+`/eagle/` y `/en/eagle/` requieren WebGL 2. El modelo es una interpretación geométrica original del módulo lunar, sin escala histórica exacta. El descenso usa una gravedad constante de 1,62 m/s² (referencia: [NASA, Moon Facts](https://science.nasa.gov/moon/facts/)). El empuje, el combustible y los límites de aterrizaje son parámetros de juego. El contacto se aproxima con la altura de las patas en posición vertical sobre una superficie plana. Las rocas del fondo son decorativas.
+
 ### Ambientación opcional
 
 La pista [Ethereal Ambient Sound for Film, de Matio888](https://freesound.org/people/Matio888/sounds/797831/), se distribuye bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `public/audio/ambient.mp3` es una copia estéreo recodificada de 320 a 160 kb/s a 48 kHz. Acompaña el recorrido completo en bucle, incluidos la caminata y los créditos, con entrada gradual de tres segundos al 25 % de volumen.

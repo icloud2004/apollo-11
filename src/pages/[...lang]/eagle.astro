@@ -1,0 +1,215 @@
+---
+export function getStaticPaths() {
+  return [undefined, 'en'].map((lang) => ({ params: { lang } }));
+}
+const en = Astro.params.lang === 'en';
+const labels = en
+  ? ['Altitude', 'Vertical', 'Horizontal', 'Tilt', 'Fuel']
+  : ['Altitud', 'Vertical', 'Horizontal', 'Ángulo', 'Combustible'];
+---
+
+<html lang={en ? 'en' : 'es'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Eagle · Apollo 11</title>
+  </head>
+  <body>
+    <canvas aria-hidden="true"></canvas>
+    <header>
+      <a href={en ? '/en/' : '/'}>← Apollo 11</a>
+      <strong>EAGLE / LM-5</strong>
+      <button id="reset">{en ? 'Reset' : 'Reiniciar'}</button>
+    </header>
+    <dl>
+      {labels.map((label) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>—</dd>
+        </div>
+      ))}
+    </dl>
+    <section>
+      <h1 aria-live="polite">{en ? 'Land the Eagle' : 'Aterriza el Eagle'}</h1>
+      <p>
+        {en
+          ? 'Touch down between the markers. Hold ↑ to brake and use ← → to tilt.'
+          : 'Aterriza entre las marcas. Mantén ↑ para frenar y usa ← → para inclinarte.'}
+      </p>
+      <small>↕ ≤ 2 m/s · ↔ ≤ 1 m/s · ≤ 8°</small>
+      <button id="start" disabled>
+        {en ? 'Start descent' : 'Iniciar descenso'}
+      </button>
+    </section>
+    <footer>
+      {['←', '↑', '→'].map((symbol, i) => (
+        <button
+          aria-label={
+            (en
+              ? ['Tilt left', 'Thrust', 'Tilt right']
+              : ['Inclinar a la izquierda', 'Motor', 'Inclinar a la derecha'])[i]
+          }
+        >
+          {symbol}
+        </button>
+      ))}
+    </footer>
+    <script>
+      import { simulate } from '../../simulator/game';
+      simulate();
+    </script>
+  </body>
+</html>
+<style>
+  @import '@fontsource/ibm-plex-mono/latin-400.css';
+  @import '@fontsource-variable/space-grotesk/index.css';
+  body {
+    margin: 0;
+    background: #04060a;
+    color: #f2f0eb;
+    font:
+      14px 'IBM Plex Mono',
+      monospace;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  header,
+  dl,
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4vw;
+  }
+  header {
+    height: 54px;
+    border-bottom: 1px solid #ffffff33;
+  }
+  a,
+  button {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+  }
+  strong,
+  dt {
+    letter-spacing: 0.08em;
+    color: #ff865c;
+  }
+  button {
+    background: #070b10cc;
+    border: 1px solid #ffffff66;
+    padding: 10px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+  dl {
+    font-size: clamp(9px, 2vw, 13px);
+    margin: 12px 0;
+  }
+  dt {
+    letter-spacing: 0;
+  }
+  dd {
+    margin: 4px 0;
+    font-size: clamp(10px, 2.4vw, 20px);
+  }
+  section {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: min(90vw, 440px);
+    background: #060a10ed;
+    border-top: 1px solid #ff5722;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  h1 {
+    font:
+      600 clamp(22px, 4vw, 32px) 'Space Grotesk Variable',
+      sans-serif;
+    margin: 0;
+  }
+  p {
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+  #start {
+    display: block;
+    margin: 14px auto 0;
+    background: #ff692f;
+    color: black;
+    border: none;
+    padding: 13px 24px;
+  }
+  #start[hidden] {
+    display: none;
+  }
+  footer {
+    position: fixed;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 14px;
+  }
+  footer button {
+    width: clamp(62px, 16vw, 90px);
+    height: 58px;
+    font-size: 26px;
+  }
+  footer button.active {
+    background: #ff692f;
+    color: black;
+  }
+  body:has(section:not([hidden])) footer {
+    display: none;
+  }
+  @media (max-height: 550px) {
+    header {
+      height: 42px;
+    }
+    dl {
+      margin: 4px 0;
+      font-size: 10px;
+    }
+    dd {
+      font-size: 12px;
+    }
+    section {
+      left: 2%;
+      transform: none;
+      width: 40%;
+      font-size: 12px;
+      padding: 8px;
+    }
+    footer {
+      bottom: 1%;
+    }
+    footer button {
+      height: 46px;
+      padding: 2px;
+    }
+  }
+  @media (max-width: 420px) {
+    header {
+      font-size: 11px;
+    }
+    dl {
+      padding: 0 2vw;
+    }
+  }
+</style>

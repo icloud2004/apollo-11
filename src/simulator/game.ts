@@ -1,0 +1,239 @@
+import * as T from 'three';
+
+function eagle() {
+  const ship = new T.Group();
+  function part(geometry: T.BufferGeometry, color: number, x: number, y: number, z: number) {
+    const obj = new T.Mesh(
+      geometry,
+      new T.MeshStandardMaterial({ color, flatShading: true, metalness: 0.34, roughness: 0.58 }),
+    );
+    obj.position.set(x, y, z);
+    ship.add(obj);
+    return obj;
+  }
+  const gold = 0xd89a38,
+    silver = 0xc3c5c6,
+    black = 0x20232a;
+  function rod(x: number, y: number, u: number, v: number, z: number, r = 0.045) {
+    const bar = part(
+      new T.CylinderGeometry(r, r, Math.hypot(u - x, v - y), 8),
+      silver,
+      (x + u) / 2,
+      (y + v) / 2,
+      z,
+    );
+    bar.rotation.z = Math.atan2(x - u, v - y);
+  }
+  part(new T.CylinderGeometry(2, 2, 1.36, 8), gold, 0, -0.48, 0).rotation.y = Math.PI / 8;
+  part(new T.CylinderGeometry(0.32, 0.68, 0.86, 12), black, 0, -1.55, 0);
+  part(new T.CylinderGeometry(1.06, 1.55, 1.96, 8), silver, 0, 1.2, 0);
+  part(new T.CylinderGeometry(1, 1, 1.5, 8), 0x83888b, 0, 1.25, 0.94).rotation.x = Math.PI / 2;
+  part(new T.BoxGeometry(0.82, 0.72, 0.14), black, 0, 0.85, 1.73);
+  for (const s of [-1, 1]) {
+    part(new T.BoxGeometry(0.56, 0.42, 0.12), 0x101a25, s * 0.48, 1.62, 1.73).rotation.z = s * 0.32;
+    part(new T.SphereGeometry(0.63, 10, 8), black, s * 1.35, 1, 0);
+    part(new T.BoxGeometry(0.52, 0.38, 0.5), gold, s * 1.88, 0.66, 0);
+    for (const d of [-1, 1]) {
+      rod(s * 1.5, 0, s * 3, -2.6, d, 0.09);
+      rod(s * 1.32, -1, s * 2.66, -2, d);
+      part(new T.CylinderGeometry(0.18, 0.39, 0.14, 10), gold, s * 3, -2.63, d);
+    }
+    rod(s * 0.43, 0.24, s * 0.43, -2.48, 2);
+    rod(s * 1.15, 0.18, s * 1.15, -1.16, 1.74);
+  }
+  for (let i = 0; i < 9; i++) rod(-0.43, -0.1 - i * 0.28, 0.43, -0.1 - i * 0.28, 2, 0.025);
+  rod(0.53, 2, 0.53, 3, 0);
+  part(new T.CylinderGeometry(0.44, 0.09, 0.26, 16), silver, 0.53, 2.93, 0).rotation.z = -0.78;
+  const flame = part(new T.ConeGeometry(0.48, 2, 12), 0xff8b36, 0, -2.94, 0);
+  flame.rotation.z = Math.PI;
+  flame.material.emissive.setHex(0xff6922);
+  return { ship, flame };
+}
+
+export function simulate() {
+  const en = document.documentElement.lang === 'en';
+  const panel = document.querySelector('section')!;
+  const title = document.querySelector('h1')!;
+  const start = document.querySelector<HTMLButtonElement>('#start')!;
+  const stats = document.querySelectorAll('dd');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('footer button'));
+  const canvas = document.querySelector('canvas')!;
+  const gl = canvas.getContext('webgl2');
+  if (!gl) {
+    title.textContent = en ? 'WebGL 2 required' : 'Se necesita WebGL 2';
+    start.hidden = true;
+    return;
+  }
+  const renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  const scene = new T.Scene();
+  scene.background = new T.Color(0x04060a);
+  const camera = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 200);
+  camera.position.z = 60;
+  const sun = new T.DirectionalLight(0xfff3df, 3.4);
+  sun.position.set(-6, 8, 5);
+  const { ship, flame } = eagle();
+  scene.add(ship, sun, new T.HemisphereLight(0xe1ecff, 0x756351, 1.45));
+  const stars = new T.BufferGeometry();
+  stars.setAttribute(
+    'position',
+    new T.Float32BufferAttribute(
+      Array.from({ length: 1600 }, () => [(Math.random() - 0.5) * 180, Math.random() * 90, -45]).flat(),
+      3,
+    ),
+  );
+  scene.add(new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 })));
+  const ground = new T.Mesh(
+    new T.BoxGeometry(240, 12, 10),
+    new T.MeshStandardMaterial({ color: 0x545457 }),
+  );
+  ground.position.y = -6;
+  scene.add(ground);
+  for (let i = 0; i < 100; i++) {
+    const rock = new T.Mesh(
+      new T.DodecahedronGeometry(1),
+      new T.MeshStandardMaterial({ color: 0x77777a, flatShading: true }),
+    );
+    rock.position.set(i - 50, 0, -12);
+    rock.scale.set(3, 1 + Math.random() * 3, 2);
+    scene.add(rock);
+  }
+  for (const x of [-7, 7]) {
+    const marker = new T.Mesh(
+      new T.BoxGeometry(0.22, 1.4, 0.2),
+      new T.MeshBasicMaterial({ color: 0xff642c }),
+    );
+    marker.position.set(x, 0.7, 3);
+    scene.add(marker);
+  }
+  const strip = new T.Mesh(
+    new T.BoxGeometry(14, 0.14, 0.1),
+    new T.MeshBasicMaterial({ color: 0xff642c }),
+  );
+  strip.position.z = 3;
+  scene.add(strip);
+  const held = new Set<string>();
+  const keys = ['ArrowLeft', 'ArrowUp', 'ArrowRight'];
+  let x = 0,
+    y = 0,
+    vx = 0,
+    vy = 0,
+    angle = 0,
+    fuel = 100,
+    running = false,
+    last = 0,
+    frame = 0;
+  function render() {
+    const height = innerHeight,
+      width = innerWidth;
+    const intro = !running && y > 0;
+    const top = Math.min(0.32, 120 / height);
+    const bottom = Math.min(0.23, 94 / height);
+    const span = intro
+      ? Math.max(18, (17 * height) / width)
+      : Math.max(21, (y + 7) / (1 - top - bottom), ((17 + Math.abs(x) * 2) * height) / width);
+    camera.left = (-span * width) / height / 2;
+    camera.right = -camera.left;
+    camera.top = span / 2;
+    camera.bottom = -span / 2;
+    camera.position.y = intro ? y + 2.7 - span * (height <= 550 ? -0.1 : 0.14) : span * (0.5 - bottom);
+    camera.position.x = intro && height <= 550 ? camera.left * 0.42 : 0;
+    camera.updateProjectionMatrix();
+    ship.position.set(x, y + 2.7, 0);
+    ship.rotation.set(0.08, 0.14, -angle, 'ZXY');
+    renderer.render(scene, camera);
+    [
+      `${y.toFixed(1)} m`,
+      `${vy.toFixed(1)} m/s`,
+      `${vx.toFixed(1)} m/s`,
+      `${Math.round((angle * 180) / Math.PI)}°`,
+      `${Math.ceil(fuel)}%`,
+    ].forEach((value, i) => (stats[i].textContent = value));
+  }
+  function clear() {
+    held.clear();
+    buttons.forEach((b) => b.classList.remove('active'));
+    flame.visible = false;
+  }
+  function reset(play: boolean) {
+    cancelAnimationFrame(frame);
+    clear();
+    x = 0;
+    y = 38;
+    vx = 0;
+    vy = -1;
+    angle = 0;
+    fuel = 100;
+    running = play;
+    panel.hidden = play;
+    title.textContent = en ? 'Land the Eagle' : 'Aterriza el Eagle';
+    last = performance.now();
+    render();
+    if (play) frame = requestAnimationFrame(step);
+  }
+  function step(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const direction = Number(held.has(keys[2])) - Number(held.has(keys[0]));
+    angle += (direction * 0.48 - angle) * (1 - Math.exp(-5 * dt));
+    flame.visible = held.has(keys[1]) && fuel > 0;
+    const thrust = flame.visible ? 4 : 0;
+    fuel = Math.max(0, fuel - thrust * dt);
+    vx += Math.sin(angle) * thrust * dt;
+    vy += (Math.cos(angle) * thrust - 1.62) * dt;
+    x += vx * dt;
+    y = Math.max(0, y + vy * dt);
+    if (y === 0 || Math.abs(x) > 20 || y > 65) {
+      running = false;
+      clear();
+      const reason =
+        y > 0
+          ? ['Fuera de trayectoria', 'Off course']
+          : Math.abs(x) > 4
+            ? ['Fuera de la zona', 'Outside landing zone']
+            : Math.abs(vy) > 2
+              ? ['Descenso demasiado rápido', 'Descent too fast']
+              : Math.abs(vx) > 1
+                ? ['Exceso de velocidad lateral', 'Too much lateral speed']
+                : Math.abs(angle) > (8 * Math.PI) / 180
+                  ? ['Inclinación excesiva', 'Too much tilt']
+                  : ['El Eagle ha aterrizado', 'The Eagle has landed'];
+      title.textContent = reason[Number(en)];
+      panel.hidden = false;
+      start.textContent = en ? 'Fly again' : 'Volver a volar';
+      start.focus();
+    } else frame = requestAnimationFrame(step);
+    render();
+  }
+  function press(i: number, on: boolean) {
+    if (!running || i < 0) return;
+    if (on) held.add(keys[i]);
+    else held.delete(keys[i]);
+    buttons[i].classList.toggle('active', on);
+  }
+  buttons.forEach((button, i) => {
+    button.onpointerdown = (e) => {
+      button.setPointerCapture(e.pointerId);
+      press(i, true);
+    };
+    button.onlostpointercapture = () => press(i, false);
+  });
+  window.onkeydown = (e) => {
+    if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) reset(true);
+    if (keys.includes(e.key)) {
+      e.preventDefault();
+      press(keys.indexOf(e.key), true);
+    }
+  };
+  window.onkeyup = (e) => press(keys.indexOf(e.key), false);
+  window.onblur = clear;
+  window.onresize = () => {
+    renderer.setSize(innerWidth, innerHeight, false);
+    render();
+  };
+  start.disabled = false;
+  start.onclick = () => reset(true);
+  document.querySelector<HTMLButtonElement>('#reset')!.onclick = () => reset(true);
+  renderer.setSize(innerWidth, innerHeight, false);
+  reset(false);
+}

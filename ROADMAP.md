@@ -26,4 +26,6 @@
 - [x] Integrar la pista continua de Matio888 con pausa automática durante los vídeos.
 - [x] Adoptar la Luna 3D con respaldo fotográfico y simplificar los enlaces secundarios.
 - [x] Refinar la iluminación y el movimiento de la Luna y animar el indicador de sonido.
+- [x] Prototipo independiente de descenso del Eagle con controles táctiles y de teclado.
+- [ ] Revisar modelo, escenario y dificultad antes de integrar el simulador.
 - [ ] Desplegar en Vercel y comprobar el dominio público.
