@@ -1,11 +1,10 @@
+import sharp from 'sharp';
+
 // Generar una sola textura pequeña. Sus cinco escalas de ruido comparten
 // una franja curva para que las nubes tengan contorno y zonas de sombra.
-export function createDust() {
-  const texture = document.createElement('canvas');
-  texture.width = 384;
-  texture.height = 216;
-  const ctx = texture.getContext('2d')!;
-  const pixels = ctx.createImageData(texture.width, texture.height);
+export async function GET() {
+  const texture = { width: 384, height: 216, channels: 4 } as const;
+  const pixels = new Uint8ClampedArray(texture.width * texture.height * texture.channels);
   let seed = 1969;
   const values = Float32Array.from(
     { length: 65536 },
@@ -31,12 +30,14 @@ export function createDust() {
       for (let f = 1; f <= 16; f *= 2) density += (noise(u * 13 * f, v * 9 * f) - 0.5) / Math.sqrt(f);
       const opacity = Math.exp(-distance * distance * 25) * Math.max(0, 0.55 + density);
       const i = (y * texture.width + x) * 4;
-      pixels.data[i] = 92;
-      pixels.data[i + 1] = 129;
-      pixels.data[i + 2] = 166;
-      pixels.data[i + 3] = opacity * 44;
+      pixels[i] = 92;
+      pixels[i + 1] = 129;
+      pixels[i + 2] = 166;
+      pixels[i + 3] = opacity * 44;
     }
   }
-  ctx.putImageData(pixels, 0, 0);
-  return texture;
+  const image = await sharp(Buffer.from(pixels.buffer), { raw: texture })
+    .webp({ lossless: true })
+    .toBuffer();
+  return new Response(new Uint8Array(image), { headers: { 'Content-Type': 'image/webp' } });
 }

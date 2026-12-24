@@ -22,4 +22,5 @@
 - [x] 16.4 · Ampliar la información de la galería.
 - [x] 16.5 · Refinar las transiciones entre capítulos.
 - [x] 16.6 · Completar el pie de página y los créditos.
+- [x] Optimizar la carga móvil del cielo y las transiciones de capítulos.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

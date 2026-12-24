@@ -1,5 +1,4 @@
 import { gsap } from 'gsap';
-import { createDust } from './dust';
 
 // Opacidad del cielo y de sus estrellas, por separado.
 const scenes: Record<string, [number, number]> = {
@@ -22,7 +21,10 @@ export function createSky() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.querySelector<HTMLButtonElement>('#sky-toggle')!;
   if (!ctx) return () => {};
-  const dust = createDust();
+  const dust = new Image();
+  dust.fetchPriority = 'low';
+  dust.onload = schedule;
+  dust.src = '/dust.webp';
   const layers = [1, 0.52, 0.16].map((depth) => ({ depth, x: 0, y: 0 }));
   const stars: {
     x: number;
@@ -70,13 +72,14 @@ export function createSky() {
     }
     ctx.clearRect(0, 0, width, height);
     ctx.globalAlpha = chapter === 'journey' ? 0.95 : 0.68;
-    ctx.drawImage(
-      dust,
-      -40 + 20 * Math.sin(time * 0.043) - layers[2].x * 14,
-      -35 + 15 * Math.sin(time * 0.032) - layers[2].y * 10,
-      width + 80,
-      height + 70,
-    );
+    if (dust.naturalWidth)
+      ctx.drawImage(
+        dust,
+        -40 + 20 * Math.sin(time * 0.043) - layers[2].x * 14,
+        -35 + 15 * Math.sin(time * 0.032) - layers[2].y * 10,
+        width + 80,
+        height + 70,
+      );
     const px = ((layers[0].x + 1) * width) / 2;
     const py = ((layers[0].y + 1) * height) / 2;
     if (proximity > 0.002) {

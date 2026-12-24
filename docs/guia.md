@@ -12,6 +12,12 @@
 
 El SVG del Saturn V es una ilustración original con proporciones aproximadas. Referencia: [What Was the Saturn V? (NASA)](https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/).
 
+### Carga de las animaciones
+
+Astro genera `/dust.webp` con Sharp durante la compilación. La textura conserva la semilla y los cinco niveles de ruido del polvo estelar. El navegador la solicita con prioridad baja y Canvas la mueve junto con las estrellas. Si la imagen tarda en llegar, las estrellas se dibujan igualmente.
+
+En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y bloque de texto al acercarse a la pantalla. Al activar el movimiento reducido se cancelan las observaciones y se restaura el texto original.
+
 ### Fichas de vuelo
 
 La [reseña de Apollo 11 de la NASA](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) confirma las edades y el único vuelo previo de cada astronauta. El tiempo acumulado antes del Apollo 11 corresponde a [Gemini VIII](https://www.nasa.gov/mission/gemini-viii/), [Gemini XII](https://www.nasa.gov/mission/gemini-xii/) y [Gemini X](https://www.nasa.gov/mission/gemini-x/), redondeado al minuto.
