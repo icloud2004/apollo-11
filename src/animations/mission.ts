@@ -8,6 +8,13 @@ import { trackStages, revealStages } from './saturn';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
+// ScrollTrigger mide desde el inicio del documento y después restaura la posición.
+// WebKit puede animar ese salto al cambiar la preferencia de movimiento.
+const beginMeasure = () => document.documentElement.setAttribute('data-measuring', '');
+const endMeasure = () => document.documentElement.removeAttribute('data-measuring');
+ScrollTrigger.addEventListener('refreshInit', beginMeasure);
+ScrollTrigger.addEventListener('refresh', endMeasure);
+
 // GSAP revierte los estilos y elimina los disparadores si cambia la preferencia.
 const media = gsap.matchMedia();
 media.add('(prefers-reduced-motion: no-preference) and (min-height: 531px)', animateJourney);
@@ -53,4 +60,11 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
   });
 });
 
-if (import.meta.hot) import.meta.hot.dispose(() => media.revert());
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    media.revert();
+    ScrollTrigger.removeEventListener('refreshInit', beginMeasure);
+    ScrollTrigger.removeEventListener('refresh', endMeasure);
+    endMeasure();
+  });
+}
