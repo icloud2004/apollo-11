@@ -8,7 +8,7 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 
 ## Estilo e interacción
 
-Entre el alunizaje y la caminata, una captura del Eagle acompaña dos opciones: pilotar el módulo o seguir leyendo. La invitación forma parte del capítulo del alunizaje. El lienzo del juego aparece con un fundido de 450 ms que se omite con movimiento reducido.
+Entre el alunizaje y la caminata, una captura del Eagle acompaña dos opciones: pilotar el módulo o seguir leyendo. La invitación forma parte del capítulo del alunizaje. El símbolo orbital enmarca una abertura transparente al cambiar de página. La órbita naranja invierte el sentido al volver. Las cinco barras del sonido reaccionan a la mezcla del juego. Con movimiento reducido se omite la transición y las barras permanecen estáticas.
 
 La cámara del Eagle sigue la velocidad vertical con inercia y conserva en pantalla las dos marcas de aterrizaje. La luz de la tobera, los propulsores laterales y el polvo muestran el efecto de los controles. Con movimiento reducido se omiten las vibraciones, las partículas y la secuencia de contacto.
 

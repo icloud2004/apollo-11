@@ -12,6 +12,7 @@ for (const path of ['/', '/en/']) {
     expect(requests.has('/lunar/blue-marble.webp')).toBe(false);
     await pilot.press('Enter');
     await page.waitForURL(`**${path}eagle/#documentary`);
+    await expect(page.locator('#orbit-transition')).toBeHidden();
     await page.locator('#back').click();
     await page.waitForURL(`**${path}#simulator`);
     await expect(pilot).toBeFocused();
@@ -30,6 +31,7 @@ test('el vuelo respeta el sonido guardado sin descargar la música del menú', a
   await page.goto('/eagle/');
   test.skip((await page.locator('body').getAttribute('data-phase')) === 'error', 'Sin WebGL');
   const sound = page.getByRole('button', { name: 'Sonido' });
+  await expect(sound.locator('[data-height]')).toHaveCount(5);
   if (!(await page.evaluate(() => Boolean(window.AudioContext)))) {
     await expect(sound).toBeDisabled();
     await expect(sound).toHaveAttribute('aria-pressed', 'false');

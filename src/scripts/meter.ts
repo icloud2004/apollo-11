@@ -1,11 +1,12 @@
 // El analizador lee la pista existente. El sonido conserva su salida directa.
-export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
-  const bars = Array.from(toggle.querySelectorAll('path'));
+export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement, mix?: GainNode) {
+  const bars = Array.from(toggle.querySelectorAll<SVGPathElement>('path[data-height]'));
   const heights = bars.map((bar) => Number(bar.dataset.height));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const bins = new Uint8Array(512);
   const bands = [1, 3, 6, 13, 32, 90];
-  let context: AudioContext | undefined;
+  let context: AudioContext | undefined = mix?.context as AudioContext | undefined;
+  let effects = false;
   let analyser: AnalyserNode | undefined;
   let frame = 0;
   let last = 0;
@@ -25,7 +26,7 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
   }
 
   function draw(now: number) {
-    if (!analyser || reduced.matches || audio.paused || document.hidden) return reset();
+    if (!analyser || reduced.matches || (audio.paused && !effects) || document.hidden) return reset();
     frame = requestAnimationFrame(draw);
     if (now - last < 65) return;
     last = now;
@@ -47,7 +48,7 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
 
   function start() {
     reset();
-    if (reduced.matches || audio.paused) return;
+    if (reduced.matches || (audio.paused && !effects) || document.hidden) return;
     if (!window.AudioContext) return indicatePlayback();
     try {
       context ??= new AudioContext();
@@ -58,8 +59,8 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
         meter.smoothingTimeConstant = 0.65;
         meter.maxDecibels = -24;
         const source = context.createMediaElementSource(audio);
-        source.connect(context.destination);
-        source.connect(meter);
+        source.connect(mix ?? context.destination);
+        (mix ?? source).connect(meter);
         analyser = meter;
       }
       frame = requestAnimationFrame(draw);
@@ -68,7 +69,7 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
     }
   }
   toggle.addEventListener('click', () => {
-    if (reduced.matches || !audio.paused || !window.AudioContext) return;
+    if (mix || reduced.matches || !audio.paused || !window.AudioContext) return;
     try {
       context ??= new AudioContext();
       void context.resume().then(start).catch(reset);
@@ -77,7 +78,15 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
     }
   });
   audio.addEventListener('playing', start);
-  audio.addEventListener('waiting', reset);
-  audio.addEventListener('pause', reset);
+  const pause = () => {
+    if (!effects) reset();
+  };
+  audio.addEventListener('waiting', pause);
+  audio.addEventListener('pause', pause);
   reduced.addEventListener('change', start);
+  return (active: boolean) => {
+    if (effects === active) return;
+    effects = active;
+    start();
+  };
 }

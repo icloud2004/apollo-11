@@ -32,11 +32,6 @@ const en = Astro.props.language === 'en';
 </div>
 <script>
   const pilot = document.querySelector<HTMLAnchorElement>('#pilot')!;
-  pilot.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented)
-      return;
-    history.replaceState({ ...history.state, eagleTop: pilot.getBoundingClientRect().top }, '');
-  });
   function restorePilot() {
     const top = history.state?.eagleTop;
     if (typeof top !== 'number') return;

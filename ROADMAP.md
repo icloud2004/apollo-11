@@ -35,4 +35,5 @@
 - [x] Simplificar los instrumentos, incorporar avisos de Houston, animar el cielo y deformar el terreno al aterrizar.
 - [x] Auditar EAGLE en local: instrumentos, sonido opcional, reinicios y compatibilidad sin Web Audio.
 - [x] Integrar el simulador opcional en el documental.
+- [x] Compartir el ecualizador y animar el símbolo orbital al entrar y salir de EAGLE.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

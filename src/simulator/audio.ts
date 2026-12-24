@@ -1,4 +1,8 @@
+import { setupMeter } from '../scripts/meter';
+
 export function cockpit() {
+  let mix: GainNode | undefined;
+  let meter: ReturnType<typeof setupMeter> | undefined;
   const button = document.querySelector<HTMLButtonElement>('#sound')!;
   const caption = document.querySelector<HTMLElement>('#caption')!;
   const files = ['open', 'close', 'contact', 'thrust', 'landed'] as const;
@@ -33,10 +37,12 @@ export function cockpit() {
     source.loop = name === 'thrust';
     source.playbackRate.value = rate;
     gain.gain.value = volume;
-    source.connect(gain).connect(ctx.destination);
+    source.connect(gain).connect(mix ?? ctx.destination);
     active.add(source);
+    meter?.(true);
     source.onended = () => {
       if (active.delete(source) && name === 'landed') caption.hidden = true;
+      if (!active.size) meter?.(false);
     };
     source.start();
     if (name === 'landed') caption.hidden = false;
@@ -46,6 +52,7 @@ export function cockpit() {
     clearTimeout(timer);
     for (const source of active) source.stop();
     active.clear();
+    meter?.(false);
     engine = undefined;
     engineVolume = 0;
     ambient.pause();
@@ -64,6 +71,9 @@ export function cockpit() {
         return;
       }
       const context = ctx;
+      mix = context.createGain();
+      mix.connect(context.destination);
+      meter = setupMeter(ambient, button, mix);
       for (const file of files) {
         void fetch(`/audio/${file}.mp3`)
           .then((r) => r.arrayBuffer())

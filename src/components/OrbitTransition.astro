@@ -1,0 +1,116 @@
+---
+import OrbitMark from './OrbitMark.astro';
+---
+
+<div id="orbit-transition" aria-hidden="true" hidden>
+  <div class="aperture"></div>
+  <OrbitMark />
+</div>
+<script>
+  const layer = document.querySelector<HTMLElement>('#orbit-transition')!;
+  const mark = layer.querySelector('svg')!;
+  const aperture = layer.querySelector<HTMLElement>('.aperture')!;
+  const back = document.querySelector<HTMLAnchorElement>('#back');
+  const link = back ?? document.querySelector<HTMLAnchorElement>('#pilot')!;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const embedded = back && location.hash === '#documentary';
+  const origin = document.referrer && new URL(document.referrer);
+  const useHistory =
+    embedded &&
+    origin &&
+    origin.origin === location.origin &&
+    origin.pathname === back.pathname &&
+    history.length > 1;
+  if (embedded) back.hash = 'simulator';
+  let leaving = false;
+  function clear() {
+    layer.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+    layer.hidden = true;
+  }
+  async function animate(exit: boolean) {
+    if (!motion.matches || !layer.animate) return;
+    clear();
+    layer.hidden = false;
+    const duration = exit ? 620 : 780;
+    const options = {
+      duration,
+      fill: 'both' as const,
+      easing: 'cubic-bezier(.55,0,.22,1)',
+      direction: exit ? ('reverse' as const) : ('normal' as const),
+    };
+    const scale = Math.hypot(innerWidth, innerHeight) / (mark.getBoundingClientRect().width * 0.62);
+    const zoom = [{ transform: 'scale(1)', offset: 0.24 }, { transform: `scale(${scale})` }];
+    if (CSS.supports('mask-image', 'radial-gradient(black, transparent)')) {
+      aperture.animate(zoom, options);
+      mark.animate(zoom, options);
+    }
+    const orbit = mark.querySelector('ellipse')!;
+    orbit.animate([{ strokeDashoffset: '0' }, { strokeDashoffset: back ? '-112' : '112' }], options);
+    const fade = layer.animate([{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0 }], options);
+    await fade.finished.catch(() => {});
+    if (!exit && !leaving) clear();
+  }
+  link.addEventListener('click', async (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    if (leaving) return;
+    leaving = true;
+    if (!back)
+      history.replaceState({ ...history.state, eagleTop: link.getBoundingClientRect().top }, '');
+    await animate(true);
+    if (useHistory) history.back();
+    else location.assign(link.href);
+  });
+  function arrive() {
+    leaving = false;
+    if (embedded || typeof history.state?.eagleTop === 'number') void animate(false);
+  }
+  arrive();
+  window.addEventListener('pagehide', clear);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) arrive();
+  });
+</script>
+<style>
+  #orbit-transition:not([hidden]) {
+    --size: clamp(126px, 19vmin, 206px);
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    pointer-events: all;
+    background: rgba(1, 3, 7, 0.23);
+    color: #f2f0eb;
+  }
+  .aperture,
+  #orbit-transition :global(svg) {
+    grid-area: 1/1;
+    width: var(--size);
+    height: var(--size);
+  }
+  .aperture {
+    width: 100%;
+    height: 100%;
+    background: #030509;
+    mask-image: radial-gradient(
+      circle,
+      transparent calc(var(--size) * 0.3125 - 1px),
+      black calc(var(--size) * 0.3125)
+    );
+  }
+  #orbit-transition :global(svg) {
+    position: relative;
+    stroke-width: 0.65;
+    opacity: 0.92;
+  }
+  #orbit-transition :global(ellipse) {
+    stroke: var(--signal);
+    stroke-dasharray: 78 34;
+  }
+  #orbit-transition :global(circle:first-child) {
+    opacity: 0.76;
+  }
+</style>

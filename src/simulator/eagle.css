@@ -155,13 +155,9 @@ button {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  canvas {
-    animation: eagle-arrival 450ms ease-out;
-  }
-}
-@keyframes eagle-arrival {
-  from {
-    opacity: 0;
+  #sound path[data-height] {
+    transform-origin: center;
+    transition: transform 110ms linear;
   }
 }
 #reset {
