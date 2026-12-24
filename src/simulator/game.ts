@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { starfield } from './sky';
+import { houston } from './radio';
 import { landscape } from './landscape';
 import { flightEffects } from './flight';
 
@@ -119,7 +121,7 @@ export function simulate() {
   const record = panel.querySelector('b')!;
   const message = panel.querySelector('p')!;
   const instructions = message.textContent;
-  const status = document.querySelector('strong')!;
+  const transmit = houston(en);
   const levels = [
     { offset: 0, drift: 0, margin: 4, burn: 1 },
     { offset: -4, drift: 0.85, margin: 2.5, burn: 2.6 },
@@ -174,16 +176,7 @@ export function simulate() {
   const rim = new T.DirectionalLight(0xc6dcff, 2.8);
   rim.position.set(5, 3, -6);
   scene.add(ship, sun, rim, new T.HemisphereLight(0xe1ecff, 0x756351, 0.92));
-  const stars = new T.BufferGeometry();
-  stars.setAttribute(
-    'position',
-    new T.Float32BufferAttribute(
-      Array.from({ length: 1600 }, () => [(Math.random() - 0.5) * 180, Math.random() * 90, -45]).flat(),
-      3,
-    ),
-  );
-  const sky = new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 }));
-  scene.add(sky);
+  starfield(scene, camera);
   const updateLandscape = landscape(scene, canvas.dataset.earth!, () => renderer.render(scene, camera));
   const markers = new T.Group();
   scene.add(markers);
@@ -253,23 +246,9 @@ export function simulate() {
       : span * (0.5 - bottom) + visual.offset;
     camera.position.x = intro ? x + (portrait ? 0 : camera.left * 0.46) : visual.pan;
     markers.visible = !intro;
-    sky.scale.setScalar(span / 85);
-    sky.position.set(camera.position.x * 0.96, camera.position.y - span * 0.46, -45 + 45 * sky.scale.z);
     camera.updateProjectionMatrix();
     if (intro) ship.rotation.set(0.08, 0.34, -angle, 'ZXY');
-    updateLandscape(
-      camera,
-      intro,
-      x,
-      y,
-      visual.power,
-      last,
-      portrait,
-      document.body.dataset.phase === 'landed',
-      intro && !ready,
-      contact,
-      impact,
-    );
+    updateLandscape(camera, intro, x, y, visual.power, last, portrait, intro && !ready, contact, impact);
     renderer.render(scene, camera);
     [
       `${y.toFixed(1)} m`,
@@ -282,30 +261,41 @@ export function simulate() {
     const sideways = Math.abs(vx) > 1;
     const tilted = Math.abs(angle) > (8 * Math.PI) / 180;
     const outside = Math.abs(x) > level.margin;
-    const fills = [y / 65, Math.abs(vy) / 6, Math.abs(vx) / 3, Math.abs(angle) / 0.48, fuel / 100];
+    stats[4].parentElement!.style.setProperty('--fill', String(fuel / 100));
     [false, fast, sideways, tilted, fuel < 20].forEach((danger, i) => {
       stats[i].classList.toggle('danger', danger);
-      stats[i].parentElement!.style.setProperty('--fill', String(Math.min(1, fills[i])));
     });
     const brake =
       vy < -2 && y < (vy * vy - 4) / (2 * (thrustPower * Math.cos(angle) - 1.62)) + Math.abs(vy) * 0.85;
     const warning =
-      fuel === 0
-        ? ['SIN COMBUSTIBLE', 'NO FUEL']
-        : brake
-          ? ['FRENA ↑', 'BRAKE ↑']
-          : y < 12 && tilted
-            ? ['NIVELA', 'LEVEL OUT']
-            : y < 12 && sideways
-              ? ['DERIVA', 'DRIFT']
-              : outside
-                ? ['FUERA DE ZONA', 'OFF TARGET']
-                : fuel < 20
-                  ? ['RESERVA', 'LOW FUEL']
-                  : null;
-    const label = running && warning ? warning[Number(en)] : 'EAGLE / LM-5';
-    status.classList.toggle('warning', !!warning && running);
-    if (status.textContent !== label) status.textContent = label;
+      contact >= 0
+        ? impact
+          ? 'impact'
+          : 'landed'
+        : !running
+          ? null
+          : fuel === 0
+            ? 'empty'
+            : brake
+              ? y < 5
+                ? 'lift'
+                : 'brake'
+              : y < 12 && tilted
+                ? 'tilt'
+                : y < 12 && sideways
+                  ? 'drift'
+                  : outside
+                    ? 'zone'
+                    : fuel < 20
+                      ? 'low'
+                      : null;
+    transmit(
+      warning,
+      elapsed,
+      width / 2 + ((x - camera.position.x) * height) / span,
+      height / 2 - ((ship.position.y - camera.position.y) * height) / span,
+      (3.95 * height) / span,
+    );
   }
   function clear() {
     held.clear();
@@ -435,8 +425,8 @@ export function simulate() {
         start.focus({ preventScroll: true });
         render();
       }
-      if (y > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
       impact = reason ? Math.min(1, Math.hypot(vy, vx) / 10 + 0.18) : 0;
+      if (y > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
       contact = 0;
       function touchdown(stamp: number) {
         const delta = Math.min(0.08, (stamp - last) / 1000);

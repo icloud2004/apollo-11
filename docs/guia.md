@@ -20,6 +20,8 @@ En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y b
 
 ### Prototipo de descenso
 
+El cielo, los cometas y las estrellas fugaces son ilustrativos. Los mensajes de Houston son indicaciones de juego, no transcripciones históricas. La deformación del terreno se calcula después del contacto y se restablece al reiniciar. La depresión y las marcas de las patas exageran el efecto visual; no representan mediciones del alunizaje real.
+
 `/eagle/` y `/en/eagle/` requieren WebGL 2. El modelo es una interpretación geométrica original del módulo lunar, sin escala histórica exacta. El descenso usa una gravedad constante de 1,62 m/s² (referencia: [NASA, Moon Facts](https://science.nasa.gov/moon/facts/)). El empuje, el combustible y los límites de aterrizaje son parámetros de juego. El contacto se aproxima con la altura de las patas en posición vertical sobre una superficie plana. Las rocas del fondo son decorativas.
 
 El relieve y los cráteres se generan en `src/simulator/landscape.ts` y son ilustrativos. El terreno del fondo no afecta a las colisiones. `src/simulator/flight.ts` suaviza el encuadre y la respuesta visual del motor. El polvo aparece bajo los seis metros con el motor activo y se dispersa al tocar tierra. La secuencia de contacto dura 0,85 s y comienza una vez calculado el resultado. Con movimiento reducido se omiten las partículas y se muestra directamente el informe.

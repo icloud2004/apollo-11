@@ -30,21 +30,30 @@ const controls = en
       <a href={en ? '/en/' : '/'}>
         <span aria-hidden="true">←</span> Apollo 11
       </a>
-      <strong role="status">EAGLE / LM-5</strong>
+      <strong>EAGLE / LM-5</strong>
       <button id="reset">
         {en ? 'Reset' : 'Reiniciar'} <span aria-hidden="true">↻</span>
       </button>
     </header>
     <main>
       <dl>
-        {labels.map((label) => (
+        {labels.map((label, index) => (
           <div>
             <dt>{label}</dt>
             <dd>—</dd>
-            <i aria-hidden="true"></i>
+            {index === 4 && <i aria-hidden="true"></i>}
           </div>
         ))}
       </dl>
+      <aside id="radio" hidden>
+        <div aria-hidden="true">
+          Houston <time></time>
+        </div>
+        <div role="status" aria-atomic="true">
+          <span></span>
+          <small></small>
+        </div>
+      </aside>
       <section>
         <div id="phase">{en ? 'Lunar landing simulator' : 'Simulador de alunizaje'}</div>
         <h1 aria-live="polite">{en ? 'Land the Eagle' : 'Aterriza el Eagle'}</h1>

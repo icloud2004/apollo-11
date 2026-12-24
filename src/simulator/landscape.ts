@@ -55,6 +55,40 @@ function terrain() {
 
 export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) {
   const surface = terrain();
+  const ground = surface.geometry.attributes.position;
+  const original = ground.array.slice();
+  const colors = new T.BufferAttribute(new Float32Array(ground.count * 3).fill(1), 3);
+  surface.geometry.setAttribute('color', colors);
+  surface.material.vertexColors = true;
+  let marked = false;
+  function imprint(center: number, force: number) {
+    const radius = 1.72 + force * 2.62;
+    const depth = 0.18 + force * 0.48;
+    for (let i = 0; i < ground.count; i++) {
+      const dx = ground.getX(i) - center;
+      const z = ground.getZ(i);
+      if (Math.abs(dx) > 6 || Math.abs(z) > 6) continue;
+      const d = Math.hypot(dx, z * 0.84) / radius;
+      const bowl = Math.max(0, 1 - d * d);
+      const lip = Math.exp(-38 * (d - 1) ** 2);
+      const foot = Math.exp(-7 * ((Math.abs(dx) - 3) ** 2 + (Math.abs(z) - 1) ** 2));
+      const tone = 1 - 0.72 * bowl + 0.63 * lip - 0.52 * foot;
+      colors.setXYZ(i, tone, tone, tone);
+      ground.setY(i, original[i * 3 + 1] + depth * (0.29 * lip - bowl) - 0.14 * foot);
+    }
+    marked = true;
+  }
+  function updateGround(touched: boolean, center: number, force: number) {
+    if (touched === marked) return;
+    if (touched) imprint(center, force);
+    else {
+      ground.array.set(original);
+      colors.array.fill(1);
+      marked = false;
+    }
+    colors.needsUpdate = ground.needsUpdate = true;
+    surface.geometry.computeVertexNormals();
+  }
   const rocks = new T.InstancedMesh(
     new T.DodecahedronGeometry(1),
     new T.MeshStandardMaterial({ color: 0x77777e, flatShading: true }),
@@ -126,12 +160,13 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
     power: number,
     time: number,
     portrait: boolean,
-    landed: boolean,
     report: boolean,
     contact: number,
     impact: number,
   ) => {
     const span = camera.top * 2;
+    const touched = contact >= 0 || (report && y === 0);
+    updateGround(touched, x, impact);
     rocks.visible = mountains.visible = !intro;
     const distance = Math.max(0.76, span / 55);
     mountains.scale.set(Math.max(1, camera.right / 80), distance, 1);
@@ -168,14 +203,14 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
         span * (report ? (portrait ? 0.235 : 0.1) : intro ? (innerHeight < 550 ? 0.215 : 0.27) : 0.065),
       -35,
     );
-    surface.position.y = intro && !landed ? camera.position.y - span * (portrait ? 0.26 : 0.445) : 0;
-    shadow.visible = (!intro || landed) && y < 16;
+    surface.position.y = intro && !touched ? camera.position.y - span * (portrait ? 0.26 : 0.445) : 0;
+    shadow.visible = (!intro || touched) && y < 16;
     shadow.position.set(x + y * 0.28, -0.36, 2.9);
     shadow.scale.set(7 + y * 0.35, 0.78 + y * 0.1, 1);
-    shadow.material.uniforms.density.value = 0.84 * (1 - y / 16);
+    shadow.material.uniforms.density.value = (touched ? 0.36 : 0.84) * (1 - y / 16);
     surface.scale.set(
       Math.max(1, camera.right / 75),
-      intro ? span / (landed && portrait ? 72 : 32) : Math.max(0.68, span / 52),
+      intro ? span / (touched && portrait ? 72 : 32) : Math.max(0.68, span / 52),
       1,
     );
     const wash =

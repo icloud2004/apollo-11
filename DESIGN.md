@@ -10,7 +10,7 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 
 La cámara del Eagle sigue la velocidad vertical con inercia y conserva en pantalla las dos marcas de aterrizaje. La luz de la tobera, los propulsores laterales y el polvo muestran el efecto de los controles. Con movimiento reducido se omiten las vibraciones, las partículas y la secuencia de contacto.
 
-En el simulador, la vista previa separa el Eagle de las instrucciones. Durante el vuelo, los cinco instrumentos superiores comparten el espacio con la nave y la zona naranja de contacto. Los valores fuera de los límites se subrayan y el aviso central indica cómo corregir la trayectoria. El informe conserva las lecturas finales.
+En el simulador, solo el combustible tiene una barra. Las lecturas peligrosas cambian de color y un globo de Houston junto al Eagle indica la corrección prioritaria. El cielo ilustrativo incluye centelleo, estrellas fugaces y un cometa. El informe conserva las lecturas finales y la huella del aterrizaje hasta reiniciar.
 
 El sombreado exterior de la portada se desvanece desde un 60 % de opacidad. La sombra interior sigue el disco en ambas versiones. En móvil, la máscara inferior se funde con el cielo antes del título.
 

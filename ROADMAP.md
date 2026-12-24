@@ -32,5 +32,6 @@
 - [x] Refinar la presentación, la instrumentación y los informes bilingües del simulador.
 - [x] Incorporar la Tierra 3D con atmósfera, nubes y respaldo fotográfico.
 - [x] Suavizar el seguimiento del Eagle y animar la propulsión y el contacto con el terreno.
+- [x] Simplificar los instrumentos, incorporar avisos de Houston, animar el cielo y deformar el terreno al aterrizar.
 - [ ] Integrar el simulador opcional en el documental.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

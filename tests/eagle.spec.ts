@@ -29,6 +29,10 @@ test('el nivel conserva el récord y permite pilotar con el teclado', async ({ p
   await expect(page.locator('#burn')).toHaveText('5.7 s');
   await expect(page.locator('b')).toHaveText('710');
   await page.getByRole('button', { name: 'Start descent' }).click();
+  await expect(page.locator('dl i')).toHaveCount(1);
+  await expect(page.locator('dl div:last-child i')).toBeVisible();
+  await expect(page.locator('#radio')).toContainText('Off target');
+  await expect(page.locator('dd').nth(2)).toHaveCSS('text-decoration-line', 'none');
   await page.keyboard.down('ArrowUp');
   await expect(page.getByRole('button', { name: 'Thrust' })).toHaveClass(/active/);
   await expect(page.locator('dd').last()).not.toHaveText('100%');

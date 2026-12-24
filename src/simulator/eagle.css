@@ -83,7 +83,6 @@ strong {
   letter-spacing: 0.08em;
   font-weight: 400;
 }
-strong.warning,
 #phase,
 b,
 dd.danger {
@@ -150,9 +149,89 @@ dd {
   margin: 3px 0;
   white-space: nowrap;
 }
-dd.danger {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+#radio {
+  --radio: #ff9365;
+  position: fixed;
+  z-index: 1;
+  width: max-content;
+  max-width: min(228px, 85vw);
+  padding: 10px 14px;
+  color: var(--paper);
+  border: 1px solid var(--radio);
+  border-radius: 3px 12px 3px 12px;
+  background: #060b12f5;
+  pointer-events: none;
+  font: 600 17px/1.2 var(--display);
+}
+#radio[data-priority='critical'] {
+  --radio: #ff786c;
+}
+#radio[data-priority='info'] {
+  --radio: #d2e9ff;
+}
+#radio::after {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #060b12;
+  border: solid var(--radio);
+  border-width: 0 1px 1px 0;
+  left: calc(50% - 6px);
+  bottom: -7px;
+  rotate: 45deg;
+}
+#radio[data-side='below']::after {
+  bottom: auto;
+  top: -7px;
+  rotate: 225deg;
+}
+#radio[data-side='left']::after {
+  left: auto;
+  right: -7px;
+  bottom: calc(50% - 6px);
+  rotate: -45deg;
+}
+#radio[data-side='right']::after {
+  left: -7px;
+  bottom: calc(50% - 6px);
+  rotate: 135deg;
+}
+#radio > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--radio);
+  margin-bottom: 5px;
+}
+#radio time {
+  letter-spacing: 0;
+}
+#radio small {
+  display: block;
+  font:
+    13px/1.35 'Inter Variable',
+    sans-serif;
+  color: #d7dfeb;
+  margin-top: 3px;
+}
+@media (max-height: 550px), (max-width: 600px) {
+  #radio {
+    padding: 7px 10px;
+    font-size: 15px;
+  }
+  #radio small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #radio:not([hidden]) {
+    animation: reveal 0.2s ease-out;
+  }
 }
 i {
   display: block;
