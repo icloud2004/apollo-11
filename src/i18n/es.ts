@@ -50,7 +50,7 @@ export const es = {
     author: 'Diseño y desarrollo:',
     code: 'Código en GitHub',
     sources: 'Archivo de la misión',
-    mapCredit: 'Mapa lunar: NASA / GSFC / ASU',
+    mapCredit: 'Mapa y Luna 3D: NASA / GSFC / ASU',
     credits: 'Créditos y licencias',
     credit: 'Recorte, conversión y sombreado ·',
     licenses: 'Licencias tipográficas',

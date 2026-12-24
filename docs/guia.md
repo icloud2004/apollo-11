@@ -40,6 +40,10 @@ NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content
 
 ### Mapa de la Base de la Tranquilidad
 
+**Portada experimental:** `/?moon=photo` conserva la fotografía y `/?moon=3d` solicita WebGL 2 incluso si el navegador considera lenta la aceleración gráfica. Ambos modos respetan la pausa del cielo y el movimiento reducido. Por defecto la fotografía aparece primero. Solo se solicita Three.js si la portada está visible, el contexto gráfico está disponible y el navegador no avisa de ahorro de datos o conexión 2G.
+
+Texturas derivadas de [CGI Moon Kit, NASA/GSFC, Ernie Wright, LROC/ASU y LOLA](https://svs.gsfc.nasa.gov/4720/). Se recortó el intervalo de longitud de −108° a +108° del mosaico `lroc_color_poles_8k.tif` y de la elevación `ldem_16_uint.tif` (0,5 m por unidad). Los WebP de 1728 y 3456 píxeles de ancho combinan brillo en el canal verde y pendientes del terreno en rojo y azul. El shader modifica las normales de la esfera para iluminar los cráteres. El relieve se exagera visualmente y no altera la silueta. La luz y el giro son ilustrativos, sin correspondencia con una fecha astronómica.
+
 Fuente: [CGI Moon Kit, NASA Scientific Visualization Studio, Ernie Wright, LROC/ASU](https://svs.gsfc.nasa.gov/4720/). Del mosaico cilíndrico `lroc_color_poles_8k.tif` (8192 × 4096, meridiano central 0°) se extrajo un recorte de 1536 × 1024 desde el píxel (3862, 1521), convertido a escala de grises, normalizado y comprimido en WebP.
 
 Centro: [módulo lunar del Apollo 11, Apollo Lunar Surface Journal](https://apollojournals.org/alsj/alsjcoords.html), 0,67409° N y 23,47298° E. El marcador sitúa el lugar de aterrizaje al píxel más cercano. La escala horizontal es aproximada en el ecuador: con radio lunar de 1737,4 km, el ancho cubre unos 2047 km y el 24,43 % representa 500 km (200 km al ampliar 2,5 veces). La imagen no permite distinguir el módulo.

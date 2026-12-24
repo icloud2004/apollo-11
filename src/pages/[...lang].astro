@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import moon from '../moon.webp';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Crew from '../components/Crew.astro';
 import Saturn from '../components/Saturn.astro';
 import Launch from '../components/Launch.astro';
@@ -42,10 +42,11 @@ const t = messages[language].page;
       <section class="cover" id="apollo">
         <!-- sizes refleja el ancho de .moon en global.css antes de la animación. -->
         <div class="moon" aria-hidden="true">
-          <Image
+          <Picture
             src={moon}
             alt=""
-            format="avif"
+            formats={['avif']}
+            fallbackFormat="webp"
             quality={52}
             widths={[480, 640, 840, 1120, 1440, 1800]}
             sizes="(max-aspect-ratio: 1/1) min(135vw, 83svh), (max-width: 700px) min(135vw, 83svh), min(78vw, 122svh)"
@@ -134,6 +135,7 @@ const t = messages[language].page;
     </footer>
     <script>
       import '../animations/mission';
+      import '../animations/lunar';
       import '../scripts/playback';
     </script>
   </body>

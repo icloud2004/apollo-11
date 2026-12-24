@@ -52,7 +52,7 @@ export const en = {
     author: 'Design and development:',
     code: 'Source code on GitHub',
     sources: 'Mission archive',
-    mapCredit: 'Lunar map: NASA / GSFC / ASU',
+    mapCredit: 'Lunar map and 3D Moon: NASA / GSFC / ASU',
     credits: 'Credits and licenses',
     credit: 'Cropped, converted and shaded ·',
     licenses: 'Font licenses',
