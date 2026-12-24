@@ -88,9 +88,11 @@ export async function createLunarScene(
     const ease = 1 - Math.exp(-delta / 380);
     x += (targetX - x) * ease;
     y += (targetY - y) * ease;
-    globe.rotation.set(0.035 + y * 0.018, 0.07 + 0.16 * Math.sin(elapsed * 0.042) + x * 0.028, -0.09);
-    if (portrait.matches) light.set(-0.32 + x * 0.07, 0.95 - y * 0.06, 0.09);
-    else light.set(-0.95 + x * 0.05, 0.32 - y * 0.09, 0.06 + x * 0.08);
+    // Centrar el giro para mantener el limbo dentro del mapa de ±108°.
+    const turn = (Math.PI / 12) * Math.sin((2 * Math.PI * elapsed) / 90);
+    globe.rotation.set(0.035 + y * 0.025, turn + x * 0.04, -0.09);
+    if (portrait.matches) light.set(-0.32 + x * 0.1, 0.95 - y * 0.08, 0.09);
+    else light.set(-0.95 + x * 0.07, 0.32 - y * 0.12, 0.06 + x * 0.11);
     light.normalize();
     renderer.render(scene, camera);
     if (!context.isContextLost() && !moon.hasAttribute('data-rendered'))
