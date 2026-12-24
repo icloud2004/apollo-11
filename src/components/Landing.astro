@@ -111,15 +111,21 @@ const t = messages[language].landing;
     min-height: 44px;
     background: var(--space);
     color: var(--moon);
-    border: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
+    border: 1px solid var(--control-border);
+    font-variant-numeric: tabular-nums;
     transition:
+      scale var(--duration),
       border-color var(--duration),
       background-color var(--duration),
       color var(--duration);
     cursor: pointer;
   }
-  #landing .jumps button:hover {
+  #landing .jumps button:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--signal) 14%, var(--space));
     border-color: var(--signal);
+  }
+  #landing .jumps button:focus-visible {
+    outline-color: var(--moon);
   }
   #landing .jumps button[aria-current] {
     background: var(--signal);

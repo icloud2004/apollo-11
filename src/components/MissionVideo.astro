@@ -144,8 +144,7 @@ const t = messages[language].player;
     display: none;
   }
   .deck .play,
-  .deck button:hover,
-  .deck select:hover {
+  .deck :is(button, select):is(:hover, :focus-visible) {
     color: var(--signal);
   }
   .duration {

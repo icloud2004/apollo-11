@@ -18,6 +18,7 @@
   --gap: clamp(1rem, 2vw, 2rem);
   --chapter-space: clamp(3.5rem, 9svh, 7rem);
   --duration: 180ms;
+  --control-border: color-mix(in srgb, var(--secondary) 60%, transparent);
   --bar: 3.5rem;
   color-scheme: dark;
   background: var(--space);
@@ -221,19 +222,34 @@ nav a[aria-current] {
 }
 
 .explore {
+  position: relative;
+  isolation: isolate;
+  padding-right: 1.25rem;
+  border-radius: 2rem;
   color: var(--moon);
   text-decoration: none;
 }
 
-.explore svg {
-  border-radius: 50%;
+.explore::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
   background: var(--signal);
-  color: var(--space);
-  transition: background-color var(--duration);
+  clip-path: inset(0 calc(100% - 46px) 0 0 round 2rem);
+  transition: clip-path var(--duration) ease-out;
 }
-
-.explore:hover svg {
-  background: var(--moon);
+.explore:is(:hover, :focus-visible)::before {
+  clip-path: inset(0 round 2rem);
+}
+.explore:is(:hover, :focus-visible) {
+  color: var(--space);
+  outline-color: var(--moon);
+}
+.explore svg {
+  flex: none;
+  color: var(--space);
 }
 
 h1 {
@@ -241,11 +257,13 @@ h1 {
   margin: 0.12em 0 0.16em -0.045em;
   font: 600 clamp(2.5rem, 10.6vw, 10rem)/1 var(--display);
   letter-spacing: -0.04em;
+  word-spacing: -0.025em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 .mission-date {
+  letter-spacing: 0.045em;
   margin: 0;
   font: 400 clamp(0.875rem, 1.5vw, 1.125rem)/1.5 var(--data);
   color: var(--secondary);
@@ -271,6 +289,16 @@ a:active {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+  .explore:is(:hover, :focus-visible) svg {
+    translate: 0 3px;
+  }
+  #return .explore:is(:hover, :focus-visible) svg {
+    translate: 0 -3px;
+  }
+  button:enabled:active,
+  .explore:active {
+    scale: 0.97;
   }
 }
 
@@ -299,18 +327,13 @@ a {
     color var(--duration),
     scale var(--duration);
 }
-button:enabled:active,
-.explore:active {
-  scale: 0.96;
-}
 .explore svg {
   transition: translate var(--duration);
 }
-.explore:is(:hover, :focus-visible) svg {
-  translate: 0 4px;
-}
-#return .explore:is(:hover, :focus-visible) svg {
-  translate: 0 -4px;
+@media (forced-colors: active) {
+  .explore svg {
+    color: LinkText;
+  }
 }
 
 @media (orientation: landscape) and (max-height: 530px) {
@@ -354,7 +377,8 @@ h3 {
   margin: 0;
 }
 article p {
-  max-width: 55ch;
+  max-width: 60ch;
+  line-height: 1.7;
   margin: 0;
   color: var(--secondary);
 }
