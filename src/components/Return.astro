@@ -1,7 +1,7 @@
 ---
 import { messages, type SectionProps as Props } from '../i18n';
 import reunion from '../reunion.webp';
-import { missionTimes } from '../data/mission';
+import { missionTimes, sampleGrams, sampleWeight } from '../data/mission';
 import { Image } from 'astro:assets';
 import pacific from '../pacific.webp';
 
@@ -10,7 +10,7 @@ const t = messages[language].home;
 const totals = [
   [t.duration, missionTimes.splashdown, 'PT195H18M35S'],
   [t.onMoon, '21:36:21', 'PT21H36M21S'],
-  [t.samples, t.weight, null],
+  [t.samples, sampleWeight(sampleGrams, language), null],
 ] as const;
 ---
 <section id="return" class="container" aria-labelledby="return-title">
@@ -48,7 +48,10 @@ const totals = [
       {totals.map(([label, value, duration]) => (
         <div>
           <dt>{label}</dt>
-          <dd>{duration ? <time datetime={duration}>{value}</time> : value}</dd>
+          <dd>
+            <span class="total">{duration ? <time datetime={duration}>{value}</time> : value}</span>
+            <span class="counter" aria-hidden="true" hidden></span>
+          </dd>
         </div>
       ))}
     </dl>
@@ -119,6 +122,9 @@ const totals = [
   #return dt { color: var(--secondary); }
   #return dd { margin: .5rem 0 0; font: 400 clamp(2rem, 4.6vw, 4.75rem)/1.2 var(--data); }
   #return dd time { font: inherit; color: inherit; }
+  #return dd { position: relative; white-space: nowrap; }
+  #return dd:has(.counter:not([hidden])) .total { opacity: 0; }
+  #return .counter { position: absolute; inset: 0; pointer-events: none; }
   #return .epilogue {
     position: relative;
     isolation: isolate;

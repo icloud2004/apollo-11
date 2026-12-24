@@ -146,7 +146,6 @@ export const es = {
     duration: "Duración de la misión",
     onMoon: "Eagle en la superficie",
     samples: "Muestras lunares",
-    weight: "21,55 kg",
     title: "De vuelta a la Tierra",
     reunionDate: "21 de julio de 1969",
     reunion: "Desde el Columbia, Michael Collins fotografió el regreso de sus compañeros. En primer plano, Armstrong y Aldrin a bordo del Eagle. Sobre el horizonte lunar, el resto de la humanidad.",

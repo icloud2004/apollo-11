@@ -23,3 +23,11 @@ export const landingCues = [
 ] as const;
 
 export const photoIds = [5878, 5903, 5940, 5949, 5951, 5952] as const;
+
+export const sampleGrams = 21550;
+
+export function sampleWeight(grams: number, language: string) {
+  return `${(grams / 1000).toLocaleString(language, {
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
+  })} kg`;
+}

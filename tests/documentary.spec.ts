@@ -124,6 +124,24 @@ for (const lang of ['es', 'en']) {
       await expect(page.locator('dialog')).toBeHidden();
     });
 
+    test('cifras finales con y sin animación', async ({ page }) => {
+      const totals = page.locator('.finale .total');
+      const counters = page.locator('.finale .counter');
+      const expected = ['195:18:35', '21:36:21', lang === 'es' ? '21,55 kg' : '21.55 kg'];
+      await expect(totals).toHaveText(expected);
+      await expect(page.locator('.counter:not([hidden])')).toHaveCount(0);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await expect(counters.first()).toHaveText('000:00:00');
+      await page.locator('.finale dl').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+      await expect(counters.first()).toBeVisible();
+      await expect(counters.first()).not.toHaveText('000:00:00');
+      await expect(counters).toHaveText(expected);
+      await expect(page.locator('.counter:not([hidden])')).toHaveCount(0);
+      await expect(totals.first()).toHaveCSS('opacity', '1');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(totals).toHaveText(expected);
+    });
+
     test('cierre y retorno en horizontal', async ({ page }) => {
       await page.setViewportSize({ width: 844, height: 390 });
       await page.locator('#return').evaluate(el => el.scrollIntoView());

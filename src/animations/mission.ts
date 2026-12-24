@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { animateIntro } from './intro';
 import { animateJourney } from './journey';
+import { animateTotals } from './totals';
 import { trackStages, revealStages } from './saturn';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
@@ -11,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 const media = gsap.matchMedia();
 media.add('(prefers-reduced-motion: no-preference) and (min-height: 531px)', animateJourney);
 media.add('all', trackStages);
+media.add('(prefers-reduced-motion: no-preference)', animateTotals);
 media.add('(prefers-reduced-motion: no-preference)', () => {
   animateIntro();
   revealStages();
