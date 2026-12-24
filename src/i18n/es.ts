@@ -112,6 +112,13 @@ export const es = {
     source: 'Cronología de la NASA',
   },
   landing: {
+    base: 'Base de la Tranquilidad',
+    terrain:
+      'El Eagle alunizó justo al norte del ecuador lunar, en el extremo suroeste del mar de la Tranquilidad. La mancha oscura es una llanura de lava solidificada.',
+    mapAlt: 'Mapa lunar con el norte arriba y el punto de alunizaje del Eagle en el centro.',
+    zoom: 'Escala del mapa',
+    region: 'Región · 1×',
+    site: 'Alunizaje · 2,5×',
     houston: 'Houston',
     forty: '40 pies',
     downFast: 'Descenso: 2,5 pies/s',

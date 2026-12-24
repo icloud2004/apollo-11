@@ -18,6 +18,12 @@ La [reseña de Apollo 11 de la NASA](https://www.nasa.gov/wp-content/uploads/sta
 
 NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-11_Launch_Vehicle-Spacecraft_Key_Facts.htm) y [S-IVB](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-12_Launch_Vehicle-Spacecraft_Key_Facts.htm). Se convirtieron los pies a metros (× 0,3048) y las [masas totales de las etapas](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm) de libras a toneladas (× 0,00045359237). Las tres masas corresponden al mismo instante, 6,4 segundos antes del despegue. La [cronología](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) permite calcular los intervalos hasta el apagado de los últimos motores de cada etapa, redondeados al segundo.
 
+### Mapa de la Base de la Tranquilidad
+
+Fuente: [CGI Moon Kit, NASA Scientific Visualization Studio, Ernie Wright, LROC/ASU](https://svs.gsfc.nasa.gov/4720/). Del mosaico cilíndrico `lroc_color_poles_8k.tif` (8192 × 4096, meridiano central 0°) se extrajo un recorte de 1536 × 1024 desde el píxel (3862, 1521), convertido a escala de grises, normalizado y comprimido en WebP.
+
+Centro: [módulo lunar del Apollo 11, Apollo Lunar Surface Journal](https://apollojournals.org/alsj/alsjcoords.html), 0,67409° N y 23,47298° E. El marcador sitúa el lugar de aterrizaje al píxel más cercano. La escala horizontal es aproximada en el ecuador: con radio lunar de 1737,4 km, el ancho cubre unos 2047 km y el 24,43 % representa 500 km (200 km al ampliar 2,5 veces). La imagen no permite distinguir el módulo.
+
 ## Desarrollo local
 
 Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas y `npm run dev` para iniciar el servidor. Abre la URL indicada en la terminal: `/` muestra español y `/en/` muestra inglés.

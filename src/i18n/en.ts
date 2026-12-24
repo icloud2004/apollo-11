@@ -114,6 +114,13 @@ export const en = {
     source: 'NASA mission timeline',
   },
   landing: {
+    base: 'Tranquility Base',
+    terrain:
+      'Eagle landed just north of the lunar equator, on the southwestern edge of the Sea of Tranquility. The dark patch is a plain of solidified lava.',
+    mapAlt: 'Lunar map with north at the top and the Eagle landing site marked at the center.',
+    zoom: 'Map scale',
+    region: 'Region · 1×',
+    site: 'Landing site · 2.5×',
     houston: 'Houston',
     forty: '40 ft',
     downFast: 'Descent: 2.5 ft/s',

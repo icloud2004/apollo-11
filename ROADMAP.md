@@ -18,7 +18,7 @@
 - [x] Documentar el proyecto en español e inglés con capturas y métricas.
 - [x] 16.1 · Afinar la tipografía, los botones y el selector de idioma.
 - [x] 16.2 · Ampliar los datos de la tripulación y del Saturn V.
-- [ ] 16.3 · Situar el alunizaje en un mapa interactivo.
+- [x] 16.3 · Situar el alunizaje en un mapa interactivo.
 - [ ] 16.4 · Ampliar la información de la galería.
 - [ ] 16.5 · Refinar las transiciones entre capítulos.
 - [ ] 16.6 · Completar el pie de página y los créditos.

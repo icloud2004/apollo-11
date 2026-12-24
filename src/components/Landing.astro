@@ -1,6 +1,7 @@
 ---
 import { messages, type SectionProps as Props } from '../i18n';
 import MissionVideo from './MissionVideo.astro';
+import LunarMap from './LunarMap.astro';
 import { landingCues } from '../data/mission';
 
 const { language } = Astro.props;
@@ -33,6 +34,7 @@ const t = messages[language].landing;
     “Houston, Tranquility Base here. <span>The Eagle has landed.”</span>
   </blockquote>
   <p>Neil Armstrong</p>
+  <LunarMap language={language} />
   <a href="https://apollojournals.org/alsj/a11/a11.landing.html">{t.transcript}</a>
   <a href="https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv">{t.recording}</a>
 </section>

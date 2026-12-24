@@ -62,6 +62,21 @@ for (const lang of ['es', 'en']) {
       await expect(clock).toBeHidden();
     });
 
+    test('el mapa lunar cambia de escala y vuelve a la región', async ({ page, isMobile }) => {
+      const map = page.locator('#lunar-map');
+      const image = map.locator('img');
+      const controls = map.getByRole('radio');
+      await map.scrollIntoViewIfNeeded();
+      await image.evaluate((el: HTMLImageElement) => el.decode());
+      await expect(controls.first()).toBeChecked();
+      if (isMobile) await map.locator('label').last().tap();
+      else await controls.first().press('ArrowRight');
+      await expect(image).toHaveCSS('scale', '2.5');
+      if (isMobile) await map.locator('label').first().tap();
+      else await controls.last().press('ArrowLeft');
+      await expect(image).toHaveCSS('scale', 'none');
+    });
+
     test('el Saturn V sincroniza las piezas con sus explicaciones', async ({ page, isMobile }) => {
       await page.locator('#saturn').evaluate((el) => el.scrollIntoView());
       const selected = page.locator('.diagram .stage.selected');
