@@ -6,7 +6,15 @@ An interactive documentary in Spanish and English tracing Apollo 11’s journey 
 
 ## Estado
 
-Fase de planificación. El primer prototipo será una portada responsive con Astro, TypeScript y CSS. Después incorporaremos GSAP y ScrollTrigger.
+Portada bilingüe, cronología, perfiles de la tripulación y diagrama interactivo del Saturn V con Astro, TypeScript, CSS y GSAP.
+
+El SVG del Saturn V es una ilustración original con proporciones aproximadas. Referencia: [What Was the Saturn V? (NASA)](https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/).
+
+## Desarrollo local
+
+Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas y `npm run dev` para iniciar el servidor. Abre la URL indicada en la terminal: `/` muestra español y `/en/` muestra inglés.
+
+`npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
 
 - [Dirección visual](DESIGN.md)
 - [Plan de desarrollo](ROADMAP.md)
@@ -14,6 +22,23 @@ Fase de planificación. El primer prototipo será una portada responsive con Ast
 
 ## Fuentes y licencia
 
+Regreso: [resumen de misión SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) y [recuperación en el Pacífico](https://www.nasa.gov/history/50-years-ago-hornet-3-the-recovery-of-apollo-11/). Duraciones redondeadas al segundo. Imágenes del Apollo Lunar Surface Journal: [AS11-44-6642](https://apollojournals.org/alsj/a11/AS11-44-6642HR.jpg) (Michael Collins/NASA) y [KSC-69PC-467](https://apollojournals.org/alsj/a11/ap11-KSC-69PC-467HR.jpg) (NASA), dominio público en EE. UU., redimensionadas y convertidas a WebP.
+
+Caminata lunar: [primeros pasos de Armstrong](https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv), NASA, dominio público en EE. UU. Fragmento de 00:35 a 00:58, convertido a MP4, con fotograma y subtítulos bilingües. [Referencia temporal](https://commons.wikimedia.org/wiki/TimedText:Apollo_11_Landing_-_first_steps_on_the_moon.ogv.en.srt). El artículo inglés entre corchetes indica que no se distingue claramente en la grabación.
+
+Galería: [Apollo Lunar Surface Journal, rollo 40](https://apollojournals.org/alsj/a11/images11.html). Fotografías NASA AS11-40-5878, 5903, 5940, 5949, 5951 y 5952, dominio público en EE. UU. Copias redimensionadas y convertidas a WebP para la galería y el visor.
+
+Alunizaje: [AP11 FINAL APPROACH](https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv), NASA, dominio público en EE. UU. Fragmento desde 03:31, convertido a MP4 y acompañado de un fotograma. Lecturas y diálogos: [Apollo Lunar Surface Journal](https://apollojournals.org/alsj/a11/a11.landing.html). Referencia temporal para los subtítulos: [TimedText de Wikimedia Commons](https://commons.wikimedia.org/wiki/TimedText:AP11_FINAL_APPROACH.ogv.en.srt). Las velocidades son las últimas comunicadas en cada marca, sin interpolación.
+
+Viaje: [cronología de Apollo 11](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) y [fase translunar](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11f_Translunar_Phase.htm), NASA. Tiempos redondeados al segundo. La posición de la nave representa el avance por el relato, sin escala orbital.
+
+Tierra: [The Blue Marble](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg), tripulación del Apollo 17, NASA, 1972, dominio público en EE. UU. Imagen ilustrativa recortada, sombreada y convertida a WebP.
+
+Lanzamiento: [Jack King's Apollo 11 Launch Commentary](https://commons.wikimedia.org/wiki/File:Jack_King%27s_Apollo_11_Launch_Commentary_o4OBKOlgmfo.webm), NASA, dominio público en EE. UU. Conversión a MP4, fotograma de portada y subtítulos en inglés y español. El reloj sigue la locución del vídeo (cero aproximado a los 15,3 segundos), sin datos de telemetría.
+
 Punto de partida: [NASA — Apollo 11](https://www.nasa.gov/mission/apollo-11/) y [Apollo Lunar Surface Journal](https://www.nasa.gov/history/alsj/).
 
 El código se distribuye bajo [licencia MIT](LICENSE). Las fotografías, grabaciones y demás recursos de terceros conservan sus propias condiciones de uso.
+
+`src/moon.webp`: [FullMoon2010](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), Gregory H. Revera, 2010. Recorte, conversión a WebP y tratamiento de luz mediante CSS. La imagen adaptada se distribuye bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Es una ilustración fotográfica posterior a la misión.
+Retratos oficiales de la NASA (dominio público en EE. UU., recortados y convertidos a WebP): [Armstrong](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg), [Aldrin](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin.jpg) y [Collins](https://commons.wikimedia.org/wiki/File:Michael_Collins_(S69-31742).jpg).

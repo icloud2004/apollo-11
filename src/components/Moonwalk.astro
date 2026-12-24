@@ -1,0 +1,201 @@
+---
+import clip from '../step.mp4?url';
+import poster from '../step.webp';
+interface Props { es: boolean }
+const { es } = Astro.props;
+const photos = [
+  [5878, 'La huella de Aldrin', 'Aldrin’s bootprint',
+    'Aldrin fotografió la marca de su bota para documentar cómo se compactaba el suelo lunar.',
+    'Aldrin photographed his bootprint to document how the lunar soil compacted.'],
+  [5903, 'El reflejo en el visor', 'A reflection in the visor',
+    'En el visor de Aldrin se distingue a Armstrong, que sostiene la cámara frente al pecho.',
+    'Look closely at Aldrin’s visor to see Armstrong holding the camera at chest level.'],
+  [5940, 'El horizonte lunar', 'The lunar horizon',
+    'Sin una atmósfera que disperse la luz del Sol, el cielo se ve negro incluso de día.',
+    'Without an atmosphere to scatter sunlight, the sky looks black even in daylight.'],
+  [5949, 'Aldrin y el Eagle', 'Aldrin and Eagle',
+    'Detrás de Aldrin se ve el módulo lunar. En primer plano, una roca partida separa los dos instrumentos científicos.',
+    'The lunar module stands behind Aldrin. A split rock in the foreground lies between the two scientific instruments.'],
+  [5951, 'El sismómetro', 'The seismometer',
+    'Aldrin junto al sismómetro pasivo. Sus sensores registraron vibraciones del suelo, incluidas las pisadas de los astronautas.',
+    'Aldrin beside the passive seismometer. Its sensors recorded vibrations in the ground, including the astronauts’ footsteps.'],
+  [5952, 'Un espejo para la Tierra', 'A mirror for Earth',
+    'El reflector devuelve pulsos láser a los observatorios terrestres. El tiempo de ida y vuelta permite medir la distancia a la Luna.',
+    'The reflector sends laser pulses back to observatories on Earth. The round-trip time reveals the distance to the Moon.'],
+] as const;
+const previous = es ? 'Foto anterior' : 'Previous photo';
+const next = es ? 'Foto siguiente' : 'Next photo';
+---
+<section id="moonwalk" class="container" aria-labelledby="walk-title">
+  <h2 id="walk-title">{es ? 'El primer paso' : 'The first step'}</h2>
+  <div class="first-step">
+    <video controls muted playsinline preload="none" src={clip} poster={poster.src}
+      width="320" height="240" aria-labelledby="walk-title">
+      <track kind="captions" srclang="es" src="/step-es.vtt" label="Español" default={es} />
+      <track kind="captions" srclang="en" src="/step-en.vtt" label="English" default={!es} />
+    </video>
+    <div>
+      <time datetime="1969-07-21T02:56Z">{es ? '21 de julio de 1969' : 'July 21, 1969'} · 02:56 UTC</time>
+      <blockquote lang="en"><span>“That’s one small step for [a] man, </span><span>one giant leap for mankind.”</span></blockquote>
+      <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv">Neil Armstrong, NASA</a>
+    </div>
+  </div>
+  <div class="roll-heading">
+    <h3 id="roll-title">{es ? 'En la superficie' : 'On the surface'}</h3>
+    <div class="arrows" hidden>
+      <button type="button" aria-label={previous}>←</button>
+      <button type="button" aria-label={next}>→</button>
+    </div>
+  </div>
+  <div class="roll" role="region" aria-labelledby="roll-title" tabindex="0">
+    {photos.map(([id, title, titleEn, text, textEn]) => (
+      <figure>
+        <a href={`/${id}-1800.webp`} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${es ? title : titleEn}`}>
+          <img loading="lazy" decoding="async" src={`/${id}-540.webp`} width="540" height="540" alt={es ? title : titleEn}/>
+        </a>
+        <figcaption>
+          <small>NASA / AS11-40-{id}</small>
+          <h4>{es ? title : titleEn}</h4>
+          <p>{es ? text : textEn}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <a href="https://apollojournals.org/alsj/a11/images11.html">{es ? 'Archivo fotográfico de la misión' : 'Mission photo archive'}</a>
+  <dialog aria-labelledby="photo-name">
+    <form method="dialog">
+      <button aria-label={es ? 'Cerrar foto' : 'Close photo'} autofocus>×</button>
+    </form>
+    <img alt="" />
+    <div class="viewer-nav">
+      <button type="button" aria-label={previous}>←</button>
+      <span id="photo-name" aria-live="polite"></span>
+      <button type="button" aria-label={next}>→</button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const walk = document.querySelector<HTMLElement>('#moonwalk')!;
+  const roll = walk.querySelector<HTMLElement>('.roll')!;
+  const links = Array.from(roll.querySelectorAll('a'));
+  const arrows = walk.querySelector<HTMLElement>('.arrows')!;
+  const [prev, next] = arrows.querySelectorAll('button');
+  const dialog = walk.querySelector('dialog')!;
+  const large = dialog.querySelector('img')!;
+  const title = dialog.querySelector('span')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+
+  function slide(direction: number) {
+    const distance = links[1].offsetLeft - links[0].offsetLeft;
+    roll.scrollBy({ left: direction * distance, behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
+  function limits() {
+    prev.disabled = roll.scrollLeft < 1;
+    next.disabled = roll.scrollLeft + roll.clientWidth >= roll.scrollWidth - 1;
+  }
+  arrows.hidden = false;
+  prev.onclick = () => slide(-1);
+  next.onclick = () => slide(1);
+  roll.addEventListener('scroll', limits);
+  new ResizeObserver(limits).observe(roll);
+  limits();
+
+  function show(index: number) {
+    current = (index + links.length) % links.length;
+    const link = links[current];
+    large.alt = link.querySelector('img')!.alt;
+    large.src = link.href;
+    title.textContent = `${current + 1} / ${links.length} — ${large.alt}`;
+  }
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+    dialog.showModal();
+  }));
+  const [back, forward] = dialog.querySelectorAll('.viewer-nav button');
+  back.addEventListener('click', () => show(current - 1));
+  forward.addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
+  dialog.addEventListener('close', () => large.removeAttribute('src'));
+</script>
+
+<style is:inline>
+  #moonwalk { padding-block: 6svh; }
+  #moonwalk .first-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: var(--gutter);
+  }
+  #moonwalk video { width: 100%; height: auto; }
+  #moonwalk time { font-size: 1rem; }
+  #moonwalk blockquote {
+    margin: 1.5rem 0;
+    font: 500 clamp(2rem, 4vw, 4.5rem)/1.1 var(--display);
+    text-wrap: balance;
+  }
+  #moonwalk blockquote span { display: block; }
+  #moonwalk .roll-heading, #moonwalk .viewer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  #moonwalk .roll-heading { margin: 12svh 0 1rem; }
+  #moonwalk h3 { font-size: clamp(1.5rem, 3vw, 3rem); }
+  #moonwalk .arrows { white-space: nowrap; }
+  #moonwalk button {
+    width: 46px;
+    height: 46px;
+    background: var(--space);
+    color: var(--moon);
+    border: 1px solid var(--secondary);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  #moonwalk button:disabled { opacity: .4; cursor: default; }
+  #moonwalk button:enabled:hover { color: var(--signal); border-color: currentColor; }
+  #moonwalk .roll {
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary) var(--space);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  #moonwalk figure { margin: 0; flex: 0 0 min(83%, clamp(19rem, 33vw, 30rem)); scroll-snap-align: start; }
+  #moonwalk figure a { display: block; cursor: zoom-in; outline-offset: -4px; }
+  #moonwalk figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+  #moonwalk small { display: block; margin-top: 1rem; font: .875rem var(--data); color: var(--secondary); }
+  #moonwalk h4 { font: 500 1.5rem var(--display); margin: .5rem 0; }
+  #moonwalk figure p { margin: 0; color: var(--secondary); }
+  #moonwalk dialog {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    padding: 1rem;
+    background: var(--space);
+    color: var(--moon);
+  }
+  #moonwalk dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .75rem; }
+  #moonwalk dialog form { justify-self: end; }
+  #moonwalk dialog img { width: 100%; height: 100%; object-fit: contain; }
+  #moonwalk .viewer-nav { margin: auto; width: min(100%, 42rem); text-align: center; }
+  html:has(#moonwalk dialog[open]) { overflow-y: hidden; }
+  @media (max-width: 760px) {
+    #moonwalk .first-step { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

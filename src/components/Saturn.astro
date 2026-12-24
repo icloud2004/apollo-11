@@ -1,0 +1,157 @@
+---
+interface Props { es: boolean }
+const { es } = Astro.props;
+const parts = [
+  {
+    id: 'apollo-csm', label: 'Apollo', y: 108,
+    title: es ? 'La nave Apollo' : 'The Apollo spacecraft',
+    text: es
+      ? 'Durante el lanzamiento, los tres astronautas viajaban en el módulo de mando Columbia. El módulo lunar Eagle iba plegado dentro del adaptador cónico, debajo del módulo de servicio.'
+      : 'At launch, all three astronauts rode in the command module Columbia. The lunar module Eagle was stowed inside the tapered adapter beneath the service module.',
+  },
+  {
+    id: 's-ivb', label: 'S-IVB', y: 233,
+    title: es ? 'Tercera etapa' : 'Third stage',
+    text: es
+      ? 'Un solo motor J-2 hizo dos trabajos. El primer encendido dejó a la tripulación en órbita terrestre. El segundo aceleró la nave para ponerla rumbo a la Luna.'
+      : 'One J-2 engine did two jobs. Its first burn put the crew into Earth orbit. The second accelerated the spacecraft onto a path to the Moon.',
+  },
+  {
+    id: 's-ii', label: 'S-II', y: 384,
+    title: es ? 'Segunda etapa' : 'Second stage',
+    text: es
+      ? 'Tras separarse la primera etapa, cinco motores J-2 quemaron hidrógeno líquido con oxígeno líquido. Durante unos seis minutos, la nave ganó gran parte de la velocidad que necesitaba para entrar en órbita.'
+      : 'After the first stage separated, five J-2 engines burned liquid hydrogen with liquid oxygen. Over roughly six minutes they supplied much of the speed needed to reach orbit.',
+  },
+  {
+    id: 's-ic', label: 'S-IC', y: 612,
+    title: es ? 'Primera etapa' : 'First stage',
+    text: es
+      ? 'Cinco motores F-1 levantaron el Saturn V de la plataforma 39A. Consumían queroseno refinado y oxígeno líquido. Dos minutos y medio después del despegue, esta etapa se desprendió.'
+      : 'Five F-1 engines lifted Saturn V off pad 39A. They burned refined kerosene and liquid oxygen. Two and a half minutes after liftoff, this stage fell away.',
+  },
+];
+---
+<section id="saturn" class="container" aria-labelledby="saturn-title">
+  <h2 id="saturn-title">Saturn V</h2>
+  <div class="explorer">
+    <nav class="diagram" aria-label={es ? 'Partes del Saturn V' : 'Saturn V components'}>
+      <svg viewBox="0 0 340 760" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="skin">
+            <stop stop-color="#676969"/><stop offset=".25" stop-color="#f2f0eb"/>
+            <stop offset=".5" stop-color="#dededb"/><stop offset="1" stop-color="#626465"/>
+          </linearGradient>
+          <pattern id="ribs" width="3" height="4" patternUnits="userSpaceOnUse">
+            <path d="M1 0v4" stroke="#17191b" opacity=".45"/>
+          </pattern>
+        </defs>
+        <g fill="url(#skin)">
+          <path d="M126 6l4 15v39h-8V21zM112 106l14-25 14 25v50h-28zM112 157h28l8 33h-44z"/>
+          <path d="M121 60l-4 36 14-36 4 36-14-36" stroke="#ddd" fill="none" stroke-width="2"/>
+          <path d="M104 192h44v92l12 32H92l12-32zM92 318h68v171H92zM92 491h68v223H92z"/>
+          <path d="M92 657l-18 59 18-7zm68 0 18 59-18-7z"/>
+          { [98,126,154].map(x => <path d={`M${x-6} 714h12l7 28h-26z`}/>) }
+        </g>
+        <g fill="#131417">
+          <path d="M112 106h28v3h-28zm-8 86h44v9h-44zm0 81h44v11h-44zM92 317h68v14H92zm0 148h68v32H92zm0 186h68v12H92z"/>
+          <path d="M92 331h12v31H92zm28 0h12v31h-12zm28 0h12v31h-12zM92 663h14v51H92zm27 0h14v51h-14zm27 0h14v51h-14z"/>
+        </g>
+        <path fill="url(#ribs)" d="M104 252h44v21h-44zM92 331h68v31H92zm0 111h68v23H92zm0 55h68v31H92zm0 166h68v50H92z"/>
+        <text x="126" y="381" text-anchor="middle" fill="#191919" font-size="14" font-weight="700">
+          U<tspan x="126" dy="17">S</tspan><tspan x="126" dy="17">A</tspan>
+        </text>
+        <text transform="translate(121 538) rotate(90)" font-size="13" fill="#a33121" font-weight="700">UNITED STATES</text>
+        <path d="M52 6H32v736h20M32 6h20" stroke="#888" fill="none"/>
+        <text transform="translate(22 410) rotate(-90)" font-size="20" fill="currentColor">{es ? '110,6 m' : '110.6 m'}</text>
+      </svg>
+      {parts.map(({id, label, y}) => (
+        <a href={`#${id}`} style={`top:${y / 760 * 100}%`}>{label}</a>
+      ))}
+    </nav>
+    <div class="notes">
+      {parts.map(({id, title, text, label}) => (
+        <section id={id} tabindex="-1">
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <a href="#saturn-title">{es ? 'Volver al diagrama' : 'Back to diagram'} · {label}</a>
+        </section>
+      ))}
+    </div>
+  </div>
+  <a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/">
+    {es ? 'Fuente: NASA. Esquema ilustrativo.' : 'Source: NASA. Illustrative diagram.'}
+  </a>
+</section>
+
+<style is:inline>
+ @scope (#saturn) {
+  .explorer {
+    display: grid;
+    grid-template-columns: 45% minmax(0, 1fr);
+    align-items: start;
+    gap: var(--gap);
+  }
+  .diagram {
+    display: block;
+    position: sticky;
+    top: 8svh;
+    width: min(100%, 37svh);
+    aspect-ratio: 340 / 760;
+    margin-inline: auto;
+  }
+  svg { display: block; width: 100%; }
+  .diagram a {
+    position: absolute;
+    left: 28%;
+    right: 0;
+    transform: translateY(-50%);
+    justify-content: end;
+    gap: .5rem;
+    font: 400 clamp(.875rem, 1.5vw, 1.125rem) var(--data);
+  }
+  .diagram a::before {
+    content: '';
+    flex: 1;
+    margin-left: 30%;
+    border-top: 1px solid currentColor;
+  }
+  .diagram a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 30%;
+    height: clamp(44px, 11svh, 100px);
+  }
+  .diagram a:is(:hover, [aria-current]) { color: var(--signal); }
+  .notes section {
+    display: grid;
+    align-content: center;
+    min-height: 83svh;
+    scroll-margin-top: 8svh;
+    max-width: 48ch;
+  }
+  .notes h3 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.05; }
+  .notes p { color: var(--secondary); font-size: clamp(1rem, 1.4vw, 1.25rem); }
+  .notes a { font-size: .875rem; }
+  @media (max-width: 720px), (max-height: 480px) {
+    .explorer { display: block; }
+    .diagram { height: 42svh; width: 100%; top: 0; background: var(--space); z-index: 1; }
+    svg { height: 100%; width: 52%; }
+    .diagram a { left: 16%; right: 10%; }
+    .diagram a::before { margin-left: 24%; }
+    .diagram a::after { height: 44px; width: 24%; }
+    .notes section { min-height: 57svh; scroll-margin-top: 42svh; padding-block: 1rem; box-sizing: border-box; }
+    .notes h3 { font-size: 1.65rem; }
+    .notes a { scroll-margin-top: 43svh; }
+  }
+  @media (max-height: 650px) {
+    .diagram { position: relative; height: 20rem; width: 100%; top: 0; }
+    .explorer { display: block; }
+    svg { height: 100%; width: 52%; }
+    .diagram a { left: 16%; right: 10%; }
+    .diagram a::after { height: 44px; }
+    .notes section { scroll-margin-top: 0; }
+  }
+ }
+</style>

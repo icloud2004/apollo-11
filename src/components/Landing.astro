@@ -1,0 +1,117 @@
+---
+import film from '../landing.mp4?url';
+import poster from '../landing.webp';
+
+interface Props { es: boolean }
+const { es } = Astro.props;
+const cues = [
+  [0, es ? '40 pies' : '40 ft', es ? 'Descenso: 2,5 pies/s' : 'Descent: 2.5 ft/s'],
+  [4.5, es ? '30 pies' : '30 ft', es ? 'Descenso: 2,5 pies/s' : 'Descent: 2.5 ft/s'],
+  [12.56, es ? '20 pies' : '20 ft', es ? 'Descenso: 0,5 pies/s' : 'Descent: 0.5 ft/s'],
+  [19.85, es ? 'Contacto' : 'Contact', es ? 'Se enciende la luz de contacto' : 'Contact light on'],
+  [40.2, 'Houston', es ? 'Armstrong confirma el alunizaje' : 'Armstrong confirms landing'],
+] as const;
+---
+<section class="container" id="landing" aria-labelledby="landing-title">
+  <h2 id="landing-title">{es ? 'El alunizaje' : 'Touchdown'}</h2>
+  <div class="descent">
+    <video controls muted playsinline preload="none" width="320" height="240" src={film}
+      poster={poster.src} aria-labelledby="landing-title">
+      <track kind="captions" src="/landing-es.vtt" srclang="es" label="Español" default={es} />
+      <track kind="captions" src="/landing-en.vtt" srclang="en" label="English" default={!es} />
+    </video>
+    <div>
+      <time datetime="1969-07-20">{es ? '20 de julio de 1969' : 'July 20, 1969'}</time>
+      <h3>{es ? 'Mar de la Tranquilidad' : 'Sea of Tranquility'}</h3>
+      <p class="coordinates">0.674° N, 23.473° E</p>
+      <p>{es
+        ? 'Mientras Armstrong pilotaba el Eagle, Aldrin leía la altura y la velocidad de descenso. A 40 pies de la superficie, el motor ya levantaba polvo.'
+        : 'As Armstrong piloted Eagle, Aldrin called out altitude and descent speed. At 40 feet above the surface, the engine was already kicking up dust.'}</p>
+      <div class="moments" hidden>
+        <p>{es ? 'Reproducir desde:' : 'Play from:'}</p>
+        <div class="jumps">
+          {cues.map(([at, label, detail]) => (
+            <button type="button" data-at={at} data-detail={detail}>{label}</button>
+          ))}
+        </div>
+        <p class="reading">{cues[0][2]}</p>
+      </div>
+    </div>
+  </div>
+  <blockquote lang="en">“Houston, Tranquility Base here. <span>The Eagle has landed.”</span></blockquote>
+  <p>Neil Armstrong</p>
+  <a href="https://apollojournals.org/alsj/a11/a11.landing.html">{es ? 'Transcripción del descenso' : 'Descent transcript'}</a>
+  <a href="https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv">{es ? 'Grabación de la NASA' : 'NASA recording'}</a>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#landing')!;
+  const video = root.querySelector('video')!;
+  const buttons = Array.from(root.querySelectorAll('button'));
+  const reading = root.querySelector<HTMLElement>('.reading')!;
+  const moments = root.querySelector<HTMLElement>('.moments')!;
+
+  function update() {
+    const current = buttons.filter(button => Number(button.dataset.at) <= video.currentTime).at(-1)!;
+    if (current.hasAttribute('aria-current')) return;
+    buttons.forEach(button => button.removeAttribute('aria-current'));
+    current.setAttribute('aria-current', 'true');
+    reading.textContent = current.dataset.detail!;
+    root.classList.toggle('landed', current === buttons.at(-1));
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', async () => {
+      if (video.getBoundingClientRect().top < 0) {
+        video.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      video.currentTime = Number(button.dataset.at);
+      try {
+        await video.play();
+      } catch {
+        video.focus();
+      }
+    });
+  }
+  video.addEventListener('timeupdate', update);
+  video.addEventListener('seeked', update);
+  moments.hidden = false;
+  update();
+</script>
+
+<style is:inline>
+  #landing { padding-block: 8svh; }
+  #landing .descent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--gutter);
+  }
+  #landing video { width: 100%; height: auto; background: var(--sky); scroll-margin-top: 1rem; }
+  #landing time, #landing .coordinates, #landing .reading { font: 400 1rem/1.5 var(--data); }
+  #landing h3 { margin-top: .5rem; font-size: clamp(1.5rem, 3vw, 3rem); }
+  #landing p { color: var(--secondary); max-width: 48ch; }
+  #landing .jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
+  #landing button {
+    font: inherit;
+    padding: .5rem .75rem;
+    min-height: 44px;
+    background: var(--space);
+    color: var(--moon);
+    border: 1px solid var(--secondary);
+    cursor: pointer;
+  }
+  #landing button:hover { border-color: var(--signal); }
+  #landing button[aria-current] { background: var(--signal); color: var(--sky); border-color: var(--signal); }
+  #landing blockquote {
+    font: 500 clamp(2rem, 5vw, 5rem)/1.12 var(--display);
+    max-width: 24ch;
+    margin: 12svh 0 0;
+    text-wrap: balance;
+  }
+  #landing blockquote span { transition: color var(--duration); }
+  #landing.landed blockquote span { color: var(--signal); }
+  #landing a { margin-right: 1.5rem; }
+  @media (max-width: 850px) {
+    #landing .descent { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

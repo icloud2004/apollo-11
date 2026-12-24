@@ -1,11 +1,16 @@
 # Plan de desarrollo
 
 - [x] Crear el repositorio y documentar las decisiones iniciales.
-- [ ] Configurar Astro, TypeScript estricto y CSS.
-- [ ] Crear la portada bilingüe y revisarla en móvil y escritorio.
-- [ ] Incorporar GSAP y ScrollTrigger con una alternativa sin movimiento.
-- [ ] Presentar a la tripulación y explorar el Saturn V mediante SVG.
-- [ ] Narrar el lanzamiento, el viaje y el alunizaje.
-- [ ] Incorporar la caminata lunar y el regreso.
+- [x] Configurar Astro, TypeScript estricto y CSS.
+- [x] Definir la dirección artística y aplicar la escala tipográfica y los colores.
+- [x] Crear la portada bilingüe y revisarla en móvil y escritorio.
+- [x] Incorporar GSAP y ScrollTrigger con una alternativa sin movimiento.
+- [x] Presentar a la tripulación con retratos y biografías bilingües.
+- [x] Explorar el Saturn V mediante SVG.
+- [x] Sincronizar la cuenta regresiva con el vídeo del lanzamiento y subtitularlo en ambos idiomas.
+- [x] Narrar el viaje hasta la entrada en órbita lunar.
+- [x] Narrar el descenso y el alunizaje.
+- [x] Incorporar el primer paso y la galería de la caminata lunar.
+- [x] Narrar el regreso a la Tierra.
 - [ ] Verificar fuentes, licencias, accesibilidad y rendimiento.
 - [ ] Probar la navegación con Playwright y desplegar en Vercel.

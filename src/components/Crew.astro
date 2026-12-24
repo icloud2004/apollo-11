@@ -1,0 +1,95 @@
+---
+import neil from '../neil.webp';
+import buzz from '../buzz.webp';
+import michael from '../michael.webp';
+
+interface Props { es: boolean }
+const { es } = Astro.props;
+const crew = [
+  {
+    name: 'Neil Armstrong', image: neil,
+    role: es ? 'Comandante' : 'Commander',
+    bio: es
+      ? 'En 1966, Armstrong comandó la Gemini 8 durante el primer acoplamiento de dos vehículos en órbita. Tres años después, tomó el control del Eagle para evitar un campo de rocas y alunizar en el mar de la Tranquilidad.'
+      : 'In 1966, Armstrong commanded Gemini 8 during the first docking of two vehicles in orbit. Three years later, he took control of Eagle to avoid a field of boulders and land in the Sea of Tranquility.',
+  },
+  {
+    name: 'Buzz Aldrin', image: buzz,
+    role: es ? 'Piloto del módulo lunar' : 'Lunar module pilot',
+    bio: es
+      ? 'Aldrin estudió cómo reunir dos naves en órbita en su tesis doctoral. Durante el descenso del Eagle, le iba cantando a Armstrong la altitud y la velocidad mientras buscaban dónde aterrizar.'
+      : 'Aldrin studied how two spacecraft could meet in orbit for his doctoral thesis. As Eagle descended, he called out altitude and speed to Armstrong while they searched for a landing site.',
+  },
+  {
+    name: 'Michael Collins', image: michael,
+    role: es ? 'Piloto del módulo de mando' : 'Command module pilot',
+    bio: es
+      ? 'Collins ya había realizado dos caminatas espaciales durante la Gemini 10. En el Apollo 11 pilotó el Columbia en solitario alrededor de la Luna hasta que sus compañeros regresaron de la superficie para acoplar las dos naves.'
+      : 'Collins had already completed two spacewalks on Gemini 10. On Apollo 11 he flew Columbia alone around the Moon until his crewmates returned from the surface and the two spacecraft docked.',
+  },
+];
+---
+<section class="container crew" aria-labelledby="crew-title">
+  <h2 id="crew-title">{es ? 'La tripulación' : 'The crew'}</h2>
+  {crew.map(({name, image, role, bio}, index) => (
+    <details name="crew" open={index === 0}>
+      <summary>{name}</summary>
+      <div class="profile">
+        <img src={image.src} width="880" height="1100" alt={name} loading="lazy" />
+        <strong>{role}</strong>
+        <p>{bio}</p>
+      </div>
+    </details>
+  ))}
+  <small>{es ? 'Retratos' : 'Portraits'}: NASA</small>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.crew details').forEach((profile) => {
+    profile.addEventListener('toggle', () => {
+      if (profile.open && profile.contains(document.activeElement)) {
+        profile.querySelector('summary')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+  });
+</script>
+
+<style is:inline>
+  @scope (.crew) {
+  :scope {
+    position: relative;
+    margin-block: 6rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding-block: 1rem;
+    font: 500 clamp(1.5rem, 3vw, 3rem)/1.2 var(--display);
+    cursor: pointer;
+    border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--signal); }
+  details[open] summary::after { content: '−'; }
+  summary:hover, strong { color: var(--signal); }
+  strong { font: 400 1rem/1.5 var(--data); }
+  p { max-width: 52ch; margin-bottom: 2rem; }
+  small { display: block; color: var(--secondary); margin-top: 1rem; }
+  img { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
+  @media (min-width: 56rem) {
+    :scope { min-height: min(50vw, 50rem); }
+    details { width: 51%; }
+    img {
+      position: absolute;
+      inset: 0 var(--gutter) auto auto;
+      width: min(38%, 39rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .profile { animation: develop 360ms ease-out; }
+    @keyframes develop { from { opacity: .4; } }
+  }
+  }
+</style>

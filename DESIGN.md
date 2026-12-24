@@ -12,3 +12,16 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 - Space Grotesk para títulos, Inter para lectura e IBM Plex Mono para datos.
 - Desplazamiento nativo, foco visible y audio desactivado al inicio.
 - Respetar `prefers-reduced-motion` y conservar la narrativa sin animaciones.
+
+## Composición y escala
+
+La portada se lee como un fotograma. En escritorio, dejar el tercio izquierdo en sombra para el título y la fecha. En móvil, situar el arco lunar arriba y el texto debajo. Conservar el borde iluminado al recortar. La primera transición seguirá ese arco al acercarse a la superficie.
+
+`src/styles/global.css` centraliza las decisiones compartidas:
+
+- `.container`: ancho de contenido máximo de 90rem y márgenes internos de 1.25 a 5rem. La fotografía podrá ocupar toda la pantalla.
+- `--display`: título en peso 600, de 2.5 a 10rem. `--body`: lectura e idioma. `--data`: fechas y valores documentados en gris `#B5B4B0`.
+- `--signal`: naranja para acciones. El subrayado identifica enlaces incluso sin distinguir el color.
+- `--gap`: separación de 1 a 2rem dentro del grupo de texto. `--duration`: 180ms para controles y 0ms con movimiento reducido.
+
+Fuentes locales distribuidas por Fontsource bajo SIL OFL 1.1: [Space Grotesk](https://fontsource.org/fonts/space-grotesk), [Inter](https://fontsource.org/fonts/inter) e [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono).

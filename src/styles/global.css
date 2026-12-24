@@ -1,0 +1,210 @@
+/* Hallmark · theme: Apollo 11 (by request) · signature: lunar photography · typography study */
+/* Critique: reserve the right side for the lunar limb. */
+@import '@fontsource-variable/space-grotesk/index.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+:root {
+  --space: #050505;
+  --sky: #000;
+  --moon: #f2f0eb;
+  --secondary: #b5b4b0;
+  --signal: #ff5722;
+  --display: 'Space Grotesk Variable', sans-serif;
+  --body: 'Inter Variable', system-ui, sans-serif;
+  --data: 'IBM Plex Mono', monospace;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --duration: 180ms;
+  color-scheme: dark;
+  background: var(--space);
+  color: var(--moon);
+  font: 100%/1.6 var(--body);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.cover {
+  background: var(--sky);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.moon {
+  --approach: 1;
+  scale: var(--approach);
+  transform-origin: 15% 45%;
+  position: absolute;
+  z-index: -1;
+  width: min(78vw, 122svh);
+  height: auto;
+  left: 53%;
+  top: 52%;
+  transform: translateY(-50%);
+  mix-blend-mode: screen;
+  filter: grayscale(1) contrast(1.12) brightness(1.28);
+  mask-image: radial-gradient(ellipse 65% 75% at 0% 37%, black 14%, transparent 86%);
+}
+
+.mission {
+  box-sizing: border-box;
+  max-width: 100rem;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  padding-block: clamp(1rem, 4svh, 3rem) clamp(2rem, 7svh, 5rem);
+  justify-items: start;
+  gap: var(--gap);
+}
+
+header, .brand, nav, .explore {
+  display: flex;
+  align-items: center;
+}
+
+header {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.brand, .explore {
+  gap: .875rem;
+  font-weight: 600;
+}
+
+nav a {
+  justify-content: center;
+  min-width: 44px;
+  font-size: .875rem;
+  text-decoration: none;
+  color: var(--secondary);
+}
+
+nav a[aria-current] {
+  color: var(--moon);
+  text-decoration: underline var(--signal) 2px;
+  text-underline-offset: .55em;
+}
+
+.intro p:last-child {
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  max-width: 38vw;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.explore {
+  color: var(--moon);
+  text-decoration: none;
+}
+
+.explore svg {
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--space);
+  transition: background-color var(--duration);
+}
+
+.explore:hover svg { background: var(--moon); }
+
+h1 {
+  min-width: 0;
+  margin: .12em 0 .16em -.045em;
+  font: 600 clamp(2.5rem, 10.6vw, 10rem)/1 var(--display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.mission-date {
+  margin: 0;
+  font: 400 clamp(.875rem, 1.5vw, 1.125rem)/1.5 var(--data);
+  color: var(--secondary);
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--signal);
+  text-underline-offset: .3em;
+  transition: color var(--duration) ease-out;
+}
+
+a:hover {
+  color: var(--moon);
+}
+
+a:active {
+  color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.timeline {
+  padding-block: 10svh;
+}
+
+h2 {
+  font: 600 clamp(2rem, 5vw, 5rem)/1.1 var(--display);
+}
+
+article {
+  display: grid;
+  grid-template-columns: 10% 30% 1fr;
+  gap: var(--gap);
+  align-items: baseline;
+  padding-block: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+}
+
+time { font: 400 1.5rem var(--data); color: var(--signal); }
+h3 { font: 600 1.6rem var(--display); margin: 0; }
+article p { max-width: 60ch; margin: 0; color: var(--secondary); }
+footer.container { padding-bottom: 3rem; font-size: .875rem; color: var(--secondary); }
+footer a { color: inherit; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .moon {
+    width: min(135vw, 83svh);
+    left: 12%;
+    top: 12%;
+    transform: none;
+    mask-image: linear-gradient(black, transparent 55%);
+  }
+  .intro { align-self: end; padding-top: 26svh; }
+  .intro p:last-child { max-width: 30ch; }
+  h1 { font-size: 18vw; }
+  .brand { gap: .4rem; font-size: .875rem; }
+  .brand svg { width: 36px; }
+  article { grid-template-columns: auto 1fr; }
+  article p { grid-column: 2; }
+}
