@@ -84,7 +84,7 @@ export function createEarth(fallbackUrl: string, redraw: () => void) {
   // En vuelo reutilizamos el bucle de física; en reposo basta con 12 imágenes/s.
   function schedule() {
     clearInterval(timer);
-    if (!animate || inFlight || document.hidden || paused || reduced.matches) return;
+    if (inFlight || document.hidden || paused || reduced.matches) return;
     last = performance.now();
     timer = window.setInterval(() => {
       advance();
@@ -150,6 +150,8 @@ export function createEarth(fallbackUrl: string, redraw: () => void) {
     redraw();
   }
   void load().catch(() => {
+    // El cielo mantiene su movimiento aunque la Tierra use la fotografía.
+    schedule();
     loader.load(fallbackUrl, (map) => {
       map.colorSpace = T.SRGBColorSpace;
       globe.add(new T.Mesh(new T.CircleGeometry(1, 64), new T.MeshBasicMaterial({ map })));

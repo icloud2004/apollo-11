@@ -1,5 +1,29 @@
 import { expect, test } from '@playwright/test';
 
+test('el vuelo respeta el sonido guardado sin descargar la música del menú', async ({ page }) => {
+  const audio = new Set<string>();
+  page.on('request', (request) => audio.add(new URL(request.url()).pathname));
+  await page.addInitScript(() => localStorage.setItem('eagle-sound', 'on'));
+  await page.goto('/eagle/');
+  test.skip((await page.locator('body').getAttribute('data-phase')) === 'error', 'Sin WebGL');
+  const sound = page.getByRole('button', { name: 'Sonido' });
+  if (!(await page.evaluate(() => Boolean(window.AudioContext)))) {
+    await expect(sound).toBeDisabled();
+    await expect(sound).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#start').click();
+    await expect(page.locator('body')).toHaveAttribute('data-phase', 'flight');
+    expect([...audio].some((path) => path.startsWith('/audio/'))).toBe(false);
+    return;
+  }
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#start').click();
+  await expect.poll(() => audio.has('/audio/thrust.mp3')).toBe(true);
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => localStorage.getItem('eagle-sound'))).toBe('off');
+  expect(audio.has('/audio/ambient.mp3')).toBe(false);
+});
+
 test('el simulador explica cómo continuar sin WebGL', async ({ page }) => {
   await page.addInitScript(() => {
     const proto = HTMLCanvasElement.prototype;

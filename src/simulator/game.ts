@@ -258,7 +258,9 @@ export function simulate() {
       `${vx.toFixed(1)} m/s`,
       `${Math.round((angle * 180) / Math.PI)}°`,
       `${Math.ceil(fuel)}%`,
-    ].forEach((value, i) => (stats[i].textContent = value));
+    ].forEach((value, i) => {
+      if (stats[i].textContent !== value) stats[i].textContent = value;
+    });
     const fast = Math.abs(vy) > 2;
     const sideways = Math.abs(vx) > 1;
     const tilted = Math.abs(angle) > (8 * Math.PI) / 180;

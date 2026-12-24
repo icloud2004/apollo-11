@@ -12,6 +12,7 @@ export function cockpit() {
     nextTone = 0,
     timer = 0;
   const ambient = new Audio();
+  let engineVolume = 0;
   ambient.loop = true;
   ambient.volume = 0.12;
   try {
@@ -46,14 +47,23 @@ export function cockpit() {
     for (const source of active) source.stop();
     active.clear();
     engine = undefined;
+    engineVolume = 0;
     ambient.pause();
     caption.hidden = true;
     previous = null;
   }
   async function unlock() {
-    if (!enabled || document.hidden) return;
+    if (!enabled || document.hidden || !window.AudioContext) return;
     if (!ctx) {
-      const context = (ctx = new AudioContext());
+      try {
+        ctx = new AudioContext();
+      } catch {
+        enabled = false;
+        button.disabled = true;
+        paint();
+        return;
+      }
+      const context = ctx;
       for (const file of files) {
         void fetch(`/audio/${file}.mp3`)
           .then((r) => r.arrayBuffer())
@@ -61,13 +71,15 @@ export function cockpit() {
           .then((buffer) => buffers.set(file, buffer))
           .catch(() => {});
       }
-      ambient.src = '/audio/ambient.mp3';
     }
     await ctx.resume().catch(() => {});
-    if (enabled && !document.hidden && document.body.dataset.phase === 'ready')
+    if (enabled && !document.hidden && document.body.dataset.phase === 'ready') {
+      if (!ambient.src) ambient.src = '/audio/ambient.mp3';
       void ambient.play().catch(() => {});
+    }
   }
   button.disabled = !window.AudioContext;
+  if (button.disabled) enabled = false;
   paint();
   button.onclick = () => {
     enabled = !enabled;
@@ -97,7 +109,11 @@ export function cockpit() {
     flight(power: boolean, tilt: number, warning: string | null) {
       if (!enabled || document.hidden || !ctx) return;
       if (!engine && (power || tilt)) engine = play('thrust', 0);
-      if (engine) engine.gain.setTargetAtTime(power ? 0.55 : tilt ? 0.16 : 0, ctx.currentTime, 0.055);
+      const volume = power ? 0.55 : tilt ? 0.16 : 0;
+      if (engine && engineVolume !== volume) {
+        engineVolume = volume;
+        engine.gain.setTargetAtTime(volume, ctx.currentTime, 0.055);
+      }
       if (warning && warning !== previous && performance.now() > nextTone) {
         const urgent = ['lift', 'empty', 'low'].includes(warning);
         play(urgent ? 'close' : 'open', urgent ? 0.24 : 0.13);
@@ -109,14 +125,13 @@ export function cockpit() {
       stop();
       if (!enabled || document.hidden) return;
       if (touched) play('contact', success ? 0.26 : 0.7, success ? 1 : 0.8);
-      timer = window.setTimeout(() => play('close', 0.15), 650);
-      if (success) {
-        clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          play('close', 0.14);
-          timer = window.setTimeout(() => play('landed', 0.85), 300);
-        }, 720);
-      }
+      timer = window.setTimeout(
+        () => {
+          play('close', success ? 0.14 : 0.15);
+          if (success) timer = window.setTimeout(() => play('landed', 0.85), 300);
+        },
+        success ? 720 : 650,
+      );
     },
   };
 }
