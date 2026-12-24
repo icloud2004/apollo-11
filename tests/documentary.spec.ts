@@ -67,6 +67,7 @@ for (const lang of ['es', 'en']) {
       const image = map.locator('img');
       const controls = map.getByRole('radio');
       await map.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('naturalWidth', 1536);
       await image.evaluate((el: HTMLImageElement) => el.decode());
       await expect(controls.first()).toBeChecked();
       if (isMobile) await map.locator('label').last().tap();
