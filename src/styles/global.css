@@ -16,6 +16,7 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --gap: clamp(1rem, 2vw, 2rem);
   --duration: 180ms;
+  --bar: 3.5rem;
   color-scheme: dark;
   background: var(--space);
   color: var(--moon);
@@ -26,6 +27,8 @@ html,
 body {
   overflow-x: clip;
 }
+
+html { scroll-padding-top: var(--bar); }
 
 body {
   margin: 0;
@@ -65,7 +68,7 @@ body {
   max-width: 100rem;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 48px 1fr auto;
   align-items: center;
   padding-block: clamp(1rem, 4svh, 3rem) clamp(2rem, 7svh, 5rem);
   justify-items: start;
@@ -107,6 +110,9 @@ nav a[aria-current] {
   margin: 0;
   text-wrap: balance;
 }
+
+.intro { grid-row: 2; }
+.mission > .explore { grid-row: 3; }
 
 .explore {
   color: var(--moon);

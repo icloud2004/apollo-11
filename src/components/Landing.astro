@@ -49,7 +49,7 @@ const t = messages[language].landing;
   }
   for (const button of buttons) {
     button.addEventListener('click', async () => {
-      if (video.getBoundingClientRect().top < 0) {
+      if (video.getBoundingClientRect().top < document.querySelector('header')!.offsetHeight) {
         video.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
       video.currentTime = Number(button.dataset.at);

@@ -9,6 +9,7 @@ import Journey from '../components/Journey.astro';
 import Landing from '../components/Landing.astro';
 import Moonwalk from '../components/Moonwalk.astro';
 import Return from '../components/Return.astro';
+import Chapters from '../components/Chapters.astro';
 
 import { messages, type Locale } from '../i18n';
 
@@ -21,7 +22,6 @@ export function getStaticPaths() {
 
 const { language } = Astro.props;
 const t = messages[language].page;
-const es = language === 'es';
 ---
 <!doctype html>
 <html lang={language}>
@@ -31,6 +31,7 @@ const es = language === 'es';
     <title>Apollo 11 | {t.dates}</title>
   </head>
   <body>
+    <Chapters language={language} />
     <main>
       <section class="cover" id="apollo">
         <!-- sizes refleja el ancho de .moon en global.css antes de la animación. -->
@@ -39,20 +40,6 @@ const es = language === 'es';
           sizes="(max-aspect-ratio: 1/1) min(135vw, 83svh), (max-width: 700px) min(135vw, 83svh), min(78vw, 122svh)"
           priority />
         <div class="container mission">
-          <header>
-            <div class="brand">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                <circle cx="24" cy="24" r="15"/>
-                <ellipse cx="24" cy="24" rx="26" ry="6" transform="rotate(-39 24 24)"/>
-                <circle cx="40" cy="9" r="3" fill="var(--signal)" stroke="none"/>
-              </svg>
-              {t.program}
-            </div>
-            <nav aria-label={t.language}>
-              <a lang="es" href="/" aria-label="ES — Español" aria-current={es ? 'page' : undefined}>ES</a>
-              <a lang="en" href="/en/" aria-label="EN — English" aria-current={!es ? 'page' : undefined}>EN</a>
-            </nav>
-          </header>
           <div class="intro">
             <p class="mission-date">{t.dates}</p>
             <h1>Apollo 11</h1>

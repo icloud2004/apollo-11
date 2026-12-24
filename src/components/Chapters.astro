@@ -1,0 +1,184 @@
+---
+import { messages, type SectionProps as Props } from '../i18n';
+const { language } = Astro.props;
+const t = messages[language];
+const chapters = [
+  ['apollo', t.page.cover],
+  ['mission', t.page.month],
+  ['crew-title', t.crew.title],
+  ['saturn', 'Saturn V'],
+  ['launch', t.launch.title],
+  ['journey', t.journey.title],
+  ['landing', t.landing.title],
+  ['moonwalk', t.moonwalk.title],
+  ['return', t.home.title],
+] as const;
+---
+<header id="chapter-bar">
+  <div class="container bar-inner">
+    <a class="brand" href="#apollo" aria-label={t.page.program}>
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="24" cy="24" r="15"/>
+        <ellipse cx="24" cy="24" rx="26" ry="6" transform="rotate(-39 24 24)"/>
+        <circle cx="40" cy="9" r="3" fill="var(--signal)" stroke="none"/>
+      </svg>
+      <span>{t.page.program}</span>
+    </a>
+    <span class="chapter-name"></span>
+    <nav aria-label={t.page.language}>
+      <a lang="es" href="/" aria-label="ES — Español" aria-current={language === 'es' ? 'page' : undefined}>ES</a>
+      <a lang="en" href="/en/" aria-label="EN — English" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
+    </nav>
+    <button popovertarget="chapters" aria-label={t.page.chapters}>
+      <span>{t.page.chapters}</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M9 18h12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="reading-progress" aria-hidden="true"></div>
+</header>
+<nav id="chapters" popover="auto" aria-label={t.page.chapters}>
+  <div class="chapter-heading">
+    {t.page.chapters}
+    <button autofocus popovertarget="chapters" popovertargetaction="hide" aria-label={t.page.close}>×</button>
+  </div>
+  {chapters.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('#chapter-bar')!;
+  const menu = document.querySelector<HTMLElement>('#chapters')!;
+  const name = bar.querySelector<HTMLElement>('.chapter-name')!;
+  const progress = bar.querySelector<HTMLElement>('.reading-progress')!;
+  const languages = bar.querySelectorAll<HTMLAnchorElement>('nav a');
+  const chapters = Array.from(menu.querySelectorAll('a'), link => {
+    const target = document.getElementById(link.hash.slice(1))!;
+    const heading = target.querySelector<HTMLElement>('h1, h2') ?? target;
+    heading.setAttribute('tabindex', '-1');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      menu.hidePopover();
+      heading.focus({ preventScroll: true });
+    });
+    return { link, target };
+  });
+
+  let active = -1;
+  function update() {
+    const distance = document.documentElement.scrollHeight - innerHeight;
+    const fraction = Math.max(0, Math.min(1, scrollY / Math.max(distance, 1)));
+    const point = innerHeight * 0.32;
+    let index = 0;
+    for (const [i, chapter] of chapters.entries()) {
+      if (chapter.target.getBoundingClientRect().top <= point) index = i;
+    }
+    progress.style.transform = `scaleX(${fraction})`;
+    bar.toggleAttribute('data-scrolled', scrollY > 32);
+    if (index === active) return;
+    if (active >= 0) chapters[active].link.removeAttribute('aria-current');
+    active = index;
+    const { link } = chapters[index];
+    link.setAttribute('aria-current', 'location');
+    name.textContent = index ? link.textContent : '';
+    for (const language of languages) language.hash = index ? link.hash : '';
+  }
+  let pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      update();
+    });
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  update();
+</script>
+
+<style is:inline>
+  #chapter-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    padding-block: clamp(.5rem, 3svh, 2.75rem) 0;
+    transition: padding var(--duration), background-color var(--duration);
+  }
+  #chapter-bar[data-scrolled] { padding: 0; background: var(--space); }
+  .bar-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--bar);
+    gap: var(--gap);
+    max-width: 100rem;
+    box-sizing: border-box;
+  }
+  #chapter-bar .brand { color: var(--moon); text-decoration: none; flex-shrink: 0; }
+  .chapter-name { font-size: .9rem; color: var(--secondary); line-height: 1.2; }
+  #chapter-bar nav { margin-left: auto; }
+  .reading-progress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  button[popovertarget="chapters"] {
+    display: inline-flex;
+    gap: .75rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    background: transparent;
+    border: 0;
+    color: var(--moon);
+    cursor: pointer;
+    font: 500 1rem var(--body);
+    padding: 0;
+  }
+  #chapters {
+    position: fixed;
+    inset: 0 0 auto auto;
+    margin: 0;
+    width: min(100%, 25rem);
+    max-height: 100dvh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    padding: 1rem 1.5rem 1.75rem;
+    background: var(--space);
+    color: var(--moon);
+  }
+  #chapters { display: none; }
+  #chapters:popover-open { display: block; }
+  #chapters::backdrop { background: color-mix(in srgb, var(--sky) 65%, transparent); }
+  .chapter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  #chapters button { font-size: 2rem; }
+  #chapters a {
+    display: flex;
+    min-height: 3.25rem;
+    justify-content: space-between;
+    font: 500 1.25rem var(--display);
+    border-top: 1px solid color-mix(in srgb, var(--secondary) 25%, transparent);
+  }
+  #chapters a[aria-current], #chapters a:hover, button[popovertarget="chapters"]:hover { color: var(--signal); }
+  @media (max-width: 800px) {
+    #chapter-bar button span, #chapter-bar:has(.chapter-name:not(:empty)) .brand span { display: none; }
+    .bar-inner { gap: .375rem; }
+    #chapter-bar .brand { gap: .375rem; }
+    .chapter-name { font-size: .825rem; }
+  }
+  @media (max-width: 359px) {
+    #chapter-bar .brand span { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #chapters:popover-open { animation: chapter-entry var(--duration) ease-out; }
+    @keyframes chapter-entry { from { transform: translateX(1.25rem); opacity: .8; } }
+  }
+</style>

@@ -2,6 +2,9 @@ import type { es } from './es';
 
 export const en = {
   page: {
+    chapters: "Chapters",
+    close: "Close chapters",
+    cover: "Cover",
     dates: "July 16–24, 1969",
     timeline: {
       16: {

@@ -87,8 +87,8 @@ const t = messages[language].journey;
   #craft { visibility: hidden; }
   @media (max-width: 820px) {
     #journey .flight { display: block; }
-    #journey .orbit { height: 38svh; }
-    #journey svg { max-height: 31svh; }
+    #journey .orbit { top: var(--bar); height: calc(38svh - var(--bar)); }
+    #journey svg { max-height: calc(33svh - var(--bar)); }
     #journey .milestones section { min-height: 62svh; }
   }
   @media (max-height: 530px) {

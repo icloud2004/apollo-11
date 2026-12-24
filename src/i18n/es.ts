@@ -1,5 +1,8 @@
 export const es = {
   page: {
+    chapters: "Capítulos",
+    close: "Cerrar capítulos",
+    cover: "Portada",
     dates: "16–24 de julio de 1969",
     timeline: {
       16: {

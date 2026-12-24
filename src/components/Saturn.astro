@@ -88,7 +88,7 @@ const parts = [
   .diagram {
     display: block;
     position: sticky;
-    top: 8svh;
+    top: max(8svh, var(--bar));
     width: min(100%, 37svh);
     aspect-ratio: 340 / 760;
     margin-inline: auto;
@@ -121,7 +121,7 @@ const parts = [
     display: grid;
     align-content: center;
     min-height: 83svh;
-    scroll-margin-top: 8svh;
+    scroll-margin-top: max(0px, 8svh - var(--bar));
     max-width: 48ch;
   }
   .notes h3 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.05; }
@@ -129,12 +129,12 @@ const parts = [
   .notes a { font-size: .875rem; }
   @media (max-width: 720px), (max-height: 480px) {
     .explorer { display: block; }
-    .diagram { height: 42svh; width: 100%; top: 0; background: var(--space); z-index: 1; }
+    .diagram { height: 37svh; width: 100%; top: var(--bar); background: var(--space); z-index: 1; }
     svg { height: 100%; width: 52%; }
     .diagram a { left: 16%; right: 10%; }
     .diagram a::before { margin-left: 24%; }
     .diagram a::after { height: 44px; width: 24%; }
-    .notes section { min-height: 57svh; scroll-margin-top: 42svh; padding-block: 1rem; box-sizing: border-box; }
+    .notes section { min-height: 57svh; scroll-margin-top: 37svh; padding-block: 1rem; box-sizing: border-box; }
     .notes h3 { font-size: 1.65rem; }
     .notes a { scroll-margin-top: 43svh; }
   }
