@@ -28,6 +28,10 @@ Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas
 
 Astro 7.5.3 utiliza SVGO 4.1.0. Mientras esa versión solicite `css-select` 6 y `css-what` 7, `overrides` fija solo en su árbol `css-select` 7.0.0 y `css-what` 8.1.0. El archivo de bloqueo también resuelve `domutils` 4.1.2. Estas versiones mayores exceden los rangos declarados por SVGO. Al actualizarlo, prueba retirar el ajuste, regenera el archivo de bloqueo con `npm install` y comprueba `npm audit`, `npm run build` y los SVG de Saturn V y del viaje.
 
+### Dominio y SEO
+
+Define `SITE_URL` en el entorno de compilación con el origen público HTTPS del sitio. En Vercel se usa `VERCEL_PROJECT_PRODUCTION_URL` si `SITE_URL` no está definida. Sin estas variables, la compilación local omite el sitemap y las referencias canónicas y alternativas. Las vistas previas con `VERCEL_ENV=preview` llevan `noindex`. Al publicar, verifica `/robots.txt`, `/sitemap-index.xml` y la imagen social en ambos idiomas.
+
 - [Dirección visual](DESIGN.md)
 - [Plan de desarrollo](ROADMAP.md)
 - [Guía de colaboración](AGENTS.md)

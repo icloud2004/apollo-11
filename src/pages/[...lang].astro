@@ -10,6 +10,7 @@ import Landing from '../components/Landing.astro';
 import Moonwalk from '../components/Moonwalk.astro';
 import Return from '../components/Return.astro';
 import Chapters from '../components/Chapters.astro';
+import Metadata from '../components/Metadata.astro';
 
 import { messages, type Locale } from '../i18n';
 
@@ -28,7 +29,7 @@ const t = messages[language].page;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Apollo 11 | {t.dates}</title>
+    <Metadata language={language} />
   </head>
   <body>
     <Chapters language={language} />
