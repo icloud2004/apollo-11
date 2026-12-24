@@ -8,6 +8,8 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 
 ## Estilo e interacción
 
+Los retratos, las miniaturas y las fotografías del regreso se funden con el fondo mediante máscaras CSS. Los ajustes de contraste y saturación son solo de presentación. El visor muestra las imágenes sin estos efectos. Los vídeos conservan sus controles nativos.
+
 - Fondo `#050505`, texto `#F2F0EB`, acentos `#FF5722`.
 - Cielo ilustrativo en tres planos sobre azul casi negro. El ratón desplaza las estrellas en sentido opuesto y realza su brillo local. La caminata lunar conserva el fondo negro y las estrellas regresan en los créditos. Sin movimiento con `prefers-reduced-motion`.
 - El polvo interestelar y las agrupaciones estelares son ilustraciones generadas en Canvas, sin correspondencia con un mapa astronómico. El menú de capítulos permite pausar la animación del fondo y recuerda la elección en el navegador.

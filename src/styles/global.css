@@ -78,6 +78,23 @@ body {
   padding-inline: var(--gutter);
 }
 
+/* Desvanecer el perímetro sin oscurecer el centro ni los pies de foto. */
+.crew .portrait, #return .reunion img, #return .recovery img, #moonwalk .roll img {
+  --edge-x: 9%;
+  --edge-y: 8%;
+  --rim: transparent;
+  mask-image:
+    linear-gradient(to right, var(--rim), black var(--edge-x), black calc(100% - var(--edge-x)), var(--rim)),
+    linear-gradient(var(--rim), black var(--edge-y), black calc(100% - var(--edge-y)), var(--rim));
+  mask-composite: intersect;
+}
+
+@media (forced-colors: active) {
+  .crew .portrait, #return .reunion img, #return .recovery img, #moonwalk .roll img {
+    mask-image: none;
+  }
+}
+
 .cover {
   /* El disco y su sombra quedan delante del campo estelar incluso durante el zoom. */
   background: linear-gradient(90deg, transparent 42%, #000 54%);

@@ -163,6 +163,12 @@ const { previous, next } = t;
     #moonwalk figure a:hover img { transform: scale(1.035); }
   }
   #moonwalk figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+  #moonwalk .roll figure img {
+    --edge-x: 5%;
+    --edge-y: 5%;
+    --rim: #0006;
+    filter: saturate(.92) contrast(1.03);
+  }
   #moonwalk small { display: block; margin-top: 1rem; font: .875rem var(--data); color: var(--secondary); }
   #moonwalk h4 { font: 500 1.5rem var(--display); margin: .5rem 0; }
   #moonwalk figure p { margin: 0; color: var(--secondary); }

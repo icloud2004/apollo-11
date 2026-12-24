@@ -19,8 +19,43 @@ interface Props {
 const { clip, language } = Astro.props;
 const { src, poster, heading } = videos[clip];
 ---
-<video controls muted playsinline preload="none" src={src} poster={poster.src}
-  width={poster.width} height={poster.height} aria-labelledby={heading}>
-  <track kind="captions" src={`/${clip}-es.vtt`} srclang="es" label="Español" default={language === 'es'} />
-  <track kind="captions" src={`/${clip}-en.vtt`} srclang="en" label="English" default={language === 'en'} />
-</video>
+<div class="film-frame" data-clip={clip}>
+  <video controls muted playsinline preload="none" src={src} poster={poster.src}
+    width={poster.width} height={poster.height} aria-labelledby={heading}>
+    <track kind="captions" src={`/${clip}-es.vtt`} srclang="es" label="Español" default={language === 'es'} />
+    <track kind="captions" src={`/${clip}-en.vtt`} srclang="en" label="English" default={language === 'en'} />
+  </video>
+</div>
+
+<style>
+  .film-frame {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    --light: #a6b6c51f;
+  }
+  .film-frame video { display: block; }
+  .film-frame[data-clip="launch"] { --light: #e98b4240; }
+  .film-frame[data-clip="step"] {
+    --light: #c6c5b71a;
+    --vignette: radial-gradient(ellipse at 50% 65%, transparent 57%, #05050594);
+  }
+  .film-frame::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -12% -7%;
+    background: linear-gradient(155deg, transparent 20%, var(--light) 72%, transparent);
+    filter: blur(2rem);
+    pointer-events: none;
+  }
+  /* En pausa, dejando libre la zona de controles. */
+  .film-frame:has(video:paused):not(:hover, :focus-within)::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 30%;
+    background: var(--vignette, linear-gradient(90deg, #05050580, transparent 8% 92%, #05050580));
+    mask-image: linear-gradient(black 65%, transparent);
+    pointer-events: none;
+  }
+</style>

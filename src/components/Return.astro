@@ -84,6 +84,21 @@ const totals = [
   }
   #return figure { margin: 0; }
   #return img { display: block; width: 100%; height: auto; }
+  #return .reunion figure, #return .recovery figure { position: relative; isolation: isolate; }
+  #return .reunion figure::before, #return .recovery figure::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 10% -6% 8%;
+    background: linear-gradient(135deg, transparent, #a7bed624 60%, transparent);
+    filter: blur(2rem);
+    pointer-events: none;
+  }
+  #return .recovery figure::before {
+    background: linear-gradient(160deg, transparent, #2f80af45 68%, transparent);
+  }
+  #return .recovery figure img { filter: saturate(.92) contrast(1.03); }
+  #return .reunion figure img { --edge-x: 14%; --edge-y: 14%; }
   #return figcaption, #return .finale p {
     margin-top: .75rem;
     color: var(--secondary);
@@ -111,11 +126,24 @@ const totals = [
     display: grid;
     align-content: center;
     text-align: center;
+    padding: 4rem 6%;
+    box-sizing: border-box;
+  }
+  #return .epilogue::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
     background: var(--sky);
+    mask-image: linear-gradient(transparent, black 18% 82%, transparent),
+      linear-gradient(90deg, transparent, black 6% 94%, transparent);
+    mask-composite: intersect;
   }
   #return .epilogue img {
     position: absolute; inset: 0; height: 100%; object-fit: cover; z-index: -1;
-    mask-image: linear-gradient(transparent, #0005 40%, #0006 70%, transparent);
+    mask-image: linear-gradient(transparent, #0004 38%, #0004 70%, transparent),
+      linear-gradient(90deg, transparent, black 14% 86%, transparent);
+    mask-composite: intersect;
   }
   #return .epilogue blockquote {
     max-width: 21ch; margin: 0 auto; text-wrap: balance;

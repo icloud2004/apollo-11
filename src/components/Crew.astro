@@ -85,6 +85,23 @@ const crew = [
   summary:hover, details[open] summary, strong { color: var(--signal); }
   .profile { display: flow-root; }
   .portrait { overflow: clip; margin-bottom: 1rem; }
+  :scope .portrait {
+    --edge-x: 13%;
+    --edge-y: 10%;
+    background: #101c29;
+  }
+  .portrait img { filter: saturate(.9) contrast(1.04); opacity: .96; }
+  :scope:has(details[open])::before {
+    content: '';
+    position: absolute;
+    inset: 10% 0 10% 49%;
+    z-index: -1;
+    background: radial-gradient(ellipse, #8facce24, transparent 70%);
+    pointer-events: none;
+  }
+  @media (max-width: 55.999rem) {
+    :scope:has(details[open])::before { inset: 10% 0; }
+  }
   strong { display: block; }
   strong { font: 400 1rem/1.5 var(--data); }
   p { max-width: 52ch; margin-bottom: 2rem; }
