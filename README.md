@@ -24,6 +24,12 @@ Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas
 
 `npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
 
+### Pruebas de extremo a extremo
+
+Con Microsoft Edge instalado, ejecuta `npm test`. El comando valida los tipos, compila el sitio y ejecuta Playwright sobre `dist/`. Usa el puerto local 4399 para la vista previa. Si ya tienes `astro preview` en otro puerto, ciérralo antes con `npx astro preview stop`. Para usar Google Chrome instalado, define `PW_CHANNEL=chrome`.
+
+Las pruebas recorren ambos idiomas a 1440 × 900 y 390 × 844 con interacción táctil simulada en móvil. Comprueban navegación, galería, perfiles, vídeo, subtítulos, movimiento reducido y accesibilidad con axe-core. Para investigar un fallo, ejecuta `npx playwright show-trace` seguido de la ruta al `trace.zip` que indica Playwright.
+
 ### Dependencias de SVGO
 
 Astro 7.5.3 utiliza SVGO 4.1.0. Mientras esa versión solicite `css-select` 6 y `css-what` 7, `overrides` fija solo en su árbol `css-select` 7.0.0 y `css-what` 8.1.0. El archivo de bloqueo también resuelve `domutils` 4.1.2. Estas versiones mayores exceden los rangos declarados por SVGO. Al actualizarlo, prueba retirar el ajuste, regenera el archivo de bloqueo con `npm install` y comprueba `npm audit`, `npm run build` y los SVG de Saturn V y del viaje.

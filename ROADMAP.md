@@ -12,5 +12,6 @@
 - [x] Narrar el descenso y el alunizaje.
 - [x] Incorporar el primer paso y la galería de la caminata lunar.
 - [x] Narrar el regreso a la Tierra.
-- [ ] Verificar fuentes, licencias, accesibilidad y rendimiento.
-- [ ] Probar la navegación con Playwright y desplegar en Vercel.
+- [x] Verificar fuentes, licencias, accesibilidad y rendimiento.
+- [x] Probar la navegación con Playwright en español e inglés.
+- [ ] Desplegar en Vercel y comprobar el dominio público.
