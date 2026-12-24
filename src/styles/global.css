@@ -240,7 +240,7 @@ button:enabled:active, .explore:active { scale: .96; }
 
 @media (orientation: landscape) and (max-height: 530px) {
   :root { --bar: 2.875rem; }
-  main section video[controls] { max-height: calc(100svh - var(--bar) - 2rem); object-fit: contain; }
+  main section .film-frame:not(:fullscreen) video { max-height: calc(100svh - var(--bar) - 6rem); object-fit: contain; }
   #moonwalk dialog[open] { padding: .5rem; gap: .25rem; }
 }
 

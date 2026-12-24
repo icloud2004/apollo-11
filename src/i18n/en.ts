@@ -1,6 +1,13 @@
 import type { es } from './es';
 
 export const en = {
+  player: {
+    play: 'Play', pause: 'Pause', seek: 'Video position',
+    mute: 'Mute', unmute: 'Unmute', volume: 'Volume',
+    captions: 'Captions', off: 'Captions off',
+    full: 'Full screen', exit: 'Exit full screen',
+    native: 'Use browser controls', custom: 'Use Apollo 11 controls',
+  },
   page: {
     description: "Follow Apollo 11 from liftoff to splashdown. Explore the Saturn V, listen to the crew and see photographs from the first crewed Moon landing.",
     previewAlt: "The lunar module Eagle and Earth above the lunar horizon. Michael Collins, NASA.",

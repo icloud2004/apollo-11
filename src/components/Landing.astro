@@ -35,7 +35,7 @@ const t = messages[language].landing;
 <script>
   const root = document.querySelector<HTMLElement>('#landing')!;
   const video = root.querySelector('video')!;
-  const buttons = Array.from(root.querySelectorAll('button'));
+  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.jumps button'));
   const reading = root.querySelector<HTMLElement>('.reading')!;
   const moments = root.querySelector<HTMLElement>('.moments')!;
 
@@ -79,7 +79,7 @@ const t = messages[language].landing;
   #landing h3 { margin-top: .5rem; font-size: clamp(1.5rem, 3vw, 3rem); }
   #landing p { color: var(--secondary); max-width: 48ch; }
   #landing .jumps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
-  #landing button {
+  #landing .jumps button {
     font: 500 .875rem var(--body);
     padding: .5rem .25rem;
     min-height: 44px;
@@ -89,8 +89,8 @@ const t = messages[language].landing;
     transition: border-color var(--duration), background-color var(--duration), color var(--duration);
     cursor: pointer;
   }
-  #landing button:hover { border-color: var(--signal); }
-  #landing button[aria-current] { background: var(--signal); color: var(--sky); border-color: var(--signal); }
+  #landing .jumps button:hover { border-color: var(--signal); }
+  #landing .jumps button[aria-current] { background: var(--signal); color: var(--sky); border-color: var(--signal); }
   #landing blockquote {
     font: 500 clamp(2rem, 5vw, 5rem)/1.12 var(--display);
     max-width: 24ch;
@@ -102,8 +102,8 @@ const t = messages[language].landing;
   #landing a { margin-right: 1.5rem; }
   @media (max-width: 1040px) {
     #landing .jumps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    #landing button { grid-column: span 2; }
-    #landing button:nth-last-child(-n+2) { grid-column: span 3; }
+    #landing .jumps button { grid-column: span 2; }
+    #landing .jumps button:nth-last-child(-n+2) { grid-column: span 3; }
   }
   @media (max-width: 850px) {
     #landing .descent { grid-template-columns: minmax(0, 1fr); }

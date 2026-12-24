@@ -133,7 +133,7 @@ const { previous, next } = t;
   #moonwalk .roll-heading { margin: var(--chapter-space) 0 var(--gap); }
   #moonwalk h3 { font-size: clamp(1.5rem, 3vw, 3rem); }
   #moonwalk .arrows { white-space: nowrap; }
-  #moonwalk button {
+  #moonwalk :is(.arrows, dialog) button {
     width: 46px;
     height: 46px;
     background: var(--space);
@@ -144,8 +144,8 @@ const { previous, next } = t;
     cursor: pointer;
     flex-shrink: 0;
   }
-  #moonwalk button:disabled { opacity: .4; cursor: default; }
-  #moonwalk button:enabled:hover { color: var(--signal); border-color: currentColor; }
+  #moonwalk :is(.arrows, dialog) button:disabled { opacity: .4; cursor: default; }
+  #moonwalk :is(.arrows, dialog) button:enabled:hover { color: var(--signal); border-color: currentColor; }
   #moonwalk .roll {
     display: flex;
     gap: var(--gap);

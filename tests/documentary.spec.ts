@@ -153,6 +153,39 @@ for (const lang of ['es', 'en']) {
       await expect(page.locator('#photo-name')).toContainText('2 / 6');
     });
 
+    test('controles de vídeo y alternativa nativa', async ({ page }) => {
+      const frame = page.locator('#launch .film-frame');
+      const video = frame.locator('video');
+      const play = frame.locator('.play');
+      await play.press('Enter');
+      await expect(video).toHaveJSProperty('paused', false);
+      await expect(frame.locator('.seek')).toBeEnabled();
+      await play.press('Space');
+      await expect(video).toHaveJSProperty('paused', true);
+      await frame.locator('.seek').press('End');
+      await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(15);
+      await frame.locator('.sound').click();
+      await expect(video).toHaveJSProperty('muted', false);
+      await frame.locator('.volume').press('ArrowLeft');
+      await expect(video).toHaveJSProperty('volume', .95);
+      for (const language of [lang === 'es' ? 'en' : 'es', '']) {
+        await frame.locator('.captions').selectOption(language);
+        await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
+          Array.from(v.textTracks).find(t => t.mode === 'showing')?.language ?? ''
+        )).toBe(language);
+      }
+      await frame.locator('.full').click();
+      await expect(page.locator('.film-frame:fullscreen')).toHaveCount(1);
+      await frame.locator('.full').click();
+      await expect(page.locator('.film-frame:fullscreen')).toHaveCount(0);
+      await frame.locator('.native').click();
+      await expect(video).toHaveJSProperty('controls', true);
+      await expect(play).toBeHidden();
+      await frame.locator('.native').click();
+      await expect(video).toHaveJSProperty('controls', false);
+      await expect(play).toBeVisible();
+    });
+
     test('vídeos, subtítulos y marcas del descenso', async ({ page }) => {
       const videos = page.locator('video');
       await expect(videos).toHaveCount(3);
@@ -164,7 +197,7 @@ for (const lang of ['es', 'en']) {
           Array.from(v.textTracks).find(t => t.mode === 'showing')?.cues?.length ?? 0
         )).toBeGreaterThan(0);
       }
-      await page.locator('#landing button').last().press('Enter');
+      await page.locator('#landing .jumps button').last().press('Enter');
       await expect.poll(() => videos.evaluateAll((items: HTMLVideoElement[]) =>
         items.map(v => v.paused))).toEqual([true, false, true]);
       await expect.poll(() => videos.nth(1).evaluate((v: HTMLVideoElement) => v.currentTime))
