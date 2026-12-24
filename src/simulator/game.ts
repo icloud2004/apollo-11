@@ -73,6 +73,34 @@ function eagle() {
 export function simulate() {
   const en = document.documentElement.lang === 'en';
   const panel = document.querySelector('section')!;
+  const selector = panel.querySelector('select')!;
+  const record = panel.querySelector('b')!;
+  const message = panel.querySelector('p')!;
+  const instructions = message.textContent;
+  const status = document.querySelector('strong')!;
+  const levels = [
+    { offset: 0, drift: 0, margin: 4, burn: 1 },
+    { offset: -4, drift: 0.85, margin: 2.5, burn: 2.6 },
+    { offset: 6, drift: -1.1, margin: 1.25, burn: 4.4 },
+  ];
+  let level = levels[0];
+  let elapsed = 0;
+  const bests = new Map<string, number>();
+  function best(points = 0) {
+    const key = `apollo-eagle-v1-${selector.value}`;
+    let previous = bests.get(key) ?? 0;
+    try {
+      const saved = Number(localStorage.getItem(key));
+      if (Number.isInteger(saved) && saved <= 1000) previous = Math.max(previous, saved);
+      if (points > previous) localStorage.setItem(key, String(points));
+    } catch {
+      // El récord se conserva en memoria si el navegador bloquea el almacenamiento.
+    }
+    const high = Math.max(previous, points);
+    bests.set(key, high);
+    record.textContent = high ? String(high) : '—';
+    return points > previous;
+  }
   const title = document.querySelector('h1')!;
   const start = document.querySelector<HTMLButtonElement>('#start')!;
   const stats = document.querySelectorAll('dd');
@@ -104,20 +132,22 @@ export function simulate() {
   );
   scene.add(new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 })));
   const updateLandscape = landscape(scene, canvas.dataset.earth!, render);
+  const markers = new T.Group();
+  scene.add(markers);
   for (const x of [-7, 7]) {
     const marker = new T.Mesh(
       new T.BoxGeometry(0.22, 1.4, 0.2),
       new T.MeshBasicMaterial({ color: 0xff642c }),
     );
     marker.position.set(x, 0.7, 3);
-    scene.add(marker);
+    markers.add(marker);
   }
   const strip = new T.Mesh(
     new T.BoxGeometry(14, 0.14, 0.1),
     new T.MeshBasicMaterial({ color: 0xff642c }),
   );
   strip.position.z = 3;
-  scene.add(strip);
+  markers.add(strip);
   const held = new Set<string>();
   const keys = ['ArrowLeft', 'ArrowUp', 'ArrowRight'];
   let x = 0,
@@ -142,7 +172,7 @@ export function simulate() {
     camera.right = -camera.left;
     camera.top = span / 2;
     camera.bottom = -span / 2;
-    camera.position.y = intro ? y + 2.7 - span * (height <= 550 ? -0.1 : 0.14) : span * (0.5 - bottom);
+    camera.position.y = intro ? y + 2.7 - span * (height <= 550 ? 0 : 0.14) : span * (0.5 - bottom);
     camera.position.x = intro && height <= 550 ? camera.left * 0.42 : 0;
     camera.updateProjectionMatrix();
     ship.position.set(x, y + 2.7, 0);
@@ -156,6 +186,31 @@ export function simulate() {
       `${Math.round((angle * 180) / Math.PI)}°`,
       `${Math.ceil(fuel)}%`,
     ].forEach((value, i) => (stats[i].textContent = value));
+    const fast = Math.abs(vy) > 2;
+    const sideways = Math.abs(vx) > 1;
+    const tilted = Math.abs(angle) > (8 * Math.PI) / 180;
+    const outside = Math.abs(x) > level.margin;
+    [false, fast, sideways, tilted, fuel < 20].forEach((danger, i) =>
+      stats[i].classList.toggle('danger', danger),
+    );
+    const brake =
+      vy < -2 && y < (vy * vy - 4) / (2 * (4 * Math.cos(angle) - 1.62)) + Math.abs(vy) * 0.85;
+    const warning =
+      fuel === 0
+        ? ['SIN COMBUSTIBLE', 'NO FUEL']
+        : brake
+          ? ['FRENA ↑', 'BRAKE ↑']
+          : y < 12 && tilted
+            ? ['NIVELA', 'LEVEL OUT']
+            : y < 12 && sideways
+              ? ['DERIVA', 'DRIFT']
+              : outside
+                ? ['FUERA DE ZONA', 'OFF TARGET']
+                : fuel < 20
+                  ? ['RESERVA', 'LOW FUEL']
+                  : null;
+    const label = running && warning ? warning[Number(en)] : 'EAGLE / LM-5';
+    if (status.textContent !== label) status.textContent = label;
   }
   function clear() {
     held.clear();
@@ -165,9 +220,14 @@ export function simulate() {
   function reset(play: boolean) {
     cancelAnimationFrame(frame);
     clear();
-    x = 0;
+    level = levels[selector.selectedIndex];
+    markers.scale.x = (3 + level.margin) / 7;
+    elapsed = 0;
+    best();
+    message.textContent = instructions;
+    x = play ? level.offset : 0;
     y = 38;
-    vx = 0;
+    vx = play ? level.drift : 0;
     vy = -1;
     angle = 0;
     fuel = 100;
@@ -181,11 +241,12 @@ export function simulate() {
   function step(now: number) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    elapsed += dt;
     const direction = Number(held.has(keys[2])) - Number(held.has(keys[0]));
     angle += (direction * 0.48 - angle) * (1 - Math.exp(-5 * dt));
     flame.visible = held.has(keys[1]) && fuel > 0;
-    const thrust = flame.visible ? 4 : 0;
-    fuel = Math.max(0, fuel - thrust * dt);
+    const thrust = flame.visible && dt > 0 ? Math.min(4, fuel / (level.burn * dt)) : 0;
+    fuel = Math.max(0, fuel - thrust * dt * level.burn);
     vx += Math.sin(angle) * thrust * dt;
     vy += (Math.cos(angle) * thrust - 1.62) * dt;
     x += vx * dt;
@@ -196,7 +257,7 @@ export function simulate() {
       const reason =
         y > 0
           ? ['Fuera de trayectoria', 'Off course']
-          : Math.abs(x) > 4
+          : Math.abs(x) > level.margin
             ? ['Fuera de la zona', 'Outside landing zone']
             : Math.abs(vy) > 2
               ? ['Descenso demasiado rápido', 'Descent too fast']
@@ -204,8 +265,21 @@ export function simulate() {
                 ? ['Exceso de velocidad lateral', 'Too much lateral speed']
                 : Math.abs(angle) > (8 * Math.PI) / 180
                   ? ['Inclinación excesiva', 'Too much tilt']
-                  : ['El Eagle ha aterrizado', 'The Eagle has landed'];
-      title.textContent = reason[Number(en)];
+                  : null;
+      title.textContent = reason
+        ? reason[Number(en)]
+        : en
+          ? 'The Eagle has landed'
+          : 'El Eagle ha aterrizado';
+      if (!reason) {
+        const precision = 1 - Math.abs(x) / level.margin;
+        const softness = 1 - (Math.abs(vy) / 2 + Math.abs(vx)) / 2;
+        const points = Math.round(
+          350 * precision + 350 * softness + 2 * fuel + 100 * Math.max(0, 1 - elapsed / 60),
+        );
+        const improved = best(points);
+        message.textContent = `${points} / 1000 · ${elapsed.toFixed(1)} s${improved ? (en ? ' · New best!' : ' · ¡Nuevo récord!') : ''}`;
+      }
       panel.hidden = false;
       start.textContent = en ? 'Fly again' : 'Volver a volar';
       start.focus();
@@ -226,6 +300,7 @@ export function simulate() {
     button.onlostpointercapture = () => press(i, false);
   });
   window.onkeydown = (e) => {
+    if (e.target === selector) return;
     if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) reset(true);
     if (keys.includes(e.key)) {
       e.preventDefault();
@@ -239,6 +314,10 @@ export function simulate() {
     render();
   };
   start.disabled = false;
+  selector.onchange = () => {
+    reset(false);
+    start.textContent = en ? 'Start descent' : 'Iniciar descenso';
+  };
   start.onclick = () => reset(true);
   document.querySelector<HTMLButtonElement>('#reset')!.onclick = () => reset(true);
   renderer.setSize(innerWidth, innerHeight, false);

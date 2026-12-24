@@ -24,6 +24,10 @@ En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y b
 
 El relieve y los cráteres se generan en `src/simulator/landscape.ts` y son ilustrativos. El terreno del fondo no afecta a las colisiones. La Tierra reutiliza la [fotografía del Apollo 17](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg) de la sección de trayectoria. Las partículas se muestran con el motor encendido por debajo de seis metros, salvo con movimiento reducido.
 
+Cada nivel modifica el margen de aterrizaje respecto al centro (±4, ±2,5 y ±1,25 m), la deriva inicial y el consumo del motor. Los límites de contacto son 2 m/s en vertical, 1 m/s en horizontal y 8° de inclinación. El aviso de frenado estima la distancia necesaria al empuje máximo con la inclinación actual.
+
+Solo se puntúan los aterrizajes correctos: hasta 350 puntos por precisión, 350 por suavidad, 200 por combustible y 100 por tiempo. El récord de cada nivel se guarda en `localStorage` y se comparte entre idiomas en el mismo navegador y origen.
+
 ### Ambientación opcional
 
 La pista [Ethereal Ambient Sound for Film, de Matio888](https://freesound.org/people/Matio888/sounds/797831/), se distribuye bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `public/audio/ambient.mp3` es una copia estéreo recodificada de 320 a 160 kb/s a 48 kHz. Acompaña el recorrido completo en bucle, incluidos la caminata y los créditos, con entrada gradual de tres segundos al 25 % de volumen.

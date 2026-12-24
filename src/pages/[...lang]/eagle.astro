@@ -22,7 +22,7 @@ const labels = en
     <canvas aria-hidden="true" data-earth={globe.src}></canvas>
     <header>
       <a href={en ? '/en/' : '/'}>← Apollo 11</a>
-      <strong>EAGLE / LM-5</strong>
+      <strong role="status">EAGLE / LM-5</strong>
       <button id="reset">{en ? 'Reset' : 'Reiniciar'}</button>
     </header>
     <dl>
@@ -41,6 +41,16 @@ const labels = en
           : 'Aterriza entre las marcas. Mantén ↑ para frenar y usa ← → para inclinarte.'}
       </p>
       <small>↕ ≤ 2 m/s · ↔ ≤ 1 m/s · ≤ 8°</small>
+      <div class="level">
+        <select aria-label={en ? 'Difficulty' : 'Dificultad'}>
+          <option value="cadet">{en ? 'Cadet' : 'Cadete'}</option>
+          <option value="astronaut">{en ? 'Astronaut' : 'Astronauta'}</option>
+          <option value="commander">{en ? 'Commander' : 'Comandante'}</option>
+        </select>
+        <span>
+          {en ? 'Best' : 'Récord'}: <b>—</b>
+        </span>
+      </div>
       <button id="start" disabled>
         {en ? 'Start descent' : 'Iniciar descenso'}
       </button>
@@ -130,6 +140,8 @@ const labels = en
     font-size: clamp(10px, 2.4vw, 20px);
   }
   section {
+    max-height: calc(100dvh - 125px);
+    overflow: auto;
     position: absolute;
     bottom: 4%;
     left: 50%;
@@ -140,6 +152,29 @@ const labels = en
     border-top: 1px solid #ff5722;
     padding: 16px;
     box-sizing: border-box;
+  }
+  .level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+  select {
+    color: inherit;
+    background: #111923;
+    border: 1px solid #ffffff66;
+    font: inherit;
+    padding: 10px;
+  }
+  b,
+  dd.danger {
+    color: #ff966e;
+  }
+  dd.danger {
+    text-decoration: underline double;
+    text-underline-offset: 3px;
   }
   h1 {
     font:
@@ -193,11 +228,16 @@ const labels = en
       font-size: 12px;
     }
     section {
+      max-height: calc(100dvh - 98px);
       left: 2%;
       transform: none;
       width: 40%;
       font-size: 12px;
       padding: 8px;
+    }
+    .level {
+      gap: 6px;
+      font-size: 11px;
     }
     footer {
       bottom: 1%;

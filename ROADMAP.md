@@ -28,5 +28,6 @@
 - [x] Refinar la iluminación y el movimiento de la Luna y animar el indicador de sonido.
 - [x] Prototipo independiente de descenso del Eagle con controles táctiles y de teclado.
 - [x] Detallar el Eagle y añadir el relieve, la Tierra y el polvo del descenso.
-- [ ] Revisar la dificultad antes de integrar el simulador.
+- [x] Añadir tres niveles, avisos de vuelo y récords locales por dificultad.
+- [ ] Integrar el simulador opcional en el documental.
 - [ ] Desplegar en Vercel y comprobar el dominio público.
