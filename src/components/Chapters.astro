@@ -1,5 +1,6 @@
 ---
 import OrbitMark from './OrbitMark.astro';
+import { existsSync } from 'node:fs';
 import { messages, type SectionProps as Props } from '../i18n';
 import { flightEvents, missionTimes } from '../data/mission';
 const { language } = Astro.props;
@@ -23,6 +24,9 @@ const chapters = [
   ['return', t.home.title],
 ] as const;
 const number = (n: number) => String(n).padStart(2, '0');
+const hasAmbience = ['space', 'human', 'flight'].every((track) =>
+  existsSync(`public/audio/${track}.mp3`),
+);
 ---
 
 <header id="chapter-bar">
@@ -38,6 +42,26 @@ const number = (n: number) => String(n).padStart(2, '0');
         <abbr aria-label={t.page.met}>MET</abbr> <span class="met-value"></span>
       </span>
     </div>
+    <button
+      id="ambience"
+      type="button"
+      hidden
+      data-ready={hasAmbience ? 'true' : undefined}
+      aria-label={t.page.ambience}
+      title={t.page.ambience}
+      aria-pressed="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M4 9v6M8 5v14M12 8v8M16 3v18M20 9v6" />
+      </svg>
+    </button>
     <nav aria-label={t.page.language}>
       <a
         lang="es"
@@ -265,6 +289,43 @@ const number = (n: number) => String(n).padStart(2, '0');
     margin-left: auto;
     position: relative;
     font-weight: 600;
+  }
+  #ambience:not([hidden]) {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    flex: 0 0 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    color: var(--secondary);
+    cursor: pointer;
+  }
+  #ambience[aria-pressed='true']:not([hidden]) {
+    color: var(--signal);
+  }
+  #chapter-bar #ambience:not([hidden]) + nav {
+    margin-left: 0;
+  }
+  @media (max-width: 440px) {
+    #chapter-bar:has(#ambience:not([hidden])) .brand span {
+      display: none;
+    }
+    #chapter-bar:has(#ambience:not([hidden])) .chapter-status:not([hidden]) {
+      min-width: 0;
+      overflow: hidden;
+    }
+  }
+  @media (max-width: 380px) {
+    #chapter-bar:has(#ambience:not([hidden])):has(.chapter-status:not([hidden])) .brand {
+      display: none;
+    }
+    #chapter-bar:has(#ambience:not([hidden])) .met {
+      font-size: 0.6875rem;
+    }
+    #chapter-bar:has(#ambience:not([hidden])) .bar-inner {
+      gap: 0.125rem;
+    }
   }
   @media (forced-colors: none) {
     #chapter-bar nav a[aria-current] {

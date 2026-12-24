@@ -18,6 +18,12 @@ Astro genera `/dust.webp` con Sharp durante la compilación. La textura conserva
 
 En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y bloque de texto al acercarse a la pantalla. Al activar el movimiento reducido se cancelan las observaciones y se restaura el texto original.
 
+### Ambientación opcional
+
+El control solo se habilita si al compilar existen las tres pistas autorizadas en `public/audio/`: `space.mp3` (portada y trayectoria), `human.mp3` (tripulación y regreso) y `flight.mp3` (cronología, Saturn V, lanzamiento y descenso). Deben admitir reproducción en bucle. Documentar autoría y permisos antes de distribuirlas. La caminata y los créditos quedan en silencio.
+
+El sonido empieza desactivado. El navegador recuerda la elección cuando permite almacenamiento local y puede requerir otra pulsación para iniciar el audio. Cualquier vídeo, incluso silenciado, pausa el ambiente. Este vuelve gradualmente cuando todos los vídeos están pausados o terminados, la pestaña es visible y el sonido sigue activado. Las pruebas usan un reproductor simulado.
+
 ### Fichas de vuelo
 
 La [reseña de Apollo 11 de la NASA](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) confirma las edades y el único vuelo previo de cada astronauta. El tiempo acumulado antes del Apollo 11 corresponde a [Gemini VIII](https://www.nasa.gov/mission/gemini-viii/), [Gemini XII](https://www.nasa.gov/mission/gemini-xii/) y [Gemini X](https://www.nasa.gov/mission/gemini-x/), redondeado al minuto.

@@ -10,7 +10,7 @@ for (const lang of ['es', 'en']) {
     });
 
     test('capítulos, foco, etapas e idioma', async ({ page, isMobile }) => {
-      const toggle = page.locator('#chapter-bar button');
+      const toggle = page.locator('#chapter-bar button[popovertarget]');
       await toggle.press('Enter');
       await expect(page.locator('#chapters')).toBeVisible();
       await page.keyboard.press('Escape');
@@ -304,7 +304,7 @@ for (const lang of ['es', 'en']) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.mouse.move(250, 350, { steps: 5 });
       await expect.poll(async () => (await snapshot()) !== still).toBe(true);
-      await page.locator('#chapter-bar button').click();
+      await page.locator('#chapter-bar button[popovertarget]').click();
       const pause = page.locator('#sky-toggle');
       await pause.click();
       await expect(pause).toHaveAttribute('data-paused', '');

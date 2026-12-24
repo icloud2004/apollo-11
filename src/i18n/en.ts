@@ -16,6 +16,7 @@ export const en = {
     custom: 'Use Apollo 11 controls',
   },
   page: {
+    ambience: 'Ambient sound',
     description:
       'Follow Apollo 11 from liftoff to splashdown. Explore the Saturn V, listen to the crew and see photographs from the first crewed Moon landing.',
     previewAlt: 'The lunar module Eagle and Earth above the lunar horizon. Michael Collins, NASA.',
