@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { animateIntro } from './intro';
+import { animateChapters } from './chapters';
 import { animateJourney } from './journey';
 import { animateTotals } from './totals';
 import { trackStages, revealStages } from './saturn';
@@ -20,19 +21,10 @@ const media = gsap.matchMedia();
 media.add('(prefers-reduced-motion: no-preference) and (min-height: 531px)', animateJourney);
 media.add('all', trackStages);
 media.add('(prefers-reduced-motion: no-preference)', animateTotals);
+media.add('(prefers-reduced-motion: no-preference)', animateChapters);
 media.add('(prefers-reduced-motion: no-preference)', () => {
   animateIntro();
   revealStages();
-  for (const section of gsap.utils.toArray<HTMLElement>('main > section:not(.cover)')) {
-    const heading = section.querySelector('h2');
-    if (!heading) continue;
-    gsap.from(heading, {
-      opacity: 0.65,
-      y: 12,
-      ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 72%', scrub: true },
-    });
-  }
   for (const trigger of ['.recovery', '.epilogue']) {
     gsap.from(`${trigger} img`, {
       opacity: 0.35,

@@ -149,6 +149,19 @@ for (const lang of ['es', 'en']) {
       await expect(page.locator('dialog')).toBeHidden();
     });
 
+    test('los títulos conservan su texto al cambiar la preferencia de movimiento', async ({ page }) => {
+      const heading = page.locator('#walk-title');
+      const name = await heading.innerText();
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await expect(heading.locator('span')).toHaveCount(name.split(/\s+/).length);
+      await expect(heading).toHaveAccessibleName(name);
+      await heading.scrollIntoViewIfNeeded();
+      await expect(heading.locator('span').last()).toHaveCSS('opacity', '1');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(heading.locator('span')).toHaveCount(0);
+      await expect(heading).toHaveAccessibleName(name);
+    });
+
     test('cifras finales con y sin animación', async ({ page }) => {
       const totals = page.locator('.finale .total');
       const counters = page.locator('.finale .counter');

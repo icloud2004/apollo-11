@@ -147,12 +147,19 @@ export function createSky() {
   }
 
   function applyScene(instant = false) {
-    const [opacity, light] =
-      scenes[credits && chapter === 'return' ? 'credits' : chapter] ?? scenes.apollo;
-    const duration = instant || still() ? 0 : 0.85;
-    sky.dataset.scene = credits && chapter === 'return' ? 'credits' : chapter;
-    gsap.to(sky, { opacity, duration, overwrite: true });
-    gsap.to(canvas, { opacity: light, duration, overwrite: true });
+    const scene = credits && chapter === 'return' ? 'credits' : chapter;
+    const [opacity, light] = scenes[scene] ?? scenes.apollo;
+    const lunar = scene === 'landing' || scene === 'moonwalk';
+    const duration = instant || still() ? 0 : lunar ? 1.2 : 0.85;
+    sky.dataset.scene = scene;
+    // Las estrellas se atenúan antes de que el cielo termine de oscurecerse.
+    gsap.to(sky, { opacity, duration, ease: 'sine.inOut', overwrite: true });
+    gsap.to(canvas, {
+      opacity: light,
+      duration: lunar ? duration * 0.65 : duration,
+      ease: 'sine.out',
+      overwrite: true,
+    });
     visible = light > 0;
     scroll = still() ? 0 : scrollY;
     schedule();
