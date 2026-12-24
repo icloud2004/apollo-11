@@ -266,11 +266,13 @@ for (const lang of ['es', 'en']) {
         await video.scrollIntoViewIfNeeded();
         await video.evaluate((v: HTMLVideoElement) => v.play());
         await expect
-          .poll(() =>
-            video.evaluate(
-              (v: HTMLVideoElement) =>
-                Array.from(v.textTracks).find((t) => t.mode === 'showing')?.cues?.length ?? 0,
-            ),
+          .poll(
+            () =>
+              video.evaluate(
+                (v: HTMLVideoElement) =>
+                  Array.from(v.textTracks).find((t) => t.mode === 'showing')?.cues?.length ?? 0,
+              ),
+            { timeout: 15000 },
           )
           .toBeGreaterThan(0);
       }

@@ -78,7 +78,7 @@ Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas
 
 ### Calidad y seguridad
 
-[GitHub Actions](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ejecuta `.github/workflows/ci.yml` en cada push y pull request. Windows comprueba ESLint y Prettier y prueba Edge, Edge móvil simulado y Firefox. macOS prueba WebKit en paralelo. Cada sistema instala las dependencias con `npm ci`, valida los tipos, compila con Node.js 24.21.0 y ejecuta Playwright con dos trabajadores.
+[GitHub Actions](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ejecuta `.github/workflows/ci.yml` en cada push y pull request. Windows comprueba ESLint y Prettier y prueba Edge, Edge móvil simulado y Firefox en serie para limitar la contención entre vídeo y WebGL. macOS prueba WebKit con dos trabajadores. Cada sistema instala las dependencias con `npm ci`, valida los tipos y compila con Node.js 24.21.0.
 
 Si falla una prueba, descarga `playwright-traces-<sistema>` desde la ejecución en Actions. Las trazas se conservan cinco días. Para reproducir la suite completa en local, ejecuta `npm run build` y luego `npx playwright test --workers=2` con los navegadores instalados.
 
