@@ -1,4 +1,5 @@
 ---
+import OrbitMark from './OrbitMark.astro';
 import { messages, type SectionProps as Props } from '../i18n';
 import { flightEvents, missionTimes } from '../data/mission';
 const { language } = Astro.props;
@@ -27,19 +28,7 @@ const number = (n: number) => String(n).padStart(2, '0');
 <header id="chapter-bar">
   <div class="container bar-inner">
     <a class="brand" href="#apollo" aria-label={t.page.program}>
-      <svg
-        width="42"
-        height="42"
-        viewBox="0 0 48 48"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        aria-hidden="true"
-      >
-        <circle cx="24" cy="24" r="15" />
-        <ellipse cx="24" cy="24" rx="26" ry="6" transform="rotate(-39 24 24)" />
-        <circle cx="40" cy="9" r="3" fill="var(--signal)" stroke="none" />
-      </svg>
+      <OrbitMark />
       <span>{t.page.program}</span>
     </a>
     <div class="chapter-status" hidden>

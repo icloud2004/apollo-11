@@ -21,5 +21,5 @@
 - [x] 16.3 · Situar el alunizaje en un mapa interactivo.
 - [x] 16.4 · Ampliar la información de la galería.
 - [x] 16.5 · Refinar las transiciones entre capítulos.
-- [ ] 16.6 · Completar el pie de página y los créditos.
+- [x] 16.6 · Completar el pie de página y los créditos.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

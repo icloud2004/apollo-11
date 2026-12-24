@@ -166,10 +166,17 @@ export function createSky() {
   }
 
   new ResizeObserver(resize).observe(sky);
-  new IntersectionObserver(([entry]) => {
-    credits = entry.isIntersecting;
+  const visibleCredits = new Set<Element>();
+  const closing = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleCredits.add(entry.target);
+      else visibleCredits.delete(entry.target);
+    }
+    if (credits === visibleCredits.size > 0) return;
+    credits = visibleCredits.size > 0;
     if (chapter === 'return') applyScene();
-  }).observe(document.querySelector('.epilogue')!);
+  });
+  document.querySelectorAll('.epilogue, #credits').forEach((element) => closing.observe(element));
   window.addEventListener(
     'pointermove',
     (event) => {

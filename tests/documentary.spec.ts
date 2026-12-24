@@ -335,6 +335,21 @@ for (const lang of ['es', 'en']) {
       await expect(page.locator('#travelled')).toHaveAttribute('stroke-dashoffset', '1');
     });
 
+    test('los créditos mantienen el cielo final y enlazan el proyecto', async ({ page }) => {
+      const footer = page.getByRole('contentinfo');
+      await footer.evaluate((element) => element.scrollIntoView({ block: 'end' }));
+      await expect(page.locator('#space')).toHaveAttribute('data-scene', 'credits');
+      await expect(footer.getByRole('heading')).toHaveCount(2);
+      await expect(footer.getByRole('link', { name: 'EmilioCDZ' })).toHaveAttribute(
+        'href',
+        'https://github.com/icloud2004',
+      );
+      await expect(footer.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+        'href',
+        'https://github.com/icloud2004/apollo-11',
+      );
+    });
+
     test('accesibilidad y ancho de página', async ({ page }) => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         page.viewportSize()!.width,

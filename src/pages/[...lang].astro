@@ -11,6 +11,7 @@ import Moonwalk from '../components/Moonwalk.astro';
 import Return from '../components/Return.astro';
 import Chapters from '../components/Chapters.astro';
 import Metadata from '../components/Metadata.astro';
+import OrbitMark from '../components/OrbitMark.astro';
 
 import { messages, type Locale } from '../i18n';
 
@@ -91,17 +92,36 @@ const t = messages[language].page;
       <Moonwalk language={language} />
       <Return language={language} />
     </main>
-    <footer class="container">
-      <a href="https://www.nasa.gov/mission/apollo-11/">NASA: Apollo 11</a>
-      <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg">{t.earth}</a>
+    <footer class="container" id="credits">
       <div>
+        <div class="signature">
+          <OrbitMark /> Apollo 11
+        </div>
+        <p>{t.independent}</p>
+        <p>
+          {t.author} <a href="https://github.com/icloud2004">EmilioCDZ</a>
+        </p>
+        <a href="https://github.com/icloud2004/apollo-11">
+          {t.code} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div>
+        <h2>{t.sources}</h2>
+        <a href="https://www.nasa.gov/mission/apollo-11/">NASA: Apollo 11</a>
+        <a href="https://apollojournals.org/alsj/a11/images11.html">Apollo Lunar Surface Journal</a>
+        <a href="https://svs.gsfc.nasa.gov/4720/">{t.mapCredit}</a>
+      </div>
+      <div>
+        <h2>{t.credits}</h2>
+        <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg">{t.earth}</a>
         <a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">
           FullMoon2010, Gregory H. Revera
         </a>
-        {t.credit}
-        <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+        <p>
+          {t.credit} <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+        </p>
+        <a href="/fonts.txt">{t.licenses}</a>
       </div>
-      <a href="/fonts.txt">{t.licenses}</a>
     </footer>
     <script>
       import '../animations/mission';

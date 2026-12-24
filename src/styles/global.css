@@ -392,19 +392,57 @@ footer a:hover {
   color: var(--moon);
 }
 footer.container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  column-gap: var(--gap);
-  padding-block: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.25fr;
+  gap: 2rem var(--gap);
+  padding-block: clamp(2rem, 5vw, 4rem);
   border-top: 1px solid color-mix(in srgb, var(--secondary) 25%, transparent);
+}
+footer .signature,
+footer h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin: 0 0 0.75rem;
+  color: var(--moon);
+  font: 500 1.25rem/1.2 var(--display);
+}
+footer .signature {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+footer p {
+  margin: 0;
+}
+footer > div > a {
+  display: flex;
+  width: fit-content;
+  gap: 0.5rem;
 }
 footer a {
   color: inherit;
+  text-decoration-color: var(--control-border);
 }
-footer div {
-  text-wrap: pretty;
+footer a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--signal);
+}
+footer a span {
+  color: var(--signal);
+}
+@media (max-width: 62rem) {
+  footer.container {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  footer > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 42rem) {
+  footer.container {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
 }
 
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
