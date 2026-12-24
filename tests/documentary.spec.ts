@@ -38,6 +38,27 @@ for (const lang of ['es', 'en']) {
       await expect(page).toHaveURL(lang === 'es' ? '/en/#saturn' : '/#saturn');
     });
 
+    test('el Saturn V sincroniza las piezas con sus explicaciones', async ({ page, isMobile }) => {
+      await page.locator('#saturn').evaluate(el => el.scrollIntoView());
+      const selected = page.locator('.diagram .stage.selected');
+      for (const id of ['apollo-csm', 's-ivb', 's-ii', 's-ic']) {
+        const link = page.locator(`.diagram a[href="#${id}"]`);
+        if (isMobile) await link.tap();
+        else await link.press('Enter');
+        await expect(link).toHaveAttribute('aria-current', 'location');
+        await expect(selected).toHaveAttribute('data-stage', id);
+        await expect(selected).toHaveCSS('transform', 'none');
+      }
+      if (!isMobile) {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.locator('.diagram a').first().hover();
+        await expect(selected).toHaveAttribute('data-stage', 'apollo-csm');
+        await expect(page.locator('.stage[data-stage="s-ic"]')).not.toHaveCSS('transform', 'none');
+        await page.mouse.move(0, 0);
+        await expect(selected).toHaveAttribute('data-stage', 's-ic');
+      }
+    });
+
     test('cambio rápido de astronauta y movimiento reducido', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const profiles = page.locator('.crew summary');

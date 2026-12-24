@@ -29,5 +29,6 @@ La portada se lee como un fotograma. En escritorio, dejar el tercio izquierdo en
 - `--gap`: separación de 1 a 2rem dentro del grupo de texto. `--duration`: 180ms para controles y 0ms con movimiento reducido.
 - `--chapter-space`: separación entre capítulos, de 3.5 a 7rem. Los enlaces de fuentes se muestran en gris y subrayados para distinguirlos de las acciones del recorrido.
 - En la trayectoria, la línea naranja sigue a la nave y el tramo pendiente se mantiene punteado. Con movimiento reducido se muestra la ruta completa en reposo.
+- El Saturn V separa ligeramente los módulos para identificar la pieza descrita. Es una vista ilustrativa, no una simulación de la secuencia de vuelo. Con movimiento reducido se mantienen el brillo y el indicador naranja sin desplazar las piezas.
 
 Fuentes locales distribuidas por Fontsource bajo SIL OFL 1.1: [Space Grotesk](https://fontsource.org/fonts/space-grotesk), [Inter](https://fontsource.org/fonts/inter) e [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono).
