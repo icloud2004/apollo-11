@@ -26,7 +26,9 @@ export const es = {
     explore: "Explorar la misión",
     month: "Julio de 1969",
     meet: "Conocer a la tripulación",
-    credit: " (recorte y sombreado) "
+    credit: " (recorte, conversión y sombreado) ",
+    licenses: "Licencias tipográficas",
+    earth: "Tierra: tripulación del Apollo 17, NASA (1972)"
   },
   crew: {
     commander: "Comandante",
@@ -103,7 +105,7 @@ export const es = {
       },
       5940: {
         title: "El horizonte lunar",
-        text: "Sin una atmósfera que disperse la luz del Sol, el cielo se ve negro incluso de día."
+        text: "La exosfera de la Luna es tan tenue que apenas dispersa la luz solar. Por eso el cielo se ve negro incluso de día."
       },
       5949: {
         title: "Aldrin y el Eagle",

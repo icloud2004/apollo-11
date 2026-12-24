@@ -28,7 +28,9 @@ export const en = {
     explore: "Explore the mission",
     month: "July 1969",
     meet: "Meet the crew",
-    credit: " (cropped and shaded) "
+    credit: " (cropped, converted and shaded) ",
+    licenses: "Font licenses",
+    earth: "Earth: Apollo 17 crew, NASA (1972)"
   },
   crew: {
     commander: "Commander",
@@ -105,7 +107,7 @@ export const en = {
       },
       5940: {
         title: "The lunar horizon",
-        text: "Without an atmosphere to scatter sunlight, the sky looks black even in daylight."
+        text: "The Moon’s exosphere is so thin that it scatters very little sunlight. That’s why the sky looks black even in daylight."
       },
       5949: {
         title: "Aldrin and Eagle",

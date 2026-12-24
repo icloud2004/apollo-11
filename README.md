@@ -38,6 +38,12 @@ Define `SITE_URL` en el entorno de compilación con el origen público HTTPS del
 
 ## Fuentes y licencia
 
+Uso educativo independiente, sin patrocinio de la NASA. Consulta las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) antes de reutilizar el material, especialmente los retratos y las insignias. La licencia MIT del código no cubre estos recursos.
+
+La [síntesis SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) sitúa el alunizaje el 20 de julio a las 20:17:39 GMT y el primer contacto de Armstrong con la superficie el 21 a las 02:56:15 GMT. La fecha del primer paso en la costa este de EE. UU. era todavía el día 20. Para la explicación de la exosfera en AS11-40-5940, véase [Moon Facts](https://science.nasa.gov/moon/facts/).
+
+Inter, Space Grotesk e IBM Plex Mono: SIL Open Font License 1.1. `/fonts.txt` incluye los avisos y las licencias completos de los paquetes Fontsource instalados. GSAP y sus plugins se usan bajo la [licencia estándar de GSAP](https://gsap.com/standard-license/).
+
 Regreso: [resumen de misión SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) y [recuperación en el Pacífico](https://www.nasa.gov/history/50-years-ago-hornet-3-the-recovery-of-apollo-11/). Duraciones redondeadas al segundo. Imágenes del Apollo Lunar Surface Journal: [AS11-44-6642](https://apollojournals.org/alsj/a11/AS11-44-6642HR.jpg) (Michael Collins/NASA) y [KSC-69PC-467](https://apollojournals.org/alsj/a11/ap11-KSC-69PC-467HR.jpg) (NASA), dominio público en EE. UU., redimensionadas y convertidas a WebP.
 
 Caminata lunar: [primeros pasos de Armstrong](https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv), NASA, dominio público en EE. UU. Fragmento de 00:35 a 00:58, convertido a MP4, con fotograma y subtítulos bilingües. [Referencia temporal](https://commons.wikimedia.org/wiki/TimedText:Apollo_11_Landing_-_first_steps_on_the_moon.ogv.en.srt). El artículo inglés entre corchetes indica que no se distingue claramente en la grabación.
@@ -56,5 +62,6 @@ Punto de partida: [NASA — Apollo 11](https://www.nasa.gov/mission/apollo-11/) 
 
 El código se distribuye bajo [licencia MIT](LICENSE). Las fotografías, grabaciones y demás recursos de terceros conservan sus propias condiciones de uso.
 
-`src/moon.webp`: [FullMoon2010](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), Gregory H. Revera, 2010. Recorte, conversión a WebP y tratamiento de luz mediante CSS. La imagen adaptada se distribuye bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Es una ilustración fotográfica posterior a la misión.
+`src/moon.webp`: [FullMoon2010](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), Gregory H. Revera, 2010. Recorte, conversión a WebP y AVIF y sombreado mediante CSS y SVG. Las adaptaciones de la imagen se distribuyen bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Es una ilustración fotográfica posterior a la misión.
+
 Retratos oficiales de la NASA (dominio público en EE. UU., recortados y convertidos a WebP): [Armstrong](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg), [Aldrin](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin.jpg) y [Collins](https://commons.wikimedia.org/wiki/File:Michael_Collins_(S69-31742).jpg).
