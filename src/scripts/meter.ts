@@ -25,7 +25,7 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement) {
   }
 
   function draw(now: number) {
-    if (!analyser || reduced.matches || audio.paused || document.hidden) return;
+    if (!analyser || reduced.matches || audio.paused || document.hidden) return reset();
     frame = requestAnimationFrame(draw);
     if (now - last < 65) return;
     last = now;
