@@ -53,7 +53,8 @@ export async function createLunarScene(
         float value = pow(data.g,1.65) * (.042 + day * (.22 + 1.68*diffuse));
         value += .10 * day * pow(1.-max(globe.z,0.),4.);
         if (value > .60) value = .60 + .37 * (1.-exp(-2.3*(value-.60)));
-        gl_FragColor = vec4(vec3(.98,.99,1.) * value,1.);
+        vec3 shadow = vec3(.012,.027,.047) * (1.-smoothstep(.0,.18,value));
+        gl_FragColor = vec4(vec3(.98,.99,1.) * value + shadow,1.);
       }`,
   });
   const globe = new Mesh(new SphereGeometry(1, compact ? 96 : 160, 96), material);

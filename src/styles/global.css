@@ -138,8 +138,7 @@ body {
 }
 
 .cover {
-  /* El disco y su sombra quedan delante del campo estelar incluso durante el zoom. */
-  background: linear-gradient(90deg, transparent 42%, #000 54%);
+  background: radial-gradient(ellipse 58% 85% at 86% 52%, rgb(0 0 0 / 60%), transparent);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -157,6 +156,12 @@ body {
   top: 52%;
   transform: translateY(-50%);
   pointer-events: none;
+}
+/* La sombra sigue al disco durante el zoom y oculta las estrellas solo bajo la Luna. */
+.moon picture {
+  display: block;
+  clip-path: circle(50%);
+  background: linear-gradient(155deg, #020408 18%, #060e19 76%, #03070c);
 }
 .moon canvas {
   position: absolute;
@@ -179,9 +184,9 @@ body {
   .cover:has(.moon[data-rendered])::after {
     content: '';
     position: absolute;
-    inset: 0 0 auto 50%;
+    inset: 0 0 auto;
     height: calc(var(--bar) + 12svh);
-    background: linear-gradient(#000b, #0009 45%, transparent);
+    background: radial-gradient(ellipse 47% 100% at 90% 0%, #000b 22%, transparent);
     pointer-events: none;
   }
 }
@@ -509,9 +514,9 @@ footer a span {
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
   .cover {
     background: radial-gradient(
-      circle min(68vw, 42svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)),
-      #000 85%,
-      transparent 106%
+      circle min(88vw, 54svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)),
+      rgb(0 0 0 / 60%),
+      transparent
     );
   }
   .moon {
@@ -521,11 +526,14 @@ footer a span {
     top: 12%;
     transform: none;
   }
+  .moon picture {
+    mask-image: linear-gradient(black 58%, transparent 90%);
+  }
   .moon img {
-    mask-image: linear-gradient(black 5%, #0009 30%, transparent 56%);
+    mask-image: linear-gradient(black 5%, #0009 30%, #0002 49%, transparent 62%);
   }
   .moon canvas {
-    mask-image: linear-gradient(black 33%, transparent 58%);
+    mask-image: linear-gradient(black 31%, #000c 41%, #0002 54%, transparent 62%);
   }
   .moon::before {
     mask-image: radial-gradient(ellipse 50% 32% at 35% 9%, black, transparent);
