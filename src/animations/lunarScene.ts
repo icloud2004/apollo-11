@@ -67,10 +67,6 @@ export async function createLunarScene(
     frame = 0,
     last = 0,
     elapsed = 0;
-  let x = 0,
-    y = 0,
-    targetX = 0,
-    targetY = 0;
   function resize() {
     const side = Math.min(
       compact ? 800 : 1536,
@@ -85,26 +81,15 @@ export async function createLunarScene(
     if (delta < 1000 / (compact ? 16 : 24)) return;
     last = now;
     elapsed += delta / 1000;
-    const ease = 1 - Math.exp(-delta / 380);
-    x += (targetX - x) * ease;
-    y += (targetY - y) * ease;
     // Centrar el giro para mantener el limbo dentro del mapa de ±108°.
     const turn = (Math.PI / 12) * Math.sin((2 * Math.PI * elapsed) / 90);
-    globe.rotation.set(0.035 + y * 0.025, turn + x * 0.04, -0.09);
-    if (portrait.matches) light.set(-0.32 + x * 0.1, 0.95 - y * 0.08, 0.09);
-    else light.set(-0.95 + x * 0.07, 0.32 - y * 0.12, 0.06 + x * 0.11);
+    globe.rotation.set(0.035, turn, -0.09);
+    if (portrait.matches) light.set(-0.32, 0.95, 0.09);
+    else light.set(-0.95, 0.32, 0.06);
     light.normalize();
     renderer.render(scene, camera);
     if (!context.isContextLost() && !moon.hasAttribute('data-rendered'))
       moon.setAttribute('data-rendered', '');
-  }
-  function pointer(event: PointerEvent) {
-    if (event.pointerType !== 'mouse') return;
-    targetX = (2 * event.clientX) / innerWidth - 1;
-    targetY = (2 * event.clientY) / innerHeight - 1;
-  }
-  function reset() {
-    targetX = targetY = 0;
   }
   function setActive(value: boolean) {
     if (active === value) return;
@@ -112,14 +97,9 @@ export async function createLunarScene(
     cancelAnimationFrame(frame);
     if (active) {
       resize();
-      window.addEventListener('pointermove', pointer);
-      document.addEventListener('pointerleave', reset);
       frame = requestAnimationFrame(draw);
-    } else {
-      window.removeEventListener('pointermove', pointer);
-      document.removeEventListener('pointerleave', reset);
-      if (document.querySelector('#space[data-static]')) moon.removeAttribute('data-rendered');
-      reset();
+    } else if (document.querySelector('#space[data-static]')) {
+      moon.removeAttribute('data-rendered');
     }
   }
   new ResizeObserver(() => {

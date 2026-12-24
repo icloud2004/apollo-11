@@ -10,7 +10,7 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 
 El sombreado exterior de la portada se desvanece desde un 60 % de opacidad. La sombra interior sigue el disco en ambas versiones. En móvil, la máscara inferior se funde con el cielo antes del título.
 
-La fotografía de la portada conserva el encuadre. El borde iluminado, la deriva y el paralaje son efectos ilustrativos. La pausa del cielo detiene también el movimiento ambiental de la Luna. Las cinco barras responden a la pista con Web Audio. Sin analizador, una animación indica la reproducción. En pausa o con movimiento reducido permanecen estáticas.
+La Luna 3D gira ±15° en ciclos de 90 segundos bajo una luz fija. La deriva y el acercamiento al desplazarse se mantienen también en la fotografía de respaldo. Solo las estrellas reaccionan al cursor. La pausa del cielo detiene también el movimiento ambiental de la Luna. Las cinco barras responden a la pista con Web Audio. Sin analizador, una animación indica la reproducción. En pausa o con movimiento reducido permanecen estáticas.
 
 Los retratos, las miniaturas y las fotografías del regreso se funden con el fondo mediante máscaras CSS. Los ajustes de contraste y saturación son solo de presentación. El visor muestra las imágenes sin estos efectos.
 

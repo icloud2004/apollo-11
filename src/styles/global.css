@@ -211,7 +211,7 @@ body {
     transparent 100%
   );
   mask-image: radial-gradient(ellipse 38% 54% at 13% 31%, black, transparent);
-  opacity: var(--rim-light, 0.72);
+  opacity: 0.72;
 }
 @media (prefers-reduced-motion: no-preference) {
   #space:not([data-static]) ~ main .moon {
@@ -546,7 +546,6 @@ footer a span {
     );
   }
   .moon {
-    --moon-offset: 0%;
     width: min(135vw, 83svh);
     left: 12%;
     top: 12%;
