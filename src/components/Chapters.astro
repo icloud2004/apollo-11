@@ -77,6 +77,25 @@ const number = (n: number) => String(n).padStart(2, '0');
   });
 
   let active = -1;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function stopTitleMotion() {
+    for (const element of [name, count]) {
+      element.getAnimations().forEach(animation => animation.cancel());
+    }
+  }
+  reducedMotion.addEventListener('change', stopTitleMotion);
+
+  function revealTitle(direction: number) {
+    stopTitleMotion();
+    if (status.hidden || reducedMotion.matches) return;
+    const easing = 'cubic-bezier(.2,.7,.25,1)';
+    count.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 220, easing });
+    name.animate([
+      { opacity: 0, transform: `translateY(${direction * 7}px)` },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 350, easing });
+  }
+
   function update() {
     const distance = document.documentElement.scrollHeight - innerHeight;
     const fraction = Math.max(0, Math.min(1, scrollY / Math.max(distance, 1)));
@@ -88,6 +107,7 @@ const number = (n: number) => String(n).padStart(2, '0');
     progress.style.transform = `scaleX(${fraction})`;
     bar.toggleAttribute('data-scrolled', scrollY > 32);
     if (index === active) return;
+    const direction = index > active ? 1 : -1;
     if (active >= 0) chapters[active].link.removeAttribute('aria-current');
     active = index;
     const { link } = chapters[index];
@@ -96,6 +116,7 @@ const number = (n: number) => String(n).padStart(2, '0');
     name.textContent = index ? link.textContent : '';
     status.hidden = !index;
     count.textContent = `${link.dataset.number} / ${String(chapters.length).padStart(2, '0')}`;
+    revealTitle(direction);
     for (const language of languages) language.hash = index ? link.hash : '';
   }
   let pending = false;
