@@ -12,6 +12,12 @@
 
 El SVG del Saturn V es una ilustración original con proporciones aproximadas. Referencia: [What Was the Saturn V? (NASA)](https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/).
 
+### Fichas de vuelo
+
+La [reseña de Apollo 11 de la NASA](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) confirma las edades y el único vuelo previo de cada astronauta. El tiempo acumulado antes del Apollo 11 corresponde a [Gemini VIII](https://www.nasa.gov/mission/gemini-viii/), [Gemini XII](https://www.nasa.gov/mission/gemini-xii/) y [Gemini X](https://www.nasa.gov/mission/gemini-x/), redondeado al minuto.
+
+NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-11_Launch_Vehicle-Spacecraft_Key_Facts.htm) y [S-IVB](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-12_Launch_Vehicle-Spacecraft_Key_Facts.htm). Se convirtieron los pies a metros (× 0,3048) y las [masas totales de las etapas](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm) de libras a toneladas (× 0,00045359237). Las tres masas corresponden al mismo instante, 6,4 segundos antes del despegue. La [cronología](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) permite calcular los intervalos hasta el apagado de los últimos motores de cada etapa, redondeados al segundo.
+
 ## Desarrollo local
 
 Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas y `npm run dev` para iniciar el servidor. Abre la URL indicada en la terminal: `/` muestra español y `/en/` muestra inglés.

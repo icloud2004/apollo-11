@@ -4,24 +4,34 @@ import neil from '../neil.webp';
 import { Image } from 'astro:assets';
 import buzz from '../buzz.webp';
 import michael from '../michael.webp';
+import FlightFacts from './FlightFacts.astro';
 
 const { language } = Astro.props;
 const t = messages[language].crew;
 const crew = [
   {
     name: 'Neil Armstrong',
+    age: 38,
+    gemini: 8,
+    previousTime: '10 h 41 min',
     image: neil,
     role: t.commander,
     bio: t.armstrong,
   },
   {
     name: 'Buzz Aldrin',
+    age: 39,
+    gemini: 12,
+    previousTime: '94 h 35 min',
     image: buzz,
     role: t.lunarPilot,
     bio: t.aldrin,
   },
   {
     name: 'Michael Collins',
+    age: 38,
+    gemini: 10,
+    previousTime: '70 h 47 min',
     image: michael,
     role: t.commandPilot,
     bio: t.collins,
@@ -31,7 +41,7 @@ const crew = [
 
 <section class="container crew" aria-labelledby="crew-title">
   <h2 id="crew-title">{t.title}</h2>
-  {crew.map(({ name, image, role, bio }, index) => (
+  {crew.map(({ name, image, role, bio, age, gemini, previousTime }, index) => (
     <details name="crew" open={index === 0}>
       <summary>
         {name}
@@ -52,6 +62,13 @@ const crew = [
         </div>
         <strong>{role}</strong>
         <p>{bio}</p>
+        <FlightFacts
+          facts={[
+            [t.age, `${age} ${t.years}`],
+            [t.previous, `Gemini ${gemini}`],
+            [t.time, previousTime],
+          ]}
+        />
       </div>
     </details>
   ))}
@@ -148,7 +165,7 @@ const crew = [
     }
     p {
       max-width: 52ch;
-      margin-bottom: 2rem;
+      margin-bottom: 1.25rem;
     }
     small {
       display: block;

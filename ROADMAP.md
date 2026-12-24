@@ -17,7 +17,7 @@
 - [x] Automatizar las pruebas y la compilación con GitHub Actions.
 - [x] Documentar el proyecto en español e inglés con capturas y métricas.
 - [x] 16.1 · Afinar la tipografía, los botones y el selector de idioma.
-- [ ] 16.2 · Ampliar los datos de la tripulación y del Saturn V.
+- [x] 16.2 · Ampliar los datos de la tripulación y del Saturn V.
 - [ ] 16.3 · Situar el alunizaje en un mapa interactivo.
 - [ ] 16.4 · Ampliar la información de la galería.
 - [ ] 16.5 · Refinar las transiciones entre capítulos.

@@ -51,6 +51,10 @@ export const en = {
     earth: 'Earth: Apollo 17 crew, NASA (1972)',
   },
   crew: {
+    age: 'Age at launch',
+    years: 'years',
+    previous: 'Previous flight',
+    time: 'Time on Gemini',
     commander: 'Commander',
     armstrong:
       'In 1966, Armstrong commanded Gemini 8 during the first docking of two vehicles in orbit. Three years later, he took control of Eagle to avoid a field of boulders and land in the Sea of Tranquility.',
@@ -64,18 +68,21 @@ export const en = {
     portraits: 'Portraits',
   },
   saturn: {
+    stageHeight: 'Height',
+    mass: 'Mass at ground ignition',
+    engines: 'Engines',
     spacecraft: 'The Apollo spacecraft',
     spacecraftText:
       'At launch, all three astronauts rode in the command module Columbia. The lunar module Eagle was stowed inside the tapered adapter beneath the service module.',
     third: 'Third stage',
     thirdText:
-      'One J-2 engine did two jobs. Its first burn put the crew into Earth orbit. The second accelerated the spacecraft onto a path to the Moon.',
+      'Burning liquid hydrogen and liquid oxygen, the J-2 fired for 2 min 27 s to reach Earth orbit. It restarted for another 5 min 47 s to send the spacecraft toward the Moon.',
     second: 'Second stage',
     secondText:
-      'After the first stage separated, five J-2 engines burned liquid hydrogen with liquid oxygen. Over roughly six minutes they supplied much of the speed needed to reach orbit.',
+      'The J-2 engines burned liquid hydrogen with liquid oxygen. In 6 min 4 s, this stage supplied much of the speed needed to reach orbit.',
     first: 'First stage',
     firstText:
-      'Five F-1 engines lifted Saturn V off pad 39A. They burned refined kerosene and liquid oxygen. Two and a half minutes after liftoff, this stage fell away.',
+      'The F-1 engines burned refined kerosene with liquid oxygen. They ignited on pad 39A before liftoff. The four outer engines shut down 2 min 42 s into the flight.',
     diagram: 'Saturn V components',
     height: '110.6 m',
     back: 'Back to diagram',

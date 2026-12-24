@@ -1,5 +1,6 @@
 ---
 import { messages, type SectionProps as Props } from '../i18n';
+import FlightFacts from './FlightFacts.astro';
 const { language } = Astro.props;
 const t = messages[language].saturn;
 const parts = [
@@ -12,6 +13,7 @@ const parts = [
   },
   {
     id: 's-ivb',
+    specs: { height: 17.9, mass: 119, engines: '1 × J-2' },
     label: 'S-IVB',
     y: 233,
     title: t.third,
@@ -19,6 +21,7 @@ const parts = [
   },
   {
     id: 's-ii',
+    specs: { height: 24.8, mass: 480, engines: '5 × J-2' },
     label: 'S-II',
     y: 384,
     title: t.second,
@@ -26,6 +29,7 @@ const parts = [
   },
   {
     id: 's-ic',
+    specs: { height: 42.1, mass: 2279, engines: '5 × F-1' },
     label: 'S-IC',
     y: 612,
     title: t.first,
@@ -141,10 +145,19 @@ const parts = [
       ))}
     </nav>
     <div class="notes">
-      {parts.map(({ id, title, text, label }) => (
+      {parts.map(({ id, title, text, label, specs }) => (
         <section id={id} tabindex="-1">
           <h3>{title}</h3>
           <p>{text}</p>
+          {specs && (
+            <FlightFacts
+              facts={[
+                [t.stageHeight, `${specs.height.toLocaleString(language)} m`],
+                [t.mass, `${specs.mass.toLocaleString(language)} t`],
+                [t.engines, specs.engines],
+              ]}
+            />
+          )}
           <a href="#saturn-title">
             {t.back} · {label}
           </a>

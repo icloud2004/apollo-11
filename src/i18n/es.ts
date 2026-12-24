@@ -49,6 +49,10 @@ export const es = {
     earth: 'Tierra: tripulación del Apollo 17, NASA (1972)',
   },
   crew: {
+    age: 'Edad al despegar',
+    years: 'años',
+    previous: 'Vuelo anterior',
+    time: 'Tiempo en Gemini',
     commander: 'Comandante',
     armstrong:
       'En 1966, Armstrong comandó la Gemini 8 durante el primer acoplamiento de dos vehículos en órbita. Tres años después, tomó el control del Eagle para evitar un campo de rocas y alunizar en el mar de la Tranquilidad.',
@@ -62,18 +66,21 @@ export const es = {
     portraits: 'Retratos',
   },
   saturn: {
+    stageHeight: 'Altura',
+    mass: 'Masa al encendido en tierra',
+    engines: 'Motores',
     spacecraft: 'La nave Apollo',
     spacecraftText:
       'Durante el lanzamiento, los tres astronautas viajaban en el módulo de mando Columbia. El módulo lunar Eagle iba plegado dentro del adaptador cónico, debajo del módulo de servicio.',
     third: 'Tercera etapa',
     thirdText:
-      'Un solo motor J-2 hizo dos trabajos. El primer encendido dejó a la tripulación en órbita terrestre. El segundo aceleró la nave para ponerla rumbo a la Luna.',
+      'Con hidrógeno y oxígeno líquidos, el J-2 ardió durante 2 min 27 s para entrar en órbita terrestre. Volvió a encenderse durante 5 min 47 s para impulsar la nave hacia la Luna.',
     second: 'Segunda etapa',
     secondText:
-      'Tras separarse la primera etapa, cinco motores J-2 quemaron hidrógeno líquido con oxígeno líquido. Durante unos seis minutos, la nave ganó gran parte de la velocidad que necesitaba para entrar en órbita.',
+      'Los J-2 quemaron hidrógeno líquido con oxígeno líquido. En 6 min 4 s, esta etapa aportó gran parte de la velocidad necesaria para entrar en órbita.',
     first: 'Primera etapa',
     firstText:
-      'Cinco motores F-1 levantaron el Saturn V de la plataforma 39A. Consumían queroseno refinado y oxígeno líquido. Dos minutos y medio después del despegue, esta etapa se desprendió.',
+      'Los F-1 quemaban queroseno refinado y oxígeno líquido. Se encendieron en la plataforma 39A antes del despegue. Los cuatro motores exteriores se apagaron a los 2 min 42 s de vuelo.',
     diagram: 'Partes del Saturn V',
     height: '110,6 m',
     back: 'Volver al diagrama',
