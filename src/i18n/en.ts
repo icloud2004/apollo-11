@@ -5,6 +5,7 @@ export const en = {
     description: "Follow Apollo 11 from liftoff to splashdown. Explore the Saturn V, listen to the crew and see photographs from the first crewed Moon landing.",
     previewAlt: "The lunar module Eagle and Earth above the lunar horizon. Michael Collins, NASA.",
     chapters: "Chapters",
+    met: "Time from liftoff to the selected milestone (hours:minutes:seconds)",
     pauseSky: "Pause starfield",
     resumeSky: "Resume starfield",
     close: "Close chapters",

@@ -44,6 +44,8 @@ Define `SITE_URL` en el entorno de compilación con el origen público HTTPS del
 
 ## Fuentes y licencia
 
+El reloj MET de la cabecera indica el tiempo desde el despegue hasta el hito del relato, en horas, minutos y segundos. Sigue la [cronología de la NASA, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm), con tiempos redondeados al segundo. El alunizaje se muestra como `102:45:40` (102:45:39,9). El regreso comienza con el acoplamiento del Eagle y el Columbia (`128:03:00`) y termina con el amerizaje (`195:18:35`). Los controles de los vídeos tienen sus propios tiempos.
+
 Cierre: inscripción de la placa del Eagle, [Apollo Lunar Surface Journal, AS11-40-5899](https://apollojournals.org/alsj/a11/images11.html). Traducción al español propia. La fotografía de fondo muestra el horizonte lunar (NASA, AS11-40-5940).
 
 Uso educativo independiente, sin patrocinio de la NASA. Consulta las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) antes de reutilizar el material, especialmente los retratos y las insignias. La licencia MIT del código no cubre estos recursos.

@@ -1,13 +1,14 @@
 ---
 import { messages, type SectionProps as Props } from '../i18n';
 import reunion from '../reunion.webp';
+import { missionTimes } from '../data/mission';
 import { Image } from 'astro:assets';
 import pacific from '../pacific.webp';
 
 const { language } = Astro.props;
 const t = messages[language].home;
 const totals = [
-  [t.duration, '195:18:35', 'PT195H18M35S'],
+  [t.duration, missionTimes.splashdown, 'PT195H18M35S'],
   [t.onMoon, '21:36:21', 'PT21H36M21S'],
   [t.samples, t.weight, null],
 ] as const;
@@ -27,7 +28,7 @@ const totals = [
       <figcaption>Michael Collins / NASA · AS11-44-6642</figcaption>
     </figure>
   </div>
-  <div class="recovery">
+  <div class="recovery" data-met={missionTimes.splashdown}>
     <figure>
       <Image src={pacific} format="avif" quality={60} loading="lazy"
         widths={[420, 720, 960, 1280]} sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"

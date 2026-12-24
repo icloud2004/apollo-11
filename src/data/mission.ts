@@ -1,4 +1,12 @@
 // Tiempos transcurridos desde el lanzamiento (HH:MM:SS).
+export const missionTimes = {
+  launch: '000:00:00',
+  landing: '102:45:40',
+  firstStep: '109:24:15',
+  docking: '128:03:00',
+  splashdown: '195:18:35',
+} as const;
+
 export const flightEvents = [
   { clock: '002:44:16', title: 'departure', body: 'departureText' },
   { clock: '026:44:59', title: 'correction', body: 'correctionText' },

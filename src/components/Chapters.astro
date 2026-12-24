@@ -1,7 +1,15 @@
 ---
 import { messages, type SectionProps as Props } from '../i18n';
+import { flightEvents, missionTimes } from '../data/mission';
 const { language } = Astro.props;
 const t = messages[language];
+const times: Record<string, string> = {
+  launch: missionTimes.launch,
+  journey: flightEvents[0].clock,
+  landing: missionTimes.landing,
+  moonwalk: missionTimes.firstStep,
+  return: missionTimes.docking,
+};
 const chapters = [
   ['apollo', t.page.cover],
   ['mission', t.page.month],
@@ -28,6 +36,9 @@ const number = (n: number) => String(n).padStart(2, '0');
     <div class="chapter-status" hidden>
       <span class="chapter-count"></span>
       <span class="chapter-name"></span>
+      <span class="met" hidden title={t.page.met}>
+        <abbr aria-label={t.page.met}>MET</abbr> <span class="met-value"></span>
+      </span>
     </div>
     <nav aria-label={t.page.language}>
       <a lang="es" href="/" aria-label="ES — Español" aria-current={language === 'es' ? 'page' : undefined}>ES</a>
@@ -47,7 +58,8 @@ const number = (n: number) => String(n).padStart(2, '0');
     {t.page.chapters}
     <button autofocus popovertarget="chapters" popovertargetaction="hide" aria-label={t.page.close}>×</button>
   </div>
-  {chapters.map(([id, label], i) => <a href={`#${id}`} data-number={number(i + 1)}>{label}</a>)}
+  {chapters.map(([id, label], i) => <a href={`#${id}`} data-number={number(i + 1)} data-start={times[id]}>{label}</a>)}
+  <p class="met-key">MET · {t.page.met}</p>
   <button id="sky-toggle" hidden type="button" data-pause={t.page.pauseSky} data-resume={t.page.resumeSky}>
     {t.page.pauseSky}
   </button>
@@ -62,6 +74,8 @@ const number = (n: number) => String(n).padStart(2, '0');
   const name = bar.querySelector<HTMLElement>('.chapter-name')!;
   const status = bar.querySelector<HTMLElement>('.chapter-status')!;
   const count = bar.querySelector<HTMLElement>('.chapter-count')!;
+  const clock = bar.querySelector<HTMLElement>('.met')!;
+  const digits = clock.querySelector<HTMLElement>('.met-value')!;
   const progress = bar.querySelector<HTMLElement>('.reading-progress')!;
   const languages = bar.querySelectorAll<HTMLAnchorElement>('nav a');
   const chapters = Array.from(menu.querySelectorAll('a'), link => {
@@ -73,7 +87,8 @@ const number = (n: number) => String(n).padStart(2, '0');
       menu.hidePopover();
       heading.focus({ preventScroll: true });
     });
-    return { link, target };
+    const milestones = Array.from(target.querySelectorAll<HTMLElement>('[data-met]'));
+    return { link, target, milestones };
   });
 
   let active = -1;
@@ -103,6 +118,17 @@ const number = (n: number) => String(n).padStart(2, '0');
     let index = 0;
     for (const [i, chapter] of chapters.entries()) {
       if (chapter.target.getBoundingClientRect().top <= point) index = i;
+    }
+    // El MET sigue los hitos del relato, incluso dentro de un mismo capítulo.
+    const current = chapters[index];
+    const readingLine = innerHeight * (innerWidth <= 820 ? .65 : .5);
+    let met = current.link.dataset.start;
+    for (const milestone of current.milestones) {
+      if (milestone.getBoundingClientRect().top <= readingLine) met = milestone.dataset.met;
+    }
+    if (digits.textContent !== (met ?? '')) {
+      clock.hidden = !met;
+      digits.textContent = met ?? '';
     }
     progress.style.transform = `scaleX(${fraction})`;
     bar.toggleAttribute('data-scrolled', scrollY > 32);
@@ -256,6 +282,23 @@ const number = (n: number) => String(n).padStart(2, '0');
   }
   @media (max-width: 359px) {
     #chapter-bar .brand span { display: none; }
+  }
+  .met { white-space: nowrap; font: .875rem var(--data); color: var(--moon); }
+  .met abbr { color: #ffae87; }
+  .met-key { font-size: .85rem; color: var(--secondary); margin: 1rem 0 .5rem; }
+  @media (max-width: 1080px) {
+    #chapter-bar:has(.met:not([hidden])) .brand span { display: none; }
+  }
+  @media (max-width: 960px) {
+    .chapter-status:has(.met:not([hidden])) { grid-template-columns: auto 1fr; column-gap: .7rem; }
+    .met { grid-column: 2; font-size: .8rem; }
+    .chapter-status:has(.met:not([hidden])) .chapter-name { display: block; }
+  }
+  @media (max-width: 510px) {
+    .chapter-status:has(.met:not([hidden])) { grid-template-columns: 1fr; }
+    .chapter-status:has(.met:not([hidden])) .chapter-count { display: none; }
+    .met { grid-column: 1; }
+    .chapter-name { font-size: .78rem; }
   }
   @media (prefers-reduced-motion: no-preference) {
     #chapters:popover-open { animation: chapter-entry var(--duration) ease-out; }

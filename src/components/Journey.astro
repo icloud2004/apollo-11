@@ -50,7 +50,7 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
     </figure>
     <div class="milestones">
       {flightEvents.map(({clock, title, body}) => (
-        <section>
+        <section data-met={clock}>
           <p class="elapsed">{t.elapsed} <b>{clock}</b></p>
           <h3>{t[title]}</h3>
           <p>{t[body]}</p>
@@ -102,17 +102,18 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
   #craft { visibility: hidden; }
   .flight-event:not(:empty) { display: block; color: var(--signal); font: .875rem var(--data); }
   @media (max-width: 820px) {
+    #journey .flight { --map-height: clamp(10rem, 29svh, 19rem); }
     #journey .orbit { background: linear-gradient(#030911e6 85%, #030911); }
     #journey .flight { display: block; }
-    #journey .orbit { top: var(--bar); height: clamp(10rem, 29svh, 19rem); }
+    #journey .orbit { top: var(--bar); height: var(--map-height); }
     #journey svg { max-height: clamp(7rem, 24svh, 16rem); }
     #journey figcaption { margin-top: .5rem; }
-    #journey .milestones section { min-height: 52svh; gap: 1rem; padding-block: 2rem; box-sizing: border-box; }
+    #journey .milestones section { min-height: 52svh; gap: 1rem; padding-block: 2rem; box-sizing: border-box; scroll-margin-top: var(--map-height); }
     #journey .milestones section:last-child { align-content: start; }
   }
   @media (max-height: 530px) {
     #journey .orbit { position: static; height: auto; }
-    #journey .milestones section { padding-block: 2rem; }
+    #journey .milestones section { padding-block: 2rem; scroll-margin-top: 0; }
   }
   @media (orientation: landscape) and (min-width: 600px) and (max-height: 530px) {
     #journey .flight { display: grid; grid-template-columns: 45% 1fr; }

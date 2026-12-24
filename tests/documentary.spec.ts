@@ -38,6 +38,30 @@ for (const lang of ['es', 'en']) {
       await expect(page).toHaveURL(lang === 'es' ? '/en/#saturn' : '/#saturn');
     });
 
+    test('el MET sigue los hitos al avanzar y retroceder', async ({ page }) => {
+      const clock = page.locator('.met');
+      await expect(clock).toBeHidden();
+      const stops = [
+        ['#launch', '000:00:00'],
+        ['#journey', '002:44:16'],
+        ['.milestones section:nth-child(2)', '026:44:59'],
+        ['.milestones section:last-child', '075:49:50'],
+        ['#landing', '102:45:40'],
+        ['#moonwalk', '109:24:15'],
+        ['#return', '128:03:00'],
+        ['.recovery', '195:18:35'],
+        ['#return', '128:03:00'],
+        ['#landing', '102:45:40'],
+      ];
+      for (const [selector, time] of stops) {
+        await page.locator(selector).evaluate(el => el.scrollIntoView());
+        await expect(clock).toBeVisible();
+        await expect(clock).toContainText(time);
+      }
+      await page.locator('#saturn').evaluate(el => el.scrollIntoView());
+      await expect(clock).toBeHidden();
+    });
+
     test('el Saturn V sincroniza las piezas con sus explicaciones', async ({ page, isMobile }) => {
       await page.locator('#saturn').evaluate(el => el.scrollIntoView());
       const selected = page.locator('.diagram .stage.selected');
