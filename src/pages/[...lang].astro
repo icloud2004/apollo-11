@@ -55,8 +55,8 @@ const events = es ? [
               {es ? 'Programa Apollo' : 'Apollo Program'}
             </div>
             <nav aria-label={es ? 'Idioma' : 'Language'}>
-              <a lang="es" href="/" aria-label="Español" aria-current={es ? 'page' : undefined}>ES</a>
-              <a lang="en" href="/en/" aria-label="English" aria-current={!es ? 'page' : undefined}>EN</a>
+              <a lang="es" href="/" aria-label="ES — Español" aria-current={es ? 'page' : undefined}>ES</a>
+              <a lang="en" href="/en/" aria-label="EN — English" aria-current={!es ? 'page' : undefined}>EN</a>
             </nav>
           </header>
           <div class="intro">
@@ -101,6 +101,7 @@ const events = es ? [
     </footer>
     <script>
       import '../animations/mission';
+      import '../scripts/playback';
     </script>
   </body>
 </html>
