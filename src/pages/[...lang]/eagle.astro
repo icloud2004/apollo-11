@@ -31,10 +31,30 @@ const controls = en
         <span aria-hidden="true">←</span> Apollo 11
       </a>
       <strong>EAGLE / LM-5</strong>
-      <button id="reset">
-        {en ? 'Reset' : 'Reiniciar'} <span aria-hidden="true">↻</span>
-      </button>
+      <div class="switches">
+        <button id="sound" aria-label={en ? 'Sound' : 'Sonido'} aria-pressed="false" disabled>
+          <svg
+            width="24"
+            height="22"
+            viewBox="0 0 24 22"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 8v6M8 4v14M13 1v20M18 6v10M23 9v4" />
+            <path d="M2 21L23 1" />
+          </svg>
+        </button>
+        <button id="reset">
+          {en ? 'Reset' : 'Reiniciar'} <span aria-hidden="true">↻</span>
+        </button>
+      </div>
     </header>
+    <div id="caption" hidden>
+      {en
+        ? 'Armstrong: “Houston, Tranquility Base here. The Eagle has landed.”'
+        : 'Armstrong: «Houston, aquí Base Tranquilidad. El Eagle ha aterrizado».'}
+    </div>
     <main>
       <dl>
         {labels.map((label, index) => (

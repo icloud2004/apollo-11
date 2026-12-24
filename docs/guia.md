@@ -20,6 +20,8 @@ En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y b
 
 ### Prototipo de descenso
 
+Sonido opcional: [NASA, Historical Sounds](https://www.nasa.gov/historical-sounds/), uso educativo según las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/). `landed.mp3` conserva el original `569462main_eagle_has_landed` (Apollo 11). `open` y `close` son recortes de `578629main_hawquindar` (0,09 y 2,31 s). El motor y el contacto son ilustrativos: fragmentos filtrados o atenuados del lanzamiento STS-131 (`590189main_ringtone_131_launchNats`) y del tren de aterrizaje del transbordador (`590327main_ringtone_landingGearDrop`). El menú reutiliza la pista de Matio888 acreditada en esta guía.
+
 El cielo, los cometas y las estrellas fugaces son ilustrativos. Los mensajes de Houston son indicaciones de juego, no transcripciones históricas. La deformación del terreno se calcula después del contacto y se restablece al reiniciar. La depresión y las marcas de las patas exageran el efecto visual; no representan mediciones del alunizaje real.
 
 `/eagle/` y `/en/eagle/` requieren WebGL 2. El modelo es una interpretación geométrica original del módulo lunar, sin escala histórica exacta. El descenso usa una gravedad constante de 1,62 m/s² (referencia: [NASA, Moon Facts](https://science.nasa.gov/moon/facts/)). El empuje, el combustible y los límites de aterrizaje son parámetros de juego. El contacto se aproxima con la altura de las patas en posición vertical sobre una superficie plana. Las rocas del fondo son decorativas.

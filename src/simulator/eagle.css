@@ -113,6 +113,47 @@ button {
   outline: 3px solid white;
   outline-offset: 4px;
 }
+.switches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#sound {
+  width: 44px;
+}
+#sound[aria-pressed='true'] {
+  color: var(--signal);
+}
+#sound[aria-pressed='true'] path:last-child {
+  display: none;
+}
+@media (max-width: 420px) {
+  header strong {
+    display: none;
+  }
+}
+#caption {
+  position: fixed;
+  z-index: 5;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  padding: 6px 10px;
+  background: #04060af5;
+  color: white;
+  text-align: center;
+  font: 14px/1.4 var(--mono);
+  pointer-events: none;
+}
+@media (max-height: 550px) {
+  #caption {
+    bottom: 0;
+    font-size: 11px;
+    padding: 2px;
+  }
+}
 #reset {
   visibility: hidden;
 }

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { cockpit } from './audio';
 import { starfield } from './sky';
 import { houston } from './radio';
 import { landscape } from './landscape';
@@ -166,6 +167,7 @@ export function simulate() {
   const renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   const scene = new T.Scene();
+  const audio = cockpit();
   scene.background = new T.Color(0x04060a);
   const camera = new T.OrthographicCamera(-20, 20, 20, -20, 0.1, 200);
   camera.position.z = 60;
@@ -289,6 +291,7 @@ export function simulate() {
                     : fuel < 20
                       ? 'low'
                       : null;
+    if (running) audio.flight(firing, tilt, warning);
     transmit(
       warning,
       elapsed,
@@ -326,6 +329,7 @@ export function simulate() {
     angle = 0;
     fuel = 100;
     running = play;
+    audio.reset(play);
     panel.hidden = play;
     if (play) window.scrollTo(0, 0);
     title.textContent = en ? 'Land the Eagle' : 'Aterriza el Eagle';
@@ -367,6 +371,7 @@ export function simulate() {
           ? 'The Eagle has landed'
           : 'El Eagle ha aterrizado';
       const result = reason ? 'failed' : 'landed';
+      audio.result(!reason, y === 0);
       phase.textContent = reason
         ? en
           ? 'Flight report · Retry'
