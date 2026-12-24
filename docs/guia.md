@@ -28,9 +28,9 @@ Fuente: [NASA, Sounds from Beyond](https://www.nasa.gov/sounds-from-beyond/), us
 
 Las tres grabaciones se filtraron, se ajustaron de nivel y se enlazaron sus extremos mediante un fundido de dos segundos. MP3 mono a 24 kHz y 64 kb/s.
 
-El control solo se habilita si al compilar existen las tres pistas autorizadas en `public/audio/`: `space.mp3` (portada y trayectoria), `human.mp3` (tripulación y regreso) y `flight.mp3` (cronología, Saturn V, lanzamiento y descenso). Deben admitir reproducción en bucle. Documentar autoría y permisos antes de distribuirlas. La caminata y los créditos quedan en silencio.
+Una sola pista acompaña el recorrido completo, incluidos la caminata y los créditos. Hasta incorporar la ambientación original en `public/audio/ambient.mp3`, se usa provisionalmente `space.mp3`. Las dos adaptaciones de Marte se conservan sin reproducirse. Al sustituir la pista, actualizar los créditos y documentar la procedencia.
 
-El sonido empieza desactivado. El navegador recuerda la elección cuando permite almacenamiento local y puede requerir otra pulsación para iniciar el audio. Cualquier vídeo, incluso silenciado, pausa el ambiente. Este vuelve gradualmente cuando todos los vídeos están pausados o terminados, la pestaña es visible y el sonido sigue activado. Playwright valida la reproducción de los tres MP3 y el vídeo de lanzamiento. También simula el cambio rápido entre vídeos.
+El sonido empieza desactivado. El navegador recuerda la elección cuando permite almacenamiento local y puede requerir otra pulsación para iniciar el audio. Cualquier vídeo, incluso silenciado, pausa el ambiente. Este vuelve gradualmente cuando todos los vídeos están pausados o terminados, la pestaña es visible y el sonido sigue activado. Playwright verifica la continuidad entre capítulos y la pausa durante el lanzamiento. También simula el cambio rápido entre vídeos.
 
 ### Fichas de vuelo
 

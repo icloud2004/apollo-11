@@ -21,9 +21,10 @@ test('cualquier vídeo interrumpe el ambiente aunque esté silenciado', async ({
   await page.goto('/en/');
   const toggle = page.getByRole('button', { name: 'Ambient sound' });
   const body = page.locator('body');
+  const track = (await toggle.getAttribute('data-track'))!;
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await toggle.click();
-  await expect(body).toHaveAttribute('data-track', '/audio/space.mp3');
+  await expect(body).toHaveAttribute('data-track', track);
   const videos = page.locator('main video');
   const signal = (index: number, event: string) =>
     videos.nth(index).evaluate((video: HTMLVideoElement, type) => {
@@ -37,7 +38,7 @@ test('cualquier vídeo interrumpe el ambiente aunque esté silenciado', async ({
   await signal(0, 'pause');
   await expect(body).not.toHaveAttribute('data-track');
   await signal(1, 'ended');
-  await expect(body).toHaveAttribute('data-track', '/audio/space.mp3');
+  await expect(body).toHaveAttribute('data-track', track);
   await signal(2, 'play');
   await expect(body).not.toHaveAttribute('data-track');
   await toggle.click();
@@ -45,7 +46,7 @@ test('cualquier vídeo interrumpe el ambiente aunque esté silenciado', async ({
   await expect(body).not.toHaveAttribute('data-track');
 });
 
-test('las pistas reales cambian por capítulo y ceden el audio al vídeo', async ({ page }) => {
+test('la pista continúa entre capítulos y cede el audio al vídeo', async ({ page }) => {
   await page.addInitScript(() => {
     window.Audio = new Proxy(window.Audio, {
       construct(target, args) {
@@ -62,14 +63,15 @@ test('las pistas reales cambian por capítulo y ceden el audio al vídeo', async
   await expect(toggle).toBeVisible();
   await expect(audio).not.toHaveAttribute('src');
   await toggle.click();
-  for (const [section, track] of [
-    ['#apollo', 'space'],
-    ['#crew-title', 'human'],
-    ['#launch', 'flight'],
-  ]) {
+  const track = (await toggle.getAttribute('data-track'))!;
+  await expect(audio).toHaveJSProperty('loop', true);
+  for (const section of ['#apollo', '#crew-title', '#moonwalk', '#credits', '#launch']) {
+    const before = await audio.evaluate((el: HTMLAudioElement) => el.currentTime);
     await page.locator(section).evaluate((el) => el.scrollIntoView());
-    await expect(audio).toHaveAttribute('src', `/audio/${track}.mp3`);
-    await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
+    await expect(audio).toHaveAttribute('src', track);
+    await expect
+      .poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime))
+      .toBeGreaterThan(before);
   }
   const video = page.locator('#launch video');
   await video.evaluate(async (el: HTMLVideoElement) => {

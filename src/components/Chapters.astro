@@ -24,9 +24,7 @@ const chapters = [
   ['return', t.home.title],
 ] as const;
 const number = (n: number) => String(n).padStart(2, '0');
-const hasAmbience = ['space', 'human', 'flight'].every((track) =>
-  existsSync(`public/audio/${track}.mp3`),
-);
+const track = existsSync('public/audio/ambient.mp3') ? '/audio/ambient.mp3' : '/audio/space.mp3';
 ---
 
 <header id="chapter-bar">
@@ -46,7 +44,7 @@ const hasAmbience = ['space', 'human', 'flight'].every((track) =>
       id="ambience"
       type="button"
       hidden
-      data-ready={hasAmbience ? 'true' : undefined}
+      data-track={track}
       aria-label={t.page.ambience}
       title={t.page.ambience}
       aria-pressed="false"

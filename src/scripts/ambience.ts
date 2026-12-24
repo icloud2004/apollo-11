@@ -1,21 +1,8 @@
-const scenes: Record<string, string> = {
-  apollo: 'space',
-  mission: 'flight',
-  'crew-title': 'human',
-  saturn: 'flight',
-  launch: 'flight',
-  journey: 'space',
-  landing: 'flight',
-  return: 'human',
-};
-
 export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElement[]) {
-  const sky = document.querySelector<HTMLElement>('#space')!;
   const audio = new Audio();
   audio.loop = true;
   audio.preload = 'none';
   let enabled = false;
-  let track = '';
   let fade = 0;
   let request = 0;
 
@@ -36,16 +23,13 @@ export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElemen
     audio.pause();
   }
 
-  function ramp(target: number, done?: () => void) {
+  function fadeIn() {
     cancelAnimationFrame(fade);
-    const from = audio.volume;
     const start = performance.now();
-    const duration = target ? 3000 : 650;
     function step(now: number) {
-      const progress = Math.max(0, Math.min(1, (now - start) / duration));
-      audio.volume = from + (target - from) * progress;
+      const progress = Math.max(0, Math.min(1, (now - start) / 3000));
+      audio.volume = 0.25 * progress;
       if (progress < 1) fade = requestAnimationFrame(step);
-      else done?.();
     }
     fade = requestAnimationFrame(step);
   }
@@ -56,28 +40,14 @@ export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElemen
       stop();
       return;
     }
-    const next = scenes[sky.dataset.scene ?? 'apollo'];
-    if (!audio.paused) {
-      if (next === track) ramp(0.25);
-      else
-        ramp(0, () => {
-          stop();
-          sync();
-        });
-      return;
-    }
-    // La caminata y los créditos quedan en silencio.
-    if (!next) return;
-    if (track !== next) {
-      track = next;
-      audio.src = `/audio/${track}.mp3`;
-    }
+    if (!audio.paused) return;
+    if (!audio.src) audio.src = toggle.dataset.track!;
     audio.volume = 0;
     const token = ++request;
     audio
       .play()
       .then(() => {
-        if (token === request) ramp(0.25);
+        if (token === request) fadeIn();
       })
       .catch(() => {
         if (token !== request) return;
@@ -97,7 +67,6 @@ export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElemen
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', sync);
-  new MutationObserver(sync).observe(sky, { attributes: true, attributeFilter: ['data-scene'] });
   try {
     enabled = localStorage.getItem('apollo-ambience') === 'true';
   } catch {

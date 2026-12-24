@@ -1,5 +1,5 @@
 const videos = document.querySelectorAll<HTMLVideoElement>('main video');
-const toggle = document.querySelector<HTMLButtonElement>('#ambience[data-ready]');
+const toggle = document.querySelector<HTMLButtonElement>('#ambience[data-track]');
 if (toggle) {
   import('./ambience').then(({ setupAmbience }) => setupAmbience(toggle, Array.from(videos)));
 }
