@@ -146,7 +146,12 @@ for (const lang of ['es', 'en']) {
       await page.setViewportSize({ width: 844, height: 390 });
       await page.locator('#return').evaluate((el) => el.scrollIntoView());
       await expect(page.locator('.chapter-count')).toHaveText('09 / 09');
-      await page.locator('.epilogue img').evaluate((img: HTMLImageElement) => img.decode());
+      const photo = page.locator('.epilogue img');
+      await photo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await photo.evaluate((img: HTMLImageElement) => img.decode());
       await expect(page.locator('.epilogue blockquote')).toBeVisible();
       await page.locator('#return .explore').click();
       await expect(page.locator('.chapter-status')).toBeHidden();

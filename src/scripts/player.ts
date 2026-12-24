@@ -74,11 +74,12 @@ function setup(frame: HTMLElement) {
     video.muted = volume.valueAsNumber === 0;
     syncSound();
   };
-  captions.onchange = () => {
+  function selectCaptions() {
     for (const track of video.textTracks) {
       track.mode = track.language === captions.value ? 'showing' : 'disabled';
     }
-  };
+  }
+  captions.onchange = selectCaptions;
   full.hidden = !document.fullscreenEnabled;
   full.onclick = async () => {
     try {
@@ -103,6 +104,8 @@ function setup(frame: HTMLElement) {
   state(full, false);
   native.hidden = false;
   useNative(Boolean(video.error));
+  // WebKit puede ignorar el atributo default al retirar los controles nativos.
+  if (!video.controls) selectCaptions();
 }
 
 document.querySelectorAll<HTMLElement>('.film-frame').forEach(setup);
