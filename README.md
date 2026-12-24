@@ -24,11 +24,23 @@ Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas
 
 `npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
 
+### Calidad y seguridad
+
+- `npm run lint`: ejecuta las reglas recomendadas de ESLint, TypeScript y Astro. Las advertencias hacen fallar la comprobación.
+- `npm run format:check`: comprueba el estilo sin escribir archivos. `npm run format` aplica Prettier, incluido el formato de los componentes Astro.
+- `npm run check`: valida los tipos. `npm audit` revisa las vulnerabilidades conocidas de las dependencias.
+
+`vercel.json` configura las cabeceras HTTP. La política CSP limita los scripts al origen del sitio, bloquea objetos y la inclusión de la página en marcos. Se admiten estilos en línea para Astro y las animaciones. `assetsInlineLimit: 0` evita que Astro inserte módulos pequeños en el HTML. Los datos JSON-LD no son código ejecutable.
+
+`astro preview` no aplica las cabeceras de Vercel. `tests/security.spec.ts` las simula en las respuestas HTML y comprueba si el navegador registra infracciones. Tras desplegar, revisa las respuestas de `/` y `/en/` en la pestaña Red del navegador.
+
 ### Pruebas de extremo a extremo
 
 Con Microsoft Edge instalado, ejecuta `npm test`. El comando valida los tipos, compila el sitio y ejecuta Playwright sobre `dist/`. Usa el puerto local 4399 para la vista previa. Si ya tienes `astro preview` en otro puerto, ciérralo antes con `npx astro preview stop`. Para usar Google Chrome instalado, define `PW_CHANNEL=chrome`.
 
 Las pruebas recorren ambos idiomas a 1440 × 900 y 390 × 844 con interacción táctil simulada en móvil. Comprueban navegación, galería, perfiles, vídeo, subtítulos, movimiento reducido y accesibilidad con axe-core. Para investigar un fallo, ejecuta `npx playwright show-trace` seguido de la ruta al `trace.zip` que indica Playwright.
+
+Para probar otros motores instala los navegadores con `npx playwright install firefox webkit` y ejecuta `npm run test:cross`. Estos proyectos usan las versiones de escritorio de Playwright. WebKit permite detectar diferencias con Chromium, aunque sigue siendo necesario probar Safari en dispositivos Apple.
 
 ### Dependencias de SVGO
 
