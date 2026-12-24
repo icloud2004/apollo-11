@@ -1,6 +1,13 @@
 ---
 import earth from '../earth.webp';
 import moon from '../moon.webp';
+import { getImage } from 'astro:assets';
+
+// El SVG no admite srcset. Reservamos resolución para el zoom y pantallas densas.
+const [globe, lunarDisc] = await Promise.all([
+  getImage({ src: earth, width: 500, format: 'avif', quality: 55 }),
+  getImage({ src: moon, width: 320, format: 'avif', quality: 55 }),
+]);
 
 interface Props { es: boolean }
 const { es } = Astro.props;
@@ -40,10 +47,10 @@ const events = [
           </radialGradient>
           <clipPath id="globe"><circle cx="136" cy="213" r="115"/></clipPath>
         </defs>
-        <image href={earth.src} x="20" y="97" width="232" height="232" clip-path="url(#globe)"/>
+        <image href={globe.src} x="20" y="97" width="232" height="232" clip-path="url(#globe)"/>
         <circle cx="136" cy="213" r="116" fill="url(#shadow)"/>
         <circle cx="136" cy="213" r="130" fill="none" stroke="currentColor" opacity=".3"/>
-        <image href={moon.src} x="635" y="107" width="112" height="112"/>
+        <image href={lunarDisc.src} x="635" y="107" width="112" height="112"/>
         <circle cx="691" cy="163" r="57" fill="url(#shadow)"/>
         <circle cx="691" cy="163" r="76" fill="none" stroke="currentColor" opacity=".3"/>
         <path id="transfer" d="M214 109 C393 -26 531 206 649 100 Q715 61 756 125" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7"/>

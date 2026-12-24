@@ -1,5 +1,6 @@
 ---
 import neil from '../neil.webp';
+import { Image } from 'astro:assets';
 import buzz from '../buzz.webp';
 import michael from '../michael.webp';
 
@@ -35,7 +36,9 @@ const crew = [
     <details name="crew" open={index === 0}>
       <summary>{name}</summary>
       <div class="profile">
-        <img src={image.src} width="880" height="1100" alt={name} loading="lazy" />
+        <Image src={image} alt={name} format="avif" quality={57}
+          widths={[360, 480, 640, 880]} sizes="(min-width: 56rem) min(38vw, 39rem), 90vw"
+          loading="lazy" fetchpriority="low" />
         <strong>{role}</strong>
         <p>{bio}</p>
       </div>
