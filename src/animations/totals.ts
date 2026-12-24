@@ -30,12 +30,17 @@ export function animateTotals() {
     gsap.to(value, {
       amount: target,
       duration: 1.4,
-      delay: index * .12,
+      delay: index * 0.12,
       ease: 'power2.out',
       scrollTrigger: { trigger: row, start: 'top 92%', once: true },
       onUpdate: paint,
-      onComplete: () => { counter.hidden = true; },
+      onComplete: () => {
+        counter.hidden = true;
+      },
     });
   });
-  return () => counters.forEach(counter => { counter.hidden = true; });
+  return () =>
+    counters.forEach((counter) => {
+      counter.hidden = true;
+    });
 }

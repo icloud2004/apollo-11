@@ -30,7 +30,7 @@ function setup(frame: HTMLElement) {
   }
   function toggle() {
     if (video.paused) {
-      video.play().catch(error => {
+      video.play().catch((error) => {
         if (error.name !== 'AbortError') useNative(true);
       });
     } else video.pause();
@@ -42,7 +42,7 @@ function setup(frame: HTMLElement) {
     seek.disabled = false;
     seek.max = String(video.duration);
     seek.value = String(video.currentTime);
-    seek.style.setProperty('--fill', `${100 * video.currentTime / video.duration}%`);
+    seek.style.setProperty('--fill', `${(100 * video.currentTime) / video.duration}%`);
     seek.setAttribute('aria-valuetext', `${elapsed.textContent}${duration.textContent}`);
   }
   function syncSound() {
@@ -51,11 +51,14 @@ function setup(frame: HTMLElement) {
     state(sound, !video.muted && video.volume > 0);
   }
   function syncCaptions() {
-    captions.value = Array.from(video.textTracks).find(track => track.mode === 'showing')?.language ?? '';
+    captions.value =
+      Array.from(video.textTracks).find((track) => track.mode === 'showing')?.language ?? '';
   }
 
   play.onclick = toggle;
-  video.addEventListener('click', () => { if (!video.controls) toggle(); });
+  video.addEventListener('click', () => {
+    if (!video.controls) toggle();
+  });
   native.onclick = () => useNative(!video.controls);
   seek.oninput = () => {
     video.currentTime = seek.valueAsNumber;
@@ -89,7 +92,8 @@ function setup(frame: HTMLElement) {
   for (const event of ['play', 'pause', 'ended']) {
     video.addEventListener(event, () => state(play, !video.paused));
   }
-  for (const event of ['durationchange', 'timeupdate', 'seeked']) video.addEventListener(event, syncTime);
+  for (const event of ['durationchange', 'timeupdate', 'seeked'])
+    video.addEventListener(event, syncTime);
   video.addEventListener('volumechange', syncSound);
   video.textTracks.addEventListener('change', syncCaptions);
   video.addEventListener('error', () => useNative(true));

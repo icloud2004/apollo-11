@@ -4,7 +4,14 @@ import ts from 'typescript-eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig(
-  globalIgnores(['dist/**', '.astro/**', '.taste-skill/**', '.vercel/**', 'test-results/**', 'playwright-report/**']),
+  globalIgnores([
+    'dist/**',
+    '.astro/**',
+    '.taste-skill/**',
+    '.vercel/**',
+    'test-results/**',
+    'playwright-report/**',
+  ]),
   js.configs.recommended,
   ts.configs.recommended,
   astro.configs.recommended,

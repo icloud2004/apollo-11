@@ -28,6 +28,7 @@ export const sampleGrams = 21550;
 
 export function sampleWeight(grams: number, language: string) {
   return `${(grams / 1000).toLocaleString(language, {
-    minimumFractionDigits: 2, maximumFractionDigits: 2,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   })} kg`;
 }

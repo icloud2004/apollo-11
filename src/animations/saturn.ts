@@ -14,22 +14,30 @@ export function trackStages() {
   }
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
-  const activePoint = () => window.matchMedia('(max-width: 720px) and (min-height: 651px)').matches
-    ? '70%' : '50%';
+  const activePoint = () =>
+    window.matchMedia('(max-width: 720px) and (min-height: 651px)').matches ? '70%' : '50%';
 
   links.forEach((link) => {
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') {
-        preview = link;
-        highlight();
-      }
-    }, options);
-    link.addEventListener('focus', () => {
-      if (link.matches(':focus-visible')) {
-        preview = link;
-        highlight();
-      }
-    }, options);
+    link.addEventListener(
+      'pointerenter',
+      (event) => {
+        if (event.pointerType === 'mouse') {
+          preview = link;
+          highlight();
+        }
+      },
+      options,
+    );
+    link.addEventListener(
+      'focus',
+      () => {
+        if (link.matches(':focus-visible')) {
+          preview = link;
+          highlight();
+        }
+      },
+      options,
+    );
     const clear = () => {
       if (preview === link) {
         preview = null;
@@ -57,7 +65,10 @@ export function trackStages() {
 export function revealStages() {
   gsap.utils.toArray<HTMLElement>('.notes section').forEach((note) => {
     gsap.from(note.querySelectorAll('h3, p'), {
-      y: 14, opacity: 0.75, stagger: 0.08, duration: 0.45,
+      y: 14,
+      opacity: 0.75,
+      stagger: 0.08,
+      duration: 0.45,
       scrollTrigger: { trigger: note, start: 'top 90%', once: true },
     });
   });

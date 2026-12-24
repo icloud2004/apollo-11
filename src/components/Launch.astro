@@ -5,13 +5,12 @@ import MissionVideo from './MissionVideo.astro';
 const { language } = Astro.props;
 const t = messages[language].launch;
 ---
+
 <section id="launch" aria-labelledby="launch-title">
   <div class="container">
     <div class="brief">
       <h2 id="launch-title">{t.title}</h2>
-      <time datetime="1969-07-16T13:32:00Z">
-        {t.date} · 13:32 UTC
-      </time>
+      <time datetime="1969-07-16T13:32:00Z">{t.date} · 13:32 UTC</time>
       <p>{t.description}</p>
       <div class="clock" hidden>
         <span>{t.clock}</span>
@@ -40,7 +39,9 @@ const t = messages[language].launch;
   // El cero de la locución es anterior al anuncio del despegue.
   const zero = 15.3;
   const atmosphere = gsap.to(launch, {
-    '--sky-opacity': 0, ease: 'power1.inOut', paused: true,
+    '--sky-opacity': 0,
+    ease: 'power1.inOut',
+    paused: true,
   });
 
   function syncLaunch() {
@@ -79,20 +80,56 @@ const t = messages[language].launch;
     align-items: center;
     gap: var(--gutter);
   }
-  #launch h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 4.25rem); }
-  #launch time { font-size: 1rem; }
-  #launch p { max-width: 42ch; margin-block: 1rem 2rem; }
-  #launch .clock, #launch figcaption { color: var(--secondary); font-size: .875rem; }
-  #launch b { display: block; font: 400 clamp(1.75rem, 4vw, 4rem) var(--data); color: var(--moon); }
-  #launch figure { margin: 0; }
-  #launch video { display: block; width: 100%; height: auto; background: var(--sky); }
-  #launch figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-  #launch figcaption a { color: var(--moon); }
+  #launch h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 4vw, 4.25rem);
+  }
+  #launch time {
+    font-size: 1rem;
+  }
+  #launch p {
+    max-width: 42ch;
+    margin-block: 1rem 2rem;
+  }
+  #launch .clock,
+  #launch figcaption {
+    color: var(--secondary);
+    font-size: 0.875rem;
+  }
+  #launch b {
+    display: block;
+    font: 400 clamp(1.75rem, 4vw, 4rem) var(--data);
+    color: var(--moon);
+  }
+  #launch figure {
+    margin: 0;
+  }
+  #launch video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--sky);
+  }
+  #launch figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #launch figcaption a {
+    color: var(--moon);
+  }
   @media (max-width: 850px) {
-    #launch .container { grid-template-columns: minmax(0, 1fr); }
-    #launch::before { mask-image: linear-gradient(transparent 25%, black 75%); }
+    #launch .container {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #launch::before {
+      mask-image: linear-gradient(transparent 25%, black 75%);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    #launch::before { opacity: .4; }
+    #launch::before {
+      opacity: 0.4;
+    }
   }
 </style>

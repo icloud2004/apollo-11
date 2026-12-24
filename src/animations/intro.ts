@@ -2,7 +2,8 @@ import { gsap } from 'gsap';
 
 export function animateIntro() {
   if (window.scrollY === 0 && !location.hash) {
-    gsap.timeline({ defaults: { ease: 'power2.out' } })
+    gsap
+      .timeline({ defaults: { ease: 'power2.out' } })
       .from('.moon', { opacity: 0.45, duration: 1.25 })
       .from('.intro > *', { y: 16, opacity: 0.75, stagger: 0.1, duration: 0.65 }, 0);
   }

@@ -23,13 +23,22 @@ const chapters = [
 ] as const;
 const number = (n: number) => String(n).padStart(2, '0');
 ---
+
 <header id="chapter-bar">
   <div class="container bar-inner">
     <a class="brand" href="#apollo" aria-label={t.page.program}>
-      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <circle cx="24" cy="24" r="15"/>
-        <ellipse cx="24" cy="24" rx="26" ry="6" transform="rotate(-39 24 24)"/>
-        <circle cx="40" cy="9" r="3" fill="var(--signal)" stroke="none"/>
+      <svg
+        width="42"
+        height="42"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <circle cx="24" cy="24" r="15" />
+        <ellipse cx="24" cy="24" rx="26" ry="6" transform="rotate(-39 24 24)" />
+        <circle cx="40" cy="9" r="3" fill="var(--signal)" stroke="none" />
       </svg>
       <span>{t.page.program}</span>
     </a>
@@ -41,13 +50,35 @@ const number = (n: number) => String(n).padStart(2, '0');
       </span>
     </div>
     <nav aria-label={t.page.language}>
-      <a lang="es" href="/" aria-label="ES — Español" aria-current={language === 'es' ? 'page' : undefined}>ES</a>
-      <a lang="en" href="/en/" aria-label="EN — English" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
+      <a
+        lang="es"
+        href="/"
+        aria-label="ES — Español"
+        aria-current={language === 'es' ? 'page' : undefined}
+      >
+        ES
+      </a>
+      <a
+        lang="en"
+        href="/en/"
+        aria-label="EN — English"
+        aria-current={language === 'en' ? 'page' : undefined}
+      >
+        EN
+      </a>
     </nav>
     <button popovertarget="chapters" aria-label={t.page.chapters}>
       <span>{t.page.chapters}</span>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M9 18h12"/>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18M3 12h18M9 18h12" />
       </svg>
     </button>
   </div>
@@ -56,11 +87,23 @@ const number = (n: number) => String(n).padStart(2, '0');
 <nav id="chapters" popover="auto" aria-label={t.page.chapters}>
   <div class="chapter-heading">
     {t.page.chapters}
-    <button autofocus popovertarget="chapters" popovertargetaction="hide" aria-label={t.page.close}>×</button>
+    <button autofocus popovertarget="chapters" popovertargetaction="hide" aria-label={t.page.close}>
+      ×
+    </button>
   </div>
-  {chapters.map(([id, label], i) => <a href={`#${id}`} data-number={number(i + 1)} data-start={times[id]}>{label}</a>)}
+  {chapters.map(([id, label], i) => (
+    <a href={`#${id}`} data-number={number(i + 1)} data-start={times[id]}>
+      {label}
+    </a>
+  ))}
   <p class="met-key">MET · {t.page.met}</p>
-  <button id="sky-toggle" hidden type="button" data-pause={t.page.pauseSky} data-resume={t.page.resumeSky}>
+  <button
+    id="sky-toggle"
+    hidden
+    type="button"
+    data-pause={t.page.pauseSky}
+    data-resume={t.page.resumeSky}
+  >
     {t.page.pauseSky}
   </button>
 </nav>
@@ -78,11 +121,11 @@ const number = (n: number) => String(n).padStart(2, '0');
   const digits = clock.querySelector<HTMLElement>('.met-value')!;
   const progress = bar.querySelector<HTMLElement>('.reading-progress')!;
   const languages = bar.querySelectorAll<HTMLAnchorElement>('nav a');
-  const chapters = Array.from(menu.querySelectorAll('a'), link => {
+  const chapters = Array.from(menu.querySelectorAll('a'), (link) => {
     const target = document.getElementById(link.hash.slice(1))!;
     const heading = target.querySelector<HTMLElement>('h1, h2') ?? target;
     heading.setAttribute('tabindex', '-1');
-    link.addEventListener('click', event => {
+    link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       menu.hidePopover();
       heading.focus({ preventScroll: true });
@@ -95,7 +138,7 @@ const number = (n: number) => String(n).padStart(2, '0');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function stopTitleMotion() {
     for (const element of [name, count]) {
-      element.getAnimations().forEach(animation => animation.cancel());
+      element.getAnimations().forEach((animation) => animation.cancel());
     }
   }
   reducedMotion.addEventListener('change', stopTitleMotion);
@@ -104,11 +147,14 @@ const number = (n: number) => String(n).padStart(2, '0');
     stopTitleMotion();
     if (status.hidden || reducedMotion.matches) return;
     const easing = 'cubic-bezier(.2,.7,.25,1)';
-    count.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 220, easing });
-    name.animate([
-      { opacity: 0, transform: `translateY(${direction * 7}px)` },
-      { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 350, easing });
+    count.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 220, easing });
+    name.animate(
+      [
+        { opacity: 0, transform: `translateY(${direction * 7}px)` },
+        { opacity: 1, transform: 'translateY(0)' },
+      ],
+      { duration: 350, easing },
+    );
   }
 
   function update() {
@@ -121,7 +167,7 @@ const number = (n: number) => String(n).padStart(2, '0');
     }
     // El MET sigue los hitos del relato, incluso dentro de un mismo capítulo.
     const current = chapters[index];
-    const readingLine = innerHeight * (innerWidth <= 820 ? .65 : .5);
+    const readingLine = innerHeight * (innerWidth <= 820 ? 0.65 : 0.5);
     let met = current.link.dataset.start;
     for (const milestone of current.milestones) {
       if (milestone.getBoundingClientRect().top <= readingLine) met = milestone.dataset.met;
@@ -165,8 +211,10 @@ const number = (n: number) => String(n).padStart(2, '0');
     position: fixed;
     inset: 0 0 auto;
     z-index: 5;
-    padding-block: clamp(.5rem, 3svh, 2.75rem) 0;
-    transition: padding var(--duration), background-color var(--duration);
+    padding-block: clamp(0.5rem, 3svh, 2.75rem) 0;
+    transition:
+      padding var(--duration),
+      background-color var(--duration);
   }
   #chapter-bar[data-scrolled] {
     padding: 0;
@@ -182,18 +230,51 @@ const number = (n: number) => String(n).padStart(2, '0');
     max-width: 100rem;
     box-sizing: border-box;
   }
-  #chapter-bar .brand { color: var(--moon); text-decoration: none; flex-shrink: 0; }
-  .chapter-name { font-size: .9rem; color: var(--secondary); line-height: 1.2; }
-  .chapter-status:not([hidden]) { display: flex; align-items: center; gap: 1rem; }
-  .chapter-count, #chapters a::before { font: .875rem var(--data); white-space: nowrap; color: var(--signal); }
-  #chapters a::before { content: attr(data-number); color: var(--secondary); }
-  #chapters a[aria-current]::before { color: inherit; }
-  @media (max-width: 960px) {
-    .chapter-status:not([hidden]) { display: grid; gap: .1rem; }
-    .chapter-count { font-size: .75rem; }
+  #chapter-bar .brand {
+    color: var(--moon);
+    text-decoration: none;
+    flex-shrink: 0;
   }
-  @media (max-width: 370px) { .chapter-name { display: none; } }
-  #chapter-bar nav { margin-left: auto; }
+  .chapter-name {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    line-height: 1.2;
+  }
+  .chapter-status:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .chapter-count,
+  #chapters a::before {
+    font: 0.875rem var(--data);
+    white-space: nowrap;
+    color: var(--signal);
+  }
+  #chapters a::before {
+    content: attr(data-number);
+    color: var(--secondary);
+  }
+  #chapters a[aria-current]::before {
+    color: inherit;
+  }
+  @media (max-width: 960px) {
+    .chapter-status:not([hidden]) {
+      display: grid;
+      gap: 0.1rem;
+    }
+    .chapter-count {
+      font-size: 0.75rem;
+    }
+  }
+  @media (max-width: 370px) {
+    .chapter-name {
+      display: none;
+    }
+  }
+  #chapter-bar nav {
+    margin-left: auto;
+  }
   .reading-progress {
     position: absolute;
     inset: auto 0 0;
@@ -202,9 +283,9 @@ const number = (n: number) => String(n).padStart(2, '0');
     transform: scaleX(0);
     transform-origin: left;
   }
-  button[popovertarget="chapters"] {
+  button[popovertarget='chapters'] {
     display: inline-flex;
-    gap: .75rem;
+    gap: 0.75rem;
     align-items: center;
     justify-content: center;
     min-height: 44px;
@@ -230,42 +311,71 @@ const number = (n: number) => String(n).padStart(2, '0');
     background: var(--space);
     color: var(--moon);
   }
-  #chapters { display: none; }
-  #chapters:popover-open { display: block; }
-  #chapters::backdrop { background: rgb(0 0 0 / 42%); }
+  #chapters {
+    display: none;
+  }
+  #chapters:popover-open {
+    display: block;
+  }
+  #chapters::backdrop {
+    background: rgb(0 0 0 / 42%);
+  }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     @media (prefers-reduced-transparency: no-preference), (not (prefers-reduced-transparency)) {
-      #chapter-bar[data-scrolled], #chapters {
+      #chapter-bar[data-scrolled],
+      #chapters {
         --glass-blur: 16px;
         --secondary: #dededa;
         -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
         backdrop-filter: blur(var(--glass-blur)) saturate(135%);
       }
-      #chapter-bar[data-scrolled] { background-color: rgb(3 7 14 / 73%); }
-      #chapter-bar[data-scrolled] .chapter-count { color: #ffae87; }
+      #chapter-bar[data-scrolled] {
+        background-color: rgb(3 7 14 / 73%);
+      }
+      #chapter-bar[data-scrolled] .chapter-count {
+        color: #ffae87;
+      }
       #chapters {
         background-color: rgb(3 7 14 / 79%);
         box-shadow: inset 1px -1px rgb(255 255 255 / 9%);
       }
       @media (max-width: 800px) {
-        #chapter-bar[data-scrolled], #chapters { --glass-blur: 10px; }
+        #chapter-bar[data-scrolled],
+        #chapters {
+          --glass-blur: 10px;
+        }
       }
     }
   }
-  .chapter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
-  #chapters button { font-size: 2rem; }
+  .chapter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  #chapters button {
+    font-size: 2rem;
+  }
   #chapters #sky-toggle {
     background: transparent;
     border: 0;
     padding: 0;
     min-height: 44px;
     color: var(--secondary);
-    font: .94rem var(--body);
+    font: 0.94rem var(--body);
     cursor: pointer;
   }
-  #sky-toggle::before { content: 'Ⅱ'; margin-right: .7rem; color: var(--signal); }
-  #sky-toggle[data-paused]::before { content: '▷'; }
-  #chapters #sky-toggle:hover { color: var(--moon); }
+  #sky-toggle::before {
+    content: 'Ⅱ';
+    margin-right: 0.7rem;
+    color: var(--signal);
+  }
+  #sky-toggle[data-paused]::before {
+    content: '▷';
+  }
+  #chapters #sky-toggle:hover {
+    color: var(--moon);
+  }
   #chapters a {
     display: flex;
     min-height: 3.25rem;
@@ -273,35 +383,85 @@ const number = (n: number) => String(n).padStart(2, '0');
     font: 500 1.25rem var(--display);
     border-top: 1px solid color-mix(in srgb, var(--secondary) 25%, transparent);
   }
-  #chapters a[aria-current], #chapters a:hover, button[popovertarget="chapters"]:hover { color: var(--signal); }
+  #chapters a[aria-current],
+  #chapters a:hover,
+  button[popovertarget='chapters']:hover {
+    color: var(--signal);
+  }
   @media (max-width: 800px) {
-    #chapter-bar button span, #chapter-bar:has(.chapter-name:not(:empty)) .brand span { display: none; }
-    .bar-inner { gap: .375rem; }
-    #chapter-bar .brand { gap: .375rem; }
-    .chapter-name { font-size: .825rem; }
+    #chapter-bar button span,
+    #chapter-bar:has(.chapter-name:not(:empty)) .brand span {
+      display: none;
+    }
+    .bar-inner {
+      gap: 0.375rem;
+    }
+    #chapter-bar .brand {
+      gap: 0.375rem;
+    }
+    .chapter-name {
+      font-size: 0.825rem;
+    }
   }
   @media (max-width: 359px) {
-    #chapter-bar .brand span { display: none; }
+    #chapter-bar .brand span {
+      display: none;
+    }
   }
-  .met { white-space: nowrap; font: .875rem var(--data); color: var(--moon); }
-  .met abbr { color: #ffae87; }
-  .met-key { font-size: .85rem; color: var(--secondary); margin: 1rem 0 .5rem; }
+  .met {
+    white-space: nowrap;
+    font: 0.875rem var(--data);
+    color: var(--moon);
+  }
+  .met abbr {
+    color: #ffae87;
+  }
+  .met-key {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    margin: 1rem 0 0.5rem;
+  }
   @media (max-width: 1080px) {
-    #chapter-bar:has(.met:not([hidden])) .brand span { display: none; }
+    #chapter-bar:has(.met:not([hidden])) .brand span {
+      display: none;
+    }
   }
   @media (max-width: 960px) {
-    .chapter-status:has(.met:not([hidden])) { grid-template-columns: auto 1fr; column-gap: .7rem; }
-    .met { grid-column: 2; font-size: .8rem; }
-    .chapter-status:has(.met:not([hidden])) .chapter-name { display: block; }
+    .chapter-status:has(.met:not([hidden])) {
+      grid-template-columns: auto 1fr;
+      column-gap: 0.7rem;
+    }
+    .met {
+      grid-column: 2;
+      font-size: 0.8rem;
+    }
+    .chapter-status:has(.met:not([hidden])) .chapter-name {
+      display: block;
+    }
   }
   @media (max-width: 510px) {
-    .chapter-status:has(.met:not([hidden])) { grid-template-columns: 1fr; }
-    .chapter-status:has(.met:not([hidden])) .chapter-count { display: none; }
-    .met { grid-column: 1; }
-    .chapter-name { font-size: .78rem; }
+    .chapter-status:has(.met:not([hidden])) {
+      grid-template-columns: 1fr;
+    }
+    .chapter-status:has(.met:not([hidden])) .chapter-count {
+      display: none;
+    }
+    .met {
+      grid-column: 1;
+    }
+    .chapter-name {
+      font-size: 0.78rem;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #chapters:popover-open { animation: chapter-entry var(--duration) ease-out; }
-    @keyframes chapter-entry { from { transform: translateX(1.25rem); opacity: .8; } }
+    #chapters:popover-open {
+      animation: chapter-entry var(--duration) ease-out;
+    }
+    @keyframes chapter-entry {
+      from {
+        transform: translateX(1.25rem);
+        opacity: 0.8;
+      }
+    }
   }
 </style>

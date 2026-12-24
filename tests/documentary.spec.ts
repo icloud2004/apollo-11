@@ -54,16 +54,16 @@ for (const lang of ['es', 'en']) {
         ['#landing', '102:45:40'],
       ];
       for (const [selector, time] of stops) {
-        await page.locator(selector).evaluate(el => el.scrollIntoView());
+        await page.locator(selector).evaluate((el) => el.scrollIntoView());
         await expect(clock).toBeVisible();
         await expect(clock).toContainText(time);
       }
-      await page.locator('#saturn').evaluate(el => el.scrollIntoView());
+      await page.locator('#saturn').evaluate((el) => el.scrollIntoView());
       await expect(clock).toBeHidden();
     });
 
     test('el Saturn V sincroniza las piezas con sus explicaciones', async ({ page, isMobile }) => {
-      await page.locator('#saturn').evaluate(el => el.scrollIntoView());
+      await page.locator('#saturn').evaluate((el) => el.scrollIntoView());
       const selected = page.locator('.diagram .stage.selected');
       for (const id of ['apollo-csm', 's-ivb', 's-ii', 's-ic']) {
         const link = page.locator(`.diagram a[href="#${id}"]`);
@@ -132,7 +132,7 @@ for (const lang of ['es', 'en']) {
       await expect(page.locator('.counter:not([hidden])')).toHaveCount(0);
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await expect(counters.first()).toHaveText('000:00:00');
-      await page.locator('.finale dl').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+      await page.locator('.finale dl').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
       await expect(counters.first()).toBeVisible();
       await expect(counters.first()).not.toHaveText('000:00:00');
       await expect(counters).toHaveText(expected);
@@ -144,7 +144,7 @@ for (const lang of ['es', 'en']) {
 
     test('cierre y retorno en horizontal', async ({ page }) => {
       await page.setViewportSize({ width: 844, height: 390 });
-      await page.locator('#return').evaluate(el => el.scrollIntoView());
+      await page.locator('#return').evaluate((el) => el.scrollIntoView());
       await expect(page.locator('.chapter-count')).toHaveText('09 / 09');
       await page.locator('.epilogue img').evaluate((img: HTMLImageElement) => img.decode());
       await expect(page.locator('.epilogue blockquote')).toBeVisible();
@@ -158,7 +158,8 @@ for (const lang of ['es', 'en']) {
       const client = await page.context().newCDPSession(page);
       const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', xs: number[]) =>
         client.send('Input.dispatchTouchEvent', {
-          type, touchPoints: xs.map((x, id) => ({ x, y: 400, id })),
+          type,
+          touchPoints: xs.map((x, id) => ({ x, y: 400, id })),
         });
       await touch('touchStart', [145, 245]);
       await touch('touchMove', [95, 295]);
@@ -181,16 +182,23 @@ for (const lang of ['es', 'en']) {
       await play.press('Space');
       await expect(video).toHaveJSProperty('paused', true);
       await frame.locator('.seek').press('End');
-      await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(15);
+      await expect
+        .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+        .toBeGreaterThan(15);
       await frame.locator('.sound').click();
       await expect(video).toHaveJSProperty('muted', false);
       await frame.locator('.volume').press('ArrowLeft');
-      await expect(video).toHaveJSProperty('volume', .95);
+      await expect(video).toHaveJSProperty('volume', 0.95);
       for (const language of [lang === 'es' ? 'en' : 'es', '']) {
         await frame.locator('.captions').selectOption(language);
-        await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
-          Array.from(v.textTracks).find(t => t.mode === 'showing')?.language ?? ''
-        )).toBe(language);
+        await expect
+          .poll(() =>
+            video.evaluate(
+              (v: HTMLVideoElement) =>
+                Array.from(v.textTracks).find((t) => t.mode === 'showing')?.language ?? '',
+            ),
+          )
+          .toBe(language);
       }
       await frame.locator('.full').click();
       await expect(page.locator('.film-frame:fullscreen')).toHaveCount(1);
@@ -211,14 +219,21 @@ for (const lang of ['es', 'en']) {
         await expect(video).toHaveJSProperty('muted', true);
         await expect(video.locator('track[default]')).toHaveAttribute('srclang', lang);
         await video.evaluate((v: HTMLVideoElement) => v.play());
-        await expect.poll(() => video.evaluate((v: HTMLVideoElement) =>
-          Array.from(v.textTracks).find(t => t.mode === 'showing')?.cues?.length ?? 0
-        )).toBeGreaterThan(0);
+        await expect
+          .poll(() =>
+            video.evaluate(
+              (v: HTMLVideoElement) =>
+                Array.from(v.textTracks).find((t) => t.mode === 'showing')?.cues?.length ?? 0,
+            ),
+          )
+          .toBeGreaterThan(0);
       }
       await page.locator('#landing .jumps button').last().press('Enter');
-      await expect.poll(() => videos.evaluateAll((items: HTMLVideoElement[]) =>
-        items.map(v => v.paused))).toEqual([true, false, true]);
-      await expect.poll(() => videos.nth(1).evaluate((v: HTMLVideoElement) => v.currentTime))
+      await expect
+        .poll(() => videos.evaluateAll((items: HTMLVideoElement[]) => items.map((v) => v.paused)))
+        .toEqual([true, false, true]);
+      await expect
+        .poll(() => videos.nth(1).evaluate((v: HTMLVideoElement) => v.currentTime))
         .toBeGreaterThanOrEqual(40);
     });
 
@@ -228,29 +243,36 @@ for (const lang of ['es', 'en']) {
       await expect(sky).toHaveCSS('opacity', '0.8');
       await expect(canvas).toHaveCSS('pointer-events', 'none');
       const snapshot = () => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
-      await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) =>
-        el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data.some(v => v > 0)
-      )).toBe(true);
+      await expect
+        .poll(() =>
+          canvas.evaluate((el: HTMLCanvasElement) =>
+            el
+              .getContext('2d')!
+              .getImageData(0, 0, el.width, el.height)
+              .data.some((v) => v > 0),
+          ),
+        )
+        .toBe(true);
       const still = await snapshot();
       await page.mouse.move(100, 150, { steps: 5 });
-      expect(await snapshot() === still).toBe(true);
+      expect((await snapshot()) === still).toBe(true);
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.mouse.move(250, 350, { steps: 5 });
-      await expect.poll(async () => await snapshot() !== still).toBe(true);
+      await expect.poll(async () => (await snapshot()) !== still).toBe(true);
       await page.locator('#chapter-bar button').click();
       const pause = page.locator('#sky-toggle');
       await pause.click();
       await expect(pause).toHaveAttribute('data-paused', '');
-      await expect.poll(async () => await snapshot() === still).toBe(true);
+      await expect.poll(async () => (await snapshot()) === still).toBe(true);
       await page.mouse.move(80, 110, { steps: 5 });
-      expect(await snapshot() === still).toBe(true);
+      expect((await snapshot()) === still).toBe(true);
       await pause.click();
       await page.keyboard.press('Escape');
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await expect.poll(async () => await snapshot() === still).toBe(true);
-      await page.locator('#moonwalk').evaluate(el => el.scrollIntoView());
+      await expect.poll(async () => (await snapshot()) === still).toBe(true);
+      await page.locator('#moonwalk').evaluate((el) => el.scrollIntoView());
       await expect(sky).toHaveCSS('opacity', '0');
-      await page.locator('.epilogue').evaluate(el => el.scrollIntoView());
+      await page.locator('.epilogue').evaluate((el) => el.scrollIntoView());
       await expect(sky).toHaveCSS('opacity', '0.8');
     });
 
@@ -259,18 +281,23 @@ for (const lang of ['es', 'en']) {
       await expect(craft).toBeHidden();
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await expect(craft).toBeVisible();
-      await page.locator('.flight').evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
-      await expect.poll(() => page.locator('#travelled').getAttribute('stroke-dashoffset')
-        .then(Number)).toBeLessThan(0.01);
+      await page
+        .locator('.flight')
+        .evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+      await expect
+        .poll(() => page.locator('#travelled').getAttribute('stroke-dashoffset').then(Number))
+        .toBeLessThan(0.01);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await expect(craft).toBeHidden();
       await expect(page.locator('#travelled')).toHaveAttribute('stroke-dashoffset', '1');
     });
 
     test('accesibilidad y ancho de página', async ({ page }) => {
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        page.viewportSize()!.width,
+      );
       const result = await new AxeBuilder({ page }).analyze();
-      expect(result.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+      expect(result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
     });
   });
 }

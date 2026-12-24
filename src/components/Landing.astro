@@ -6,6 +6,7 @@ import { landingCues } from '../data/mission';
 const { language } = Astro.props;
 const t = messages[language].landing;
 ---
+
 <section class="container" id="landing" aria-labelledby="landing-title">
   <h2 id="landing-title">{t.title}</h2>
   <div class="descent">
@@ -18,15 +19,19 @@ const t = messages[language].landing;
       <div class="moments" hidden>
         <p>{t.play}</p>
         <div class="jumps">
-          {landingCues.map(({at, label, detail}) => (
-            <button type="button" data-at={at} data-detail={t[detail]}>{t[label]}</button>
+          {landingCues.map(({ at, label, detail }) => (
+            <button type="button" data-at={at} data-detail={t[detail]}>
+              {t[label]}
+            </button>
           ))}
         </div>
         <p class="reading">{t[landingCues[0].detail]}</p>
       </div>
     </div>
   </div>
-  <blockquote lang="en">“Houston, Tranquility Base here. <span>The Eagle has landed.”</span></blockquote>
+  <blockquote lang="en">
+    “Houston, Tranquility Base here. <span>The Eagle has landed.”</span>
+  </blockquote>
   <p>Neil Armstrong</p>
   <a href="https://apollojournals.org/alsj/a11/a11.landing.html">{t.transcript}</a>
   <a href="https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv">{t.recording}</a>
@@ -40,9 +45,9 @@ const t = messages[language].landing;
   const moments = root.querySelector<HTMLElement>('.moments')!;
 
   function update() {
-    const current = buttons.filter(button => Number(button.dataset.at) <= video.currentTime).at(-1)!;
+    const current = buttons.filter((button) => Number(button.dataset.at) <= video.currentTime).at(-1)!;
     if (current.hasAttribute('aria-current')) return;
-    buttons.forEach(button => button.removeAttribute('aria-current'));
+    buttons.forEach((button) => button.removeAttribute('aria-current'));
     current.setAttribute('aria-current', 'true');
     reading.textContent = current.dataset.detail!;
     root.classList.toggle('landed', current === buttons.at(-1));
@@ -67,45 +72,89 @@ const t = messages[language].landing;
 </script>
 
 <style is:inline>
-  #landing { padding-top: var(--chapter-space); }
+  #landing {
+    padding-top: var(--chapter-space);
+  }
   #landing .descent {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--gutter);
   }
-  #landing video { width: 100%; height: auto; background: var(--sky); scroll-margin-top: 1rem; }
-  #landing time, #landing .coordinates, #landing .reading { font: 400 1rem/1.5 var(--data); }
-  #landing h3 { margin-top: .5rem; font-size: clamp(1.5rem, 3vw, 3rem); }
-  #landing p { color: var(--secondary); max-width: 48ch; }
-  #landing .jumps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+  #landing video {
+    width: 100%;
+    height: auto;
+    background: var(--sky);
+    scroll-margin-top: 1rem;
+  }
+  #landing time,
+  #landing .coordinates,
+  #landing .reading {
+    font: 400 1rem/1.5 var(--data);
+  }
+  #landing h3 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+  }
+  #landing p {
+    color: var(--secondary);
+    max-width: 48ch;
+  }
+  #landing .jumps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
   #landing .jumps button {
-    font: 500 .875rem var(--body);
-    padding: .5rem .25rem;
+    font: 500 0.875rem var(--body);
+    padding: 0.5rem 0.25rem;
     min-height: 44px;
     background: var(--space);
     color: var(--moon);
     border: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
-    transition: border-color var(--duration), background-color var(--duration), color var(--duration);
+    transition:
+      border-color var(--duration),
+      background-color var(--duration),
+      color var(--duration);
     cursor: pointer;
   }
-  #landing .jumps button:hover { border-color: var(--signal); }
-  #landing .jumps button[aria-current] { background: var(--signal); color: var(--sky); border-color: var(--signal); }
+  #landing .jumps button:hover {
+    border-color: var(--signal);
+  }
+  #landing .jumps button[aria-current] {
+    background: var(--signal);
+    color: var(--sky);
+    border-color: var(--signal);
+  }
   #landing blockquote {
     font: 500 clamp(2rem, 5vw, 5rem)/1.12 var(--display);
     max-width: 24ch;
     margin: var(--chapter-space) 0 0;
     text-wrap: balance;
   }
-  #landing blockquote span { transition: color var(--duration); }
-  #landing.landed blockquote span { color: var(--signal); }
-  #landing a { margin-right: 1.5rem; }
+  #landing blockquote span {
+    transition: color var(--duration);
+  }
+  #landing.landed blockquote span {
+    color: var(--signal);
+  }
+  #landing a {
+    margin-right: 1.5rem;
+  }
   @media (max-width: 1040px) {
-    #landing .jumps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    #landing .jumps button { grid-column: span 2; }
-    #landing .jumps button:nth-last-child(-n+2) { grid-column: span 3; }
+    #landing .jumps {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    #landing .jumps button {
+      grid-column: span 2;
+    }
+    #landing .jumps button:nth-last-child(-n + 2) {
+      grid-column: span 3;
+    }
   }
   @media (max-width: 850px) {
-    #landing .descent { grid-template-columns: minmax(0, 1fr); }
+    #landing .descent {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

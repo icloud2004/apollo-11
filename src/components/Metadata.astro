@@ -9,8 +9,13 @@ const title = `Apollo 11 | ${t.dates}`;
 const site = Astro.site;
 const canonical = site && new URL(Astro.url.pathname, site).href;
 const preview = await getImage({
-  src: reunion, width: 1200, height: 840, format: 'jpg', quality: 85,
-  fit: 'cover', position: 'center',
+  src: reunion,
+  width: 1200,
+  height: 840,
+  format: 'jpg',
+  quality: 85,
+  fit: 'cover',
+  position: 'center',
 });
 const image = site ? new URL(preview.src, site).href : preview.src;
 const data = {
@@ -24,6 +29,7 @@ const data = {
   about: { '@type': 'Event', name: 'Apollo 11', startDate: '1969-07-16', endDate: '1969-07-24' },
 };
 ---
+
 <title>{title}</title>
 <meta name="description" content={t.description} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -49,4 +55,8 @@ const data = {
 <meta name="twitter:description" content={t.description} />
 <meta name="twitter:image" content={image} />
 <meta name="twitter:image:alt" content={t.previewAlt} />
-<script is:inline type="application/ld+json" set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(data).replaceAll('<', '\\u003c')}
+/>

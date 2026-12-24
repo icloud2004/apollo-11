@@ -9,7 +9,9 @@ export function setupZoom(dialog: HTMLDialogElement, navigate: (step: number) =>
   const reset = dialog.querySelector<HTMLButtonElement>('[data-reset]')!;
   const pointers = new Map<number, Point>();
   let start: Point | undefined;
-  let scale = 1, x = 0, y = 0;
+  let scale = 1,
+    x = 0,
+    y = 0;
 
   function render() {
     // Limitar el desplazamiento a la superficie visible de la foto con object-fit: contain.
@@ -26,8 +28,8 @@ export function setupZoom(dialog: HTMLDialogElement, navigate: (step: number) =>
 
   function zoom(value: number, anchor = { x: 0, y: 0 }) {
     const next = Math.max(1, Math.min(4, value));
-    x = anchor.x + (x - anchor.x) * next / scale;
-    y = anchor.y + (y - anchor.y) * next / scale;
+    x = anchor.x + ((x - anchor.x) * next) / scale;
+    y = anchor.y + ((y - anchor.y) * next) / scale;
     scale = next;
     render();
   }
@@ -36,16 +38,16 @@ export function setupZoom(dialog: HTMLDialogElement, navigate: (step: number) =>
     start = undefined;
     zoom(1);
   }
-  minus.onclick = () => zoom(scale - .5);
-  plus.onclick = () => zoom(scale + .5);
+  minus.onclick = () => zoom(scale - 0.5);
+  plus.onclick = () => zoom(scale + 0.5);
   reset.onclick = clear;
   new ResizeObserver(render).observe(stage);
   image.addEventListener('load', render);
   dialog.addEventListener('close', clear);
-  dialog.addEventListener('keydown', e => {
+  dialog.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === '+' || e.key === '=') zoom(scale + .5);
-    else if (e.key === '-') zoom(scale - .5);
+    if (e.key === '+' || e.key === '=') zoom(scale + 0.5);
+    else if (e.key === '-') zoom(scale - 0.5);
     else if (e.key === '0') clear();
     else if (scale > 1 && e.key.startsWith('Arrow')) {
       e.stopImmediatePropagation();
@@ -57,22 +59,22 @@ export function setupZoom(dialog: HTMLDialogElement, navigate: (step: number) =>
   });
 
   const point = (e: PointerEvent) => ({ x: e.clientX, y: e.clientY });
-  stage.onpointerdown = e => {
+  stage.onpointerdown = (e) => {
     if (e.button !== 0 || pointers.size >= 2) return;
     stage.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, point(e));
     start = pointers.size === 1 && scale === 1 ? point(e) : undefined;
   };
-  stage.onpointermove = e => {
+  stage.onpointermove = (e) => {
     const old = pointers.get(e.pointerId);
     if (!old) return;
     const next = point(e);
     pointers.set(e.pointerId, next);
-    const other = [...pointers.values()].find(p => p !== next);
+    const other = [...pointers.values()].find((p) => p !== next);
     if (other) {
       const box = stage.getBoundingClientRect();
       const distance = (p: Point) => Math.hypot(other.x - p.x, other.y - p.y);
-      zoom(scale * distance(next) / Math.max(1, distance(old)), {
+      zoom((scale * distance(next)) / Math.max(1, distance(old)), {
         x: other.x - box.left - box.width / 2,
         y: other.y - box.top - box.height / 2,
       });
@@ -82,13 +84,13 @@ export function setupZoom(dialog: HTMLDialogElement, navigate: (step: number) =>
       render();
     }
   };
-  stage.onpointerup = e => {
+  stage.onpointerup = (e) => {
     if (!pointers.delete(e.pointerId) || !start) return;
     const dx = e.clientX - start.x;
     if (Math.abs(dx) > Math.max(50, 1.5 * Math.abs(e.clientY - start.y))) navigate(dx < 0 ? 1 : -1);
     start = undefined;
   };
-  stage.onlostpointercapture = e => {
+  stage.onlostpointercapture = (e) => {
     if (pointers.delete(e.pointerId)) start = undefined;
   };
   return clear;

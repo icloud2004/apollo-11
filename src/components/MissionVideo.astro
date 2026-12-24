@@ -20,41 +20,73 @@ const { clip, language } = Astro.props;
 const { src, poster, heading } = videos[clip];
 const t = messages[language].player;
 ---
+
 <div class="film-frame" data-clip={clip}>
-  <video controls muted playsinline preload="none" src={src} poster={poster.src}
-    width={poster.width} height={poster.height} aria-labelledby={heading}>
-    <track kind="captions" src={`/${clip}-es.vtt`} srclang="es" label="Español" default={language === 'es'} />
-    <track kind="captions" src={`/${clip}-en.vtt`} srclang="en" label="English" default={language === 'en'} />
+  <video
+    controls
+    muted
+    playsinline
+    preload="none"
+    src={src}
+    poster={poster.src}
+    width={poster.width}
+    height={poster.height}
+    aria-labelledby={heading}
+  >
+    <track
+      kind="captions"
+      src={`/${clip}-es.vtt`}
+      srclang="es"
+      label="Español"
+      default={language === 'es'}
+    />
+    <track
+      kind="captions"
+      src={`/${clip}-en.vtt`}
+      srclang="en"
+      label="English"
+      default={language === 'en'}
+    />
   </video>
   <div class="deck" hidden role="group" aria-labelledby={heading}>
     <input class="seek" type="range" aria-label={t.seek} min="0" max="1" value="0" step="0.1" disabled />
     <button type="button" class="play" aria-label={t.play} data-on={t.pause} data-off={t.play}>
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-        <path class="off" d="M6 3v18l15-9z"/><path class="on" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        <path class="off" d="M6 3v18l15-9z" />
+        <path class="on" d="M5 4h5v16H5zm9 0h5v16h-5z" />
       </svg>
     </button>
-    <span class="elapsed">0:00</span><span class="duration"></span>
+    <span class="elapsed">0:00</span>
+    <span class="duration"></span>
     <button type="button" class="sound" aria-label={t.unmute} data-on={t.mute} data-off={t.unmute}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/>
+        <path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z" />
         <path class="off" d="M16 9l6 6m0-6-6 6" />
-        <path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+        <path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
       </svg>
     </button>
     <input class="volume" type="range" aria-label={t.volume} min="0" max="1" step=".05" value="0" />
     <select class="captions" aria-label={t.captions} title={t.captions}>
-      <option value="es" selected={language === 'es'} lang="es">ES</option>
-      <option value="en" selected={language === 'en'} lang="en">EN</option>
-      <option value="" aria-label={t.off}>—</option>
+      <option value="es" selected={language === 'es'} lang="es">
+        ES
+      </option>
+      <option value="en" selected={language === 'en'} lang="en">
+        EN
+      </option>
+      <option value="" aria-label={t.off}>
+        —
+      </option>
     </select>
     <button type="button" class="full" aria-label={t.full} data-on={t.exit} data-off={t.full}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="off" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
-        <path class="on" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
+        <path class="off" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+        <path class="on" d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6" />
       </svg>
     </button>
   </div>
-  <button type="button" hidden class="native" data-on={t.custom} data-off={t.native}>{t.native}</button>
+  <button type="button" hidden class="native" data-on={t.custom} data-off={t.native}>
+    {t.native}
+  </button>
 </div>
 
 <script>
@@ -69,17 +101,22 @@ const t = messages[language].player;
     min-width: 0;
     --light: #a6b6c51f;
   }
-  .film-frame video { display: block; }
-  .film-frame video:not([controls]) { cursor: pointer; }
+  .film-frame video {
+    display: block;
+  }
+  .film-frame video:not([controls]) {
+    cursor: pointer;
+  }
   .deck:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     background: rgb(3 7 14 / 88%);
-    font: .85rem var(--data);
+    font: 0.85rem var(--data);
     color: var(--moon);
   }
-  .deck button, .deck select {
+  .deck button,
+  .deck select {
     background: transparent;
     border: 0;
     color: inherit;
@@ -88,18 +125,48 @@ const t = messages[language].player;
     cursor: pointer;
     font: inherit;
   }
-  .deck option { background: var(--space); }
-  .deck svg { display: block; width: 21px; height: 21px; margin: auto; }
-  .deck :not(.play) svg { fill: none; stroke: currentColor; stroke-width: 1.7; }
-  .deck button:not([data-active]) .on, .deck button[data-active] .off { display: none; }
-  .deck .play, .deck button:hover, .deck select:hover { color: var(--signal); }
-  .duration { color: var(--secondary); white-space: pre; }
-  .sound { margin-left: auto; }
-  .deck input { margin: 0; min-width: 0; height: 24px; accent-color: var(--signal); cursor: pointer; }
+  .deck option {
+    background: var(--space);
+  }
+  .deck svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    margin: auto;
+  }
+  .deck :not(.play) svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+  .deck button:not([data-active]) .on,
+  .deck button[data-active] .off {
+    display: none;
+  }
+  .deck .play,
+  .deck button:hover,
+  .deck select:hover {
+    color: var(--signal);
+  }
+  .duration {
+    color: var(--secondary);
+    white-space: pre;
+  }
+  .sound {
+    margin-left: auto;
+  }
+  .deck input {
+    margin: 0;
+    min-width: 0;
+    height: 24px;
+    accent-color: var(--signal);
+    cursor: pointer;
+  }
   @media (forced-colors: none) {
     .deck input {
       appearance: none;
-      background: linear-gradient(to right, var(--signal) var(--fill, 0%), #87888a 0) center / 100% 3px no-repeat;
+      background: linear-gradient(to right, var(--signal) var(--fill, 0%), #87888a 0) center / 100% 3px
+        no-repeat;
     }
     .deck input::-webkit-slider-thumb {
       appearance: none;
@@ -115,24 +182,68 @@ const t = messages[language].player;
       border: 0;
       border-radius: 50%;
     }
-    .deck input::-moz-range-track { background: transparent; }
+    .deck input::-moz-range-track {
+      background: transparent;
+    }
   }
-  .deck :focus-visible { outline-offset: -2px; }
-  .deck input:disabled { opacity: .6; cursor: default; }
-  .seek { flex: 0 0 100%; width: 100%; }
-  .deck .volume { width: 14%; margin-right: .5rem; }
-  .native { padding: .25rem 0; font: .78rem var(--body); color: var(--secondary); background: transparent; border: 0; cursor: pointer; }
-  .native:hover { text-decoration: underline; color: var(--moon); }
+  .deck :focus-visible {
+    outline-offset: -2px;
+  }
+  .deck input:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .seek {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .deck .volume {
+    width: 14%;
+    margin-right: 0.5rem;
+  }
+  .native {
+    padding: 0.25rem 0;
+    font: 0.78rem var(--body);
+    color: var(--secondary);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .native:hover {
+    text-decoration: underline;
+    color: var(--moon);
+  }
   @container (max-width: 360px) {
-    .deck { font-size: .75rem; }
-    .deck .volume { width: 12%; margin-right: .25rem; }
+    .deck {
+      font-size: 0.75rem;
+    }
+    .deck .volume {
+      width: 12%;
+      margin-right: 0.25rem;
+    }
   }
-  @container (max-width: 305px) { .duration { display: none; } }
-  .film-frame:fullscreen { display: flex; flex-direction: column; background: black; }
-  .film-frame:fullscreen video { flex: 1; min-height: 0; object-fit: contain; }
-  .film-frame:fullscreen .native { display: none; }
-  .film-frame[data-clip="launch"] { --light: #e98b4240; }
-  .film-frame[data-clip="step"] {
+  @container (max-width: 305px) {
+    .duration {
+      display: none;
+    }
+  }
+  .film-frame:fullscreen {
+    display: flex;
+    flex-direction: column;
+    background: black;
+  }
+  .film-frame:fullscreen video {
+    flex: 1;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .film-frame:fullscreen .native {
+    display: none;
+  }
+  .film-frame[data-clip='launch'] {
+    --light: #e98b4240;
+  }
+  .film-frame[data-clip='step'] {
     --light: #c6c5b71a;
     --vignette: radial-gradient(ellipse at 50% 65%, transparent 57%, #05050594);
   }

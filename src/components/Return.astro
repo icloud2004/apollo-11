@@ -13,6 +13,7 @@ const totals = [
   [t.samples, sampleWeight(sampleGrams, language), null],
 ] as const;
 ---
+
 <section id="return" class="container" aria-labelledby="return-title">
   <div class="reunion">
     <div>
@@ -22,17 +23,29 @@ const totals = [
       <p>{t.departure}</p>
     </div>
     <figure>
-      <Image src={reunion} format="avif" quality={60} loading="lazy"
-        widths={[420, 720, 960, 1280]} sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
-        alt={t.reunionAlt}/>
+      <Image
+        src={reunion}
+        format="avif"
+        quality={60}
+        loading="lazy"
+        widths={[420, 720, 960, 1280]}
+        sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
+        alt={t.reunionAlt}
+      />
       <figcaption>Michael Collins / NASA · AS11-44-6642</figcaption>
     </figure>
   </div>
   <div class="recovery" data-met={missionTimes.splashdown}>
     <figure>
-      <Image src={pacific} format="avif" quality={60} loading="lazy"
-        widths={[420, 720, 960, 1280]} sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
-        alt={t.recoveryAlt}/>
+      <Image
+        src={pacific}
+        format="avif"
+        quality={60}
+        loading="lazy"
+        widths={[420, 720, 960, 1280]}
+        sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
+        alt={t.recoveryAlt}
+      />
       <figcaption>NASA · KSC-69PC-467</figcaption>
     </figure>
     <div>
@@ -66,8 +79,16 @@ const totals = [
       </figcaption>
     </figure>
     <a class="explore" href="#apollo">
-      <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M23 34V13m-9 9 9-9 9 9"/>
+      <svg
+        aria-hidden="true"
+        width="46"
+        height="46"
+        viewBox="0 0 46 46"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+        <path d="M23 34V13m-9 9 9-9 9 9" />
       </svg>
       {t.back}
     </a>
@@ -75,8 +96,11 @@ const totals = [
 </section>
 
 <style is:inline>
-  #return { padding-block: var(--chapter-space); }
-  #return .reunion, #return .recovery {
+  #return {
+    padding-block: var(--chapter-space);
+  }
+  #return .reunion,
+  #return .recovery {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
     align-items: center;
@@ -86,10 +110,21 @@ const totals = [
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
     margin-block: var(--chapter-space);
   }
-  #return figure { margin: 0; }
-  #return img { display: block; width: 100%; height: auto; }
-  #return .reunion figure, #return .recovery figure { position: relative; isolation: isolate; }
-  #return .reunion figure::before, #return .recovery figure::before {
+  #return figure {
+    margin: 0;
+  }
+  #return img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #return .reunion figure,
+  #return .recovery figure {
+    position: relative;
+    isolation: isolate;
+  }
+  #return .reunion figure::before,
+  #return .recovery figure::before {
     content: '';
     position: absolute;
     z-index: -1;
@@ -101,30 +136,65 @@ const totals = [
   #return .recovery figure::before {
     background: linear-gradient(160deg, transparent, #2f80af45 68%, transparent);
   }
-  #return .recovery figure img { filter: saturate(.92) contrast(1.03); }
-  #return .reunion figure img { --edge-x: 14%; --edge-y: 14%; }
-  #return figcaption, #return .finale p {
-    margin-top: .75rem;
-    color: var(--secondary);
-    font-size: .875rem;
+  #return .recovery figure img {
+    filter: saturate(0.92) contrast(1.03);
   }
-  #return h2 { margin: 0 0 2rem; text-wrap: balance; }
-  #return h3 { font: 500 clamp(2rem, 3.5vw, 4rem)/1.1 var(--display); text-wrap: balance; }
-  #return .recovery h3 { margin-top: 1rem; }
-  #return p { max-width: 50ch; }
-  #return time { font-size: 1rem; }
+  #return .reunion figure img {
+    --edge-x: 14%;
+    --edge-y: 14%;
+  }
+  #return figcaption,
+  #return .finale p {
+    margin-top: 0.75rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+  }
+  #return h2 {
+    margin: 0 0 2rem;
+    text-wrap: balance;
+  }
+  #return h3 {
+    font: 500 clamp(2rem, 3.5vw, 4rem)/1.1 var(--display);
+    text-wrap: balance;
+  }
+  #return .recovery h3 {
+    margin-top: 1rem;
+  }
+  #return p {
+    max-width: 50ch;
+  }
+  #return time {
+    font-size: 1rem;
+  }
   #return dl {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
     margin: 3rem 0 0;
   }
-  #return dt { color: var(--secondary); }
-  #return dd { margin: .5rem 0 0; font: 400 clamp(2rem, 4.6vw, 4.75rem)/1.2 var(--data); }
-  #return dd time { font: inherit; color: inherit; }
-  #return dd { position: relative; white-space: nowrap; }
-  #return dd:has(.counter:not([hidden])) .total { opacity: 0; }
-  #return .counter { position: absolute; inset: 0; pointer-events: none; }
+  #return dt {
+    color: var(--secondary);
+  }
+  #return dd {
+    margin: 0.5rem 0 0;
+    font: 400 clamp(2rem, 4.6vw, 4.75rem)/1.2 var(--data);
+  }
+  #return dd time {
+    font: inherit;
+    color: inherit;
+  }
+  #return dd {
+    position: relative;
+    white-space: nowrap;
+  }
+  #return dd:has(.counter:not([hidden])) .total {
+    opacity: 0;
+  }
+  #return .counter {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
   #return .epilogue {
     position: relative;
     isolation: isolate;
@@ -142,28 +212,58 @@ const totals = [
     inset: 0;
     z-index: -2;
     background: var(--sky);
-    mask-image: linear-gradient(transparent, black 18% 82%, transparent),
+    mask-image:
+      linear-gradient(transparent, black 18% 82%, transparent),
       linear-gradient(90deg, transparent, black 6% 94%, transparent);
     mask-composite: intersect;
   }
   #return .epilogue img {
-    position: absolute; inset: 0; height: 100%; object-fit: cover; z-index: -1;
-    mask-image: linear-gradient(transparent, #0004 38%, #0004 70%, transparent),
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    mask-image:
+      linear-gradient(transparent, #0004 38%, #0004 70%, transparent),
       linear-gradient(90deg, transparent, black 14% 86%, transparent);
     mask-composite: intersect;
   }
   #return .epilogue blockquote {
-    max-width: 21ch; margin: 0 auto; text-wrap: balance;
+    max-width: 21ch;
+    margin: 0 auto;
+    text-wrap: balance;
     font: 500 clamp(2rem, 5vw, 5rem)/1.1 var(--display);
-    letter-spacing: -.025em;
+    letter-spacing: -0.025em;
   }
-  #return .epilogue figcaption { color: var(--moon); margin-top: 1.5rem; }
-  #return .epilogue span { display: block; margin-bottom: 1rem; font-size: 1rem; }
-  #return .epilogue small { display: block; font: .8rem var(--data); margin-top: .75rem; }
-  #return .explore { width: fit-content; margin: 2rem auto 0; }
+  #return .epilogue figcaption {
+    color: var(--moon);
+    margin-top: 1.5rem;
+  }
+  #return .epilogue span {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  #return .epilogue small {
+    display: block;
+    font: 0.8rem var(--data);
+    margin-top: 0.75rem;
+  }
+  #return .explore {
+    width: fit-content;
+    margin: 2rem auto 0;
+  }
   @media (max-width: 820px) {
-    #return .reunion, #return .recovery, #return dl { grid-template-columns: minmax(0, 1fr); }
-    #return .recovery figure { order: 1; }
-    #return dd { font-size: clamp(2rem, 9vw, 3.5rem); }
+    #return .reunion,
+    #return .recovery,
+    #return dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #return .recovery figure {
+      order: 1;
+    }
+    #return dd {
+      font-size: clamp(2rem, 9vw, 3.5rem);
+    }
   }
 </style>

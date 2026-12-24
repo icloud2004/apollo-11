@@ -3,14 +3,16 @@ import { gsap } from 'gsap';
 export function animateJourney() {
   // La ruta y la nave comparten las coordenadas del viewBox.
   gsap.set('#craft', {
-    visibility: 'visible', svgOrigin: '0 0', smoothOrigin: false,
+    visibility: 'visible',
+    svgOrigin: '0 0',
+    smoothOrigin: false,
     motionPath: { path: '#transfer', autoRotate: true, end: 0 },
   });
   const label = document.querySelector<HTMLElement>('.flight-event')!;
   const events = gsap.utils.toArray<HTMLElement>('.milestones section');
   const updateLabel = () => {
-    const point = innerHeight * (innerWidth <= 820 ? .65 : .5);
-    const current = events.filter(el => el.getBoundingClientRect().top <= point).at(-1) ?? events[0];
+    const point = innerHeight * (innerWidth <= 820 ? 0.65 : 0.5);
+    const current = events.filter((el) => el.getBoundingClientRect().top <= point).at(-1) ?? events[0];
     const text = current.querySelector('h3')!.textContent;
     if (label.textContent !== text) label.textContent = text;
   };
@@ -20,7 +22,7 @@ export function animateJourney() {
       trigger: '.flight',
       start: 'top top',
       end: 'bottom bottom',
-      scrub: .25,
+      scrub: 0.25,
       onUpdate: updateLabel,
       onRefresh: updateLabel,
     },
@@ -36,8 +38,10 @@ export function animateJourney() {
       trigger: '.milestones section:last-child',
       start: 'top bottom',
       end: 'bottom bottom',
-      scrub: .25,
+      scrub: 0.25,
     },
   });
-  return () => { label.textContent = ''; };
+  return () => {
+    label.textContent = '';
+  };
 }

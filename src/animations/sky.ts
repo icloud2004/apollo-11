@@ -3,16 +3,16 @@ import { createDust } from './dust';
 
 // Opacidad del cielo y de sus estrellas, por separado.
 const scenes: Record<string, [number, number]> = {
-  apollo: [.8, .92],
-  mission: [.6, .48],
-  'crew-title': [.5, .32],
-  saturn: [.85, .42],
-  launch: [.65, .26],
+  apollo: [0.8, 0.92],
+  mission: [0.6, 0.48],
+  'crew-title': [0.5, 0.32],
+  saturn: [0.85, 0.42],
+  launch: [0.65, 0.26],
   journey: [1, 1],
-  landing: [.22, .16],
+  landing: [0.22, 0.16],
   moonwalk: [0, 0],
-  return: [.95, .46],
-  credits: [.8, .92],
+  return: [0.95, 0.46],
+  credits: [0.8, 0.92],
 };
 
 export function createSky() {
@@ -23,14 +23,34 @@ export function createSky() {
   const toggle = document.querySelector<HTMLButtonElement>('#sky-toggle')!;
   if (!ctx) return () => {};
   const dust = createDust();
-  const layers = [1, .52, .16].map(depth => ({ depth, x: 0, y: 0 }));
-  const stars: { x: number; y: number; layer: typeof layers[number]; radius: number; light: number; tint: string }[] = [];
-  let width = 0, height = 0, frame = 0, last = 0;
-  let targetX = 0, targetY = 0, time = 0, timer = 0, proximity = 0;
+  const layers = [1, 0.52, 0.16].map((depth) => ({ depth, x: 0, y: 0 }));
+  const stars: {
+    x: number;
+    y: number;
+    layer: (typeof layers)[number];
+    radius: number;
+    light: number;
+    tint: string;
+  }[] = [];
+  let width = 0,
+    height = 0,
+    frame = 0,
+    last = 0;
+  let targetX = 0,
+    targetY = 0,
+    time = 0,
+    timer = 0,
+    proximity = 0;
   let paused = false;
-  try { paused = localStorage.getItem('apollo-sky') === 'paused'; } catch { /* Almacenamiento restringido. */ }
+  try {
+    paused = localStorage.getItem('apollo-sky') === 'paused';
+  } catch {
+    /* Almacenamiento restringido. */
+  }
   const still = () => reduced.matches || paused;
-  let chapter = '', credits = false, visible = true;
+  let chapter = '',
+    credits = false,
+    visible = true;
   let scroll = 0;
   let hovering = false;
 
@@ -41,40 +61,46 @@ export function createSky() {
     last = now;
     if (!still()) time += dt / 1000;
     proximity += (Number(hovering) - proximity) * (1 - Math.exp(-dt / 110));
-    let moving = Math.abs(Number(hovering) - proximity) > .002;
+    let moving = Math.abs(Number(hovering) - proximity) > 0.002;
     for (const layer of layers) {
       const ease = 1 - Math.exp(-dt / (275 - 175 * layer.depth));
       layer.x += (targetX - layer.x) * ease;
       layer.y += (targetY - layer.y) * ease;
-      moving ||= Math.abs(layer.x - targetX) + Math.abs(layer.y - targetY) > .0005;
+      moving ||= Math.abs(layer.x - targetX) + Math.abs(layer.y - targetY) > 0.0005;
     }
     ctx.clearRect(0, 0, width, height);
-    ctx.globalAlpha = chapter === 'journey' ? .95 : .68;
-    ctx.drawImage(dust, -40 + 20 * Math.sin(time * .043) - layers[2].x * 14,
-      -35 + 15 * Math.sin(time * .032) - layers[2].y * 10, width + 80, height + 70);
-    const px = (layers[0].x + 1) * width / 2;
-    const py = (layers[0].y + 1) * height / 2;
-    if (proximity > .002) {
+    ctx.globalAlpha = chapter === 'journey' ? 0.95 : 0.68;
+    ctx.drawImage(
+      dust,
+      -40 + 20 * Math.sin(time * 0.043) - layers[2].x * 14,
+      -35 + 15 * Math.sin(time * 0.032) - layers[2].y * 10,
+      width + 80,
+      height + 70,
+    );
+    const px = ((layers[0].x + 1) * width) / 2;
+    const py = ((layers[0].y + 1) * height) / 2;
+    if (proximity > 0.002) {
       const light = ctx.createRadialGradient(px, py, 0, px, py, 210);
       light.addColorStop(0, '#7cb3ed');
       light.addColorStop(1, '#7cb3ed00');
-      ctx.globalAlpha = proximity * .055;
+      ctx.globalAlpha = proximity * 0.055;
       ctx.fillStyle = light;
       ctx.fillRect(px - 210, py - 210, 420, 420);
     }
     for (const star of stars) {
       const { depth, x, y } = star.layer;
       const sx = star.x - x * depth * 50;
-      const drift = (scroll * .055 + time * 1.75) * depth;
-      const sy = ((star.y - drift) % (height + 80) + height + 80) % (height + 80) - 40
-        - y * depth * 35;
-      const dx = sx - px, dy = sy - py;
+      const drift = (scroll * 0.055 + time * 1.75) * depth;
+      const sy =
+        ((((star.y - drift) % (height + 80)) + height + 80) % (height + 80)) - 40 - y * depth * 35;
+      const dx = sx - px,
+        dy = sy - py;
       const glow = proximity * Math.max(0, 1 - (dx * dx + dy * dy) / 27000);
-      const pulse = star.light > .55 ? .095 * Math.sin(time * (.5 + star.radius * .3) + star.x) : 0;
+      const pulse = star.light > 0.55 ? 0.095 * Math.sin(time * (0.5 + star.radius * 0.3) + star.x) : 0;
       ctx.fillStyle = star.tint;
-      ctx.globalAlpha = Math.min(.97, star.light + glow * .42 + pulse);
+      ctx.globalAlpha = Math.min(0.97, star.light + glow * 0.42 + pulse);
       ctx.beginPath();
-      ctx.arc(sx, sy, star.radius + glow * .38, 0, Math.PI * 2);
+      ctx.arc(sx, sy, star.radius + glow * 0.38, 0, Math.PI * 2);
       ctx.fill();
     }
     if (moving) schedule();
@@ -95,11 +121,13 @@ export function createSky() {
     ctx?.setTransform(ratio, 0, 0, ratio, 0, 0);
     // Semilla estable para conservar las constelaciones al cambiar de idioma.
     let seed = 19690720;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     stars.length = 0;
-    const count = Math.min(950, Math.ceil(width * height / (width < 700 ? 1150 : 1550)));
+    const count = Math.min(950, Math.ceil((width * height) / (width < 700 ? 1150 : 1550)));
     const clusters = Array.from({ length: width < 700 ? 4 : 9 }, () => ({
-      x: random() * width, y: random() * height, spread: 35 + random() * 95,
+      x: random() * width,
+      y: random() * height,
+      spread: 35 + random() * 95,
     }));
     for (let i = 0; i < count; i++) {
       const layer = layers[i % 7 === 0 ? 0 : i % 7 < 3 ? 1 : 2];
@@ -110,17 +138,18 @@ export function createSky() {
         x: cluster ? cluster.x + offset() * cluster.spread : random() * (width + 110) - 55,
         y: cluster ? cluster.y + offset() * cluster.spread : random() * (height + 80),
         layer,
-        radius: .38 + .65 * layer.depth + random() ** 2 * .55,
-        light: .17 + layer.depth * .28 + random() * .34,
-        tint: tint < .32 ? '#adceff' : tint > .88 ? '#ffdfb7' : '#f2f0eb',
+        radius: 0.38 + 0.65 * layer.depth + random() ** 2 * 0.55,
+        light: 0.17 + layer.depth * 0.28 + random() * 0.34,
+        tint: tint < 0.32 ? '#adceff' : tint > 0.88 ? '#ffdfb7' : '#f2f0eb',
       });
     }
     schedule();
   }
 
   function applyScene(instant = false) {
-    const [opacity, light] = scenes[credits && chapter === 'return' ? 'credits' : chapter] ?? scenes.apollo;
-    const duration = instant || still() ? 0 : .85;
+    const [opacity, light] =
+      scenes[credits && chapter === 'return' ? 'credits' : chapter] ?? scenes.apollo;
+    const duration = instant || still() ? 0 : 0.85;
     sky.dataset.scene = credits && chapter === 'return' ? 'credits' : chapter;
     gsap.to(sky, { opacity, duration, overwrite: true });
     gsap.to(canvas, { opacity: light, duration, overwrite: true });
@@ -134,23 +163,31 @@ export function createSky() {
     credits = entry.isIntersecting;
     if (chapter === 'return') applyScene();
   }).observe(document.querySelector('.epilogue')!);
-  window.addEventListener('pointermove', event => {
-    if (still() || event.pointerType !== 'mouse' || !width || !height) return;
-    hovering = true;
-    targetX = event.clientX / width * 2 - 1;
-    targetY = event.clientY / height * 2 - 1;
-    schedule();
-  }, { passive: true });
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      if (still() || event.pointerType !== 'mouse' || !width || !height) return;
+      hovering = true;
+      targetX = (event.clientX / width) * 2 - 1;
+      targetY = (event.clientY / height) * 2 - 1;
+      schedule();
+    },
+    { passive: true },
+  );
   document.addEventListener('pointerleave', () => {
     hovering = false;
     targetX = targetY = 0;
     schedule();
   });
-  window.addEventListener('scroll', () => {
-    if (still()) return;
-    scroll = scrollY;
-    schedule();
-  }, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (still()) return;
+      scroll = scrollY;
+      schedule();
+    },
+    { passive: true },
+  );
   document.addEventListener('visibilitychange', schedule);
   function syncMotion() {
     toggle.hidden = reduced.matches;
@@ -164,7 +201,11 @@ export function createSky() {
   }
   toggle.addEventListener('click', () => {
     paused = !paused;
-    try { localStorage.setItem('apollo-sky', paused ? 'paused' : 'playing'); } catch { /* Solo esta página. */ }
+    try {
+      localStorage.setItem('apollo-sky', paused ? 'paused' : 'playing');
+    } catch {
+      /* Solo esta página. */
+    }
     syncMotion();
   });
   reduced.addEventListener('change', syncMotion);

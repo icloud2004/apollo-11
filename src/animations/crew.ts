@@ -50,25 +50,41 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
     const timeline = gsap.timeline();
     animation = timeline;
     if (!selected) {
-      if (outgoing) timeline.to(outgoing, { opacity: 0, duration: .35, onComplete: () => outgoing.remove() });
+      if (outgoing)
+        timeline.to(outgoing, { opacity: 0, duration: 0.35, onComplete: () => outgoing.remove() });
       return;
     }
 
     const image = item.querySelector('img')!;
     image.loading = 'eager';
-    timeline.from(item.querySelectorAll('strong, p'), {
-      opacity: 0, y: 9, duration: .38, stagger: .1, ease: 'power2.out',
-    }, .16);
-    image.decode().catch(() => {}).then(() => {
-      if (revision !== id || !item.open) return;
-      const at = timeline.time();
-      timeline.from(image, { scale: 1.055, duration: .8, ease: 'power2.out' }, at);
-      if (outgoing) {
-        timeline.to(outgoing, { opacity: 0, duration: .6, ease: 'power1.inOut', onComplete: () => outgoing.remove() }, at);
-      } else {
-        timeline.from(image, { opacity: 0, duration: .45 }, at);
-      }
-    });
+    timeline.from(
+      item.querySelectorAll('strong, p'),
+      {
+        opacity: 0,
+        y: 9,
+        duration: 0.38,
+        stagger: 0.1,
+        ease: 'power2.out',
+      },
+      0.16,
+    );
+    image
+      .decode()
+      .catch(() => {})
+      .then(() => {
+        if (revision !== id || !item.open) return;
+        const at = timeline.time();
+        timeline.from(image, { scale: 1.055, duration: 0.8, ease: 'power2.out' }, at);
+        if (outgoing) {
+          timeline.to(
+            outgoing,
+            { opacity: 0, duration: 0.6, ease: 'power1.inOut', onComplete: () => outgoing.remove() },
+            at,
+          );
+        } else {
+          timeline.from(image, { opacity: 0, duration: 0.45 }, at);
+        }
+      });
 
     // Al contraerse el perfil anterior, el nombre puede quedar sobre la pantalla.
     timer = window.setTimeout(() => {

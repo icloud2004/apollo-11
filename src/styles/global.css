@@ -30,11 +30,24 @@ body {
   overflow-x: clip;
 }
 
-html { scroll-padding-top: var(--bar); }
+html {
+  scroll-padding-top: var(--bar);
+}
 
-::selection { background: var(--signal); color: var(--sky); }
-p, figcaption { text-wrap: pretty; }
-h2, h3, h4 { text-wrap: balance; letter-spacing: -.025em; }
+::selection {
+  background: var(--signal);
+  color: var(--sky);
+}
+p,
+figcaption {
+  text-wrap: pretty;
+}
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
 
 body {
   margin: 0;
@@ -53,7 +66,8 @@ body {
   width: 100%;
   height: 100%;
 }
-#space::before, #space::after {
+#space::before,
+#space::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -62,15 +76,30 @@ body {
 }
 #space::before {
   z-index: 1;
-  background: radial-gradient(ellipse 115% 58% at 40% 138%, #020407 85%, #234766 88%, #132a42 92%, transparent 100%);
+  background: radial-gradient(
+    ellipse 115% 58% at 40% 138%,
+    #020407 85%,
+    #234766 88%,
+    #132a42 92%,
+    transparent 100%
+  );
 }
 #space::after {
   background: linear-gradient(165deg, #153353, transparent 55%);
 }
-#space[data-scene="saturn"]::before { opacity: 1; }
-#space[data-scene="return"]::after { opacity: .75; }
-#space[data-scene="mission"]::after { opacity: .3; }
-#space[data-static]::before, #space[data-static]::after { transition: none; }
+#space[data-scene='saturn']::before {
+  opacity: 1;
+}
+#space[data-scene='return']::after {
+  opacity: 0.75;
+}
+#space[data-scene='mission']::after {
+  opacity: 0.3;
+}
+#space[data-static]::before,
+#space[data-static]::after {
+  transition: none;
+}
 
 .container {
   max-width: 90rem;
@@ -79,18 +108,30 @@ body {
 }
 
 /* Desvanecer el perímetro sin oscurecer el centro ni los pies de foto. */
-.crew .portrait, #return .reunion img, #return .recovery img, #moonwalk .roll img {
+.crew .portrait,
+#return .reunion img,
+#return .recovery img,
+#moonwalk .roll img {
   --edge-x: 9%;
   --edge-y: 8%;
   --rim: transparent;
   mask-image:
-    linear-gradient(to right, var(--rim), black var(--edge-x), black calc(100% - var(--edge-x)), var(--rim)),
+    linear-gradient(
+      to right,
+      var(--rim),
+      black var(--edge-x),
+      black calc(100% - var(--edge-x)),
+      var(--rim)
+    ),
     linear-gradient(var(--rim), black var(--edge-y), black calc(100% - var(--edge-y)), var(--rim));
   mask-composite: intersect;
 }
 
 @media (forced-colors: active) {
-  .crew .portrait, #return .reunion img, #return .recovery img, #moonwalk .roll img {
+  .crew .portrait,
+  #return .reunion img,
+  #return .recovery img,
+  #moonwalk .roll img {
     mask-image: none;
   }
 }
@@ -132,7 +173,10 @@ body {
   gap: var(--gap);
 }
 
-header, .brand, nav, .explore {
+header,
+.brand,
+nav,
+.explore {
   display: flex;
   align-items: center;
 }
@@ -142,15 +186,16 @@ header {
   justify-content: space-between;
 }
 
-.brand, .explore {
-  gap: .875rem;
+.brand,
+.explore {
+  gap: 0.875rem;
   font-weight: 600;
 }
 
 nav a {
   justify-content: center;
   min-width: 44px;
-  font-size: .875rem;
+  font-size: 0.875rem;
   text-decoration: none;
   color: var(--secondary);
 }
@@ -158,7 +203,7 @@ nav a {
 nav a[aria-current] {
   color: var(--moon);
   text-decoration: underline var(--signal) 2px;
-  text-underline-offset: .55em;
+  text-underline-offset: 0.55em;
 }
 
 .intro p:last-child {
@@ -168,8 +213,12 @@ nav a[aria-current] {
   text-wrap: balance;
 }
 
-.intro { grid-row: 2; }
-.mission > .explore { grid-row: 3; }
+.intro {
+  grid-row: 2;
+}
+.mission > .explore {
+  grid-row: 3;
+}
 
 .explore {
   color: var(--moon);
@@ -183,11 +232,13 @@ nav a[aria-current] {
   transition: background-color var(--duration);
 }
 
-.explore:hover svg { background: var(--moon); }
+.explore:hover svg {
+  background: var(--moon);
+}
 
 h1 {
   min-width: 0;
-  margin: .12em 0 .16em -.045em;
+  margin: 0.12em 0 0.16em -0.045em;
   font: 600 clamp(2.5rem, 10.6vw, 10rem)/1 var(--display);
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -196,7 +247,7 @@ h1 {
 
 .mission-date {
   margin: 0;
-  font: 400 clamp(.875rem, 1.5vw, 1.125rem)/1.5 var(--data);
+  font: 400 clamp(0.875rem, 1.5vw, 1.125rem)/1.5 var(--data);
   color: var(--secondary);
 }
 
@@ -205,7 +256,7 @@ a {
   align-items: center;
   min-height: 44px;
   color: var(--signal);
-  text-underline-offset: .3em;
+  text-underline-offset: 0.3em;
   transition: color var(--duration) ease-out;
 }
 
@@ -218,7 +269,9 @@ a:active {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -232,16 +285,39 @@ a:active {
   outline-offset: 4px;
 }
 
-button, summary, a { transition: color var(--duration), scale var(--duration); }
-button:enabled:active, .explore:active { scale: .96; }
-.explore svg { transition: translate var(--duration); }
-.explore:is(:hover, :focus-visible) svg { translate: 0 4px; }
-#return .explore:is(:hover, :focus-visible) svg { translate: 0 -4px; }
+button,
+summary,
+a {
+  transition:
+    color var(--duration),
+    scale var(--duration);
+}
+button:enabled:active,
+.explore:active {
+  scale: 0.96;
+}
+.explore svg {
+  transition: translate var(--duration);
+}
+.explore:is(:hover, :focus-visible) svg {
+  translate: 0 4px;
+}
+#return .explore:is(:hover, :focus-visible) svg {
+  translate: 0 -4px;
+}
 
 @media (orientation: landscape) and (max-height: 530px) {
-  :root { --bar: 2.875rem; }
-  main section .film-frame:not(:fullscreen) video { max-height: calc(100svh - var(--bar) - 6rem); object-fit: contain; }
-  #moonwalk dialog[open] { padding: .5rem; gap: .25rem; }
+  :root {
+    --bar: 2.875rem;
+  }
+  main section .film-frame:not(:fullscreen) video {
+    max-height: calc(100svh - var(--bar) - 6rem);
+    object-fit: contain;
+  }
+  #moonwalk dialog[open] {
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
 }
 
 .timeline {
@@ -262,14 +338,28 @@ article {
   border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
 }
 
-time { font: 400 1.5rem var(--data); color: var(--signal); }
-h3 { font: 600 1.6rem var(--display); margin: 0; }
-article p { max-width: 55ch; margin: 0; color: var(--secondary); }
-main a[href^="https://"], footer.container {
-  color: var(--secondary);
-  font-size: .875rem;
+time {
+  font: 400 1.5rem var(--data);
+  color: var(--signal);
 }
-main a[href^="https://"]:hover, footer a:hover { color: var(--moon); }
+h3 {
+  font: 600 1.6rem var(--display);
+  margin: 0;
+}
+article p {
+  max-width: 55ch;
+  margin: 0;
+  color: var(--secondary);
+}
+main a[href^='https://'],
+footer.container {
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+main a[href^='https://']:hover,
+footer a:hover {
+  color: var(--moon);
+}
 footer.container {
   display: flex;
   flex-wrap: wrap;
@@ -279,12 +369,20 @@ footer.container {
   padding-block: 1.5rem 2rem;
   border-top: 1px solid color-mix(in srgb, var(--secondary) 25%, transparent);
 }
-footer a { color: inherit; }
-footer div { text-wrap: pretty; }
+footer a {
+  color: inherit;
+}
+footer div {
+  text-wrap: pretty;
+}
 
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
   .cover {
-    background: radial-gradient(circle min(68vw, 42svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)), #000 85%, transparent 106%);
+    background: radial-gradient(
+      circle min(68vw, 42svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)),
+      #000 85%,
+      transparent 106%
+    );
   }
   .moon {
     width: min(135vw, 83svh);
@@ -293,11 +391,27 @@ footer div { text-wrap: pretty; }
     transform: none;
     mask-image: linear-gradient(black, transparent 55%);
   }
-  .intro { align-self: end; padding-top: 26svh; }
-  .intro p:last-child { max-width: 30ch; }
-  h1 { font-size: 18vw; }
-  .brand { gap: .4rem; font-size: .875rem; }
-  .brand svg { width: 36px; }
-  article { grid-template-columns: auto 1fr; }
-  article p { grid-column: 2; }
+  .intro {
+    align-self: end;
+    padding-top: 26svh;
+  }
+  .intro p:last-child {
+    max-width: 30ch;
+  }
+  h1 {
+    font-size: 18vw;
+  }
+  .brand {
+    gap: 0.4rem;
+    font-size: 0.875rem;
+  }
+  .brand svg {
+    width: 36px;
+  }
+  article {
+    grid-template-columns: auto 1fr;
+  }
+  article p {
+    grid-column: 2;
+  }
 }

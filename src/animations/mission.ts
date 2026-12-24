@@ -20,22 +20,30 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
     const heading = section.querySelector('h2');
     if (!heading) continue;
     gsap.from(heading, {
-      opacity: .65, y: 12, ease: 'none',
+      opacity: 0.65,
+      y: 12,
+      ease: 'none',
       scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 72%', scrub: true },
     });
   }
   for (const trigger of ['.recovery', '.epilogue']) {
     gsap.from(`${trigger} img`, {
-      opacity: .35, duration: .8,
+      opacity: 0.35,
+      duration: 0.8,
       scrollTrigger: { trigger, start: 'top 85%', once: true },
     });
     gsap.from(`${trigger} > :not(img)`, {
-      y: 14, duration: .65, stagger: .12,
+      y: 14,
+      duration: 0.65,
+      stagger: 0.12,
       scrollTrigger: { trigger, start: 'top 85%', once: true },
     });
   }
   gsap.from('#moonwalk blockquote span', {
-    opacity: 0.65, y: 16, duration: 0.8, stagger: 0.35,
+    opacity: 0.65,
+    y: 16,
+    duration: 0.8,
+    stagger: 0.35,
     scrollTrigger: { trigger: '#moonwalk blockquote', start: 'top 90%', once: true },
   });
   gsap.from('#return .reunion img', {
