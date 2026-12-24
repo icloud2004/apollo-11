@@ -1,0 +1,125 @@
+---
+import type { SectionProps as Props } from '../i18n';
+const en = Astro.props.language === 'en';
+---
+
+<div class="container">
+  <div id="simulator">
+    <div>
+      <p class="label">{en ? 'Lunar landing simulator' : 'Simulador de alunizaje'}</p>
+      <h3>{en ? 'Take the controls of Eagle' : 'Toma los mandos del Eagle'}</h3>
+      <p>
+        {en
+          ? 'You’re 38 metres above the Moon. Slow your descent and land between the orange markers before you run out of fuel.'
+          : 'Estás a 38 metros de la superficie lunar. Frena el descenso y aterriza entre las marcas naranjas antes de agotar el combustible.'}
+      </p>
+      <div class="actions">
+        <a id="pilot" href={en ? '/en/eagle/#documentary' : '/eagle/#documentary'}>
+          {en ? 'Fly Eagle' : 'Pilotar el Eagle'} <span aria-hidden="true">→</span>
+        </a>
+        <a href="#moonwalk">{en ? 'Continue to the moonwalk' : 'Seguir a la caminata lunar'}</a>
+      </div>
+    </div>
+    <img
+      src="/lunar/eagle-preview.webp"
+      width="768"
+      height="780"
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
+  </div>
+</div>
+<script>
+  const pilot = document.querySelector<HTMLAnchorElement>('#pilot')!;
+  pilot.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented)
+      return;
+    history.replaceState({ ...history.state, eagleTop: pilot.getBoundingClientRect().top }, '');
+  });
+  function restorePilot() {
+    const top = history.state?.eagleTop;
+    if (typeof top !== 'number') return;
+    history.replaceState({ ...history.state, eagleTop: null }, '');
+    // WebKit termina de colocar el ancla después del primer fotograma.
+    void document.fonts.ready.then(async () => {
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      pilot.focus({ preventScroll: true });
+      window.scrollBy(0, pilot.getBoundingClientRect().top - Math.min(top, innerHeight - 70));
+    });
+  }
+  window.addEventListener('pageshow', restorePilot);
+  window.addEventListener('load', restorePilot, { once: true });
+</script>
+<style>
+  #simulator {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: var(--gap);
+    margin-block: var(--chapter-space);
+    scroll-margin-top: 2rem;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    mask-image: radial-gradient(ellipse closest-side, #000 68%, transparent 102%);
+  }
+  .label {
+    font: 0.875rem var(--data);
+    color: #ff885f;
+  }
+  h3 {
+    font: 500 clamp(2rem, 4.4vw, 4.5rem)/1.04 var(--display);
+    margin: 0.35em 0;
+    max-width: 14ch;
+  }
+  p {
+    max-width: 48ch;
+    color: var(--secondary);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    margin-top: 1.75rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--moon);
+    text-underline-offset: 0.35em;
+    font-size: 0.95rem;
+  }
+  #pilot {
+    background: var(--signal);
+    color: var(--sky);
+    padding-inline: 1.2rem;
+    gap: 2rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  #pilot:hover {
+    background: #ff895e;
+  }
+  span {
+    font-size: 1.35rem;
+  }
+  @media (max-width: 760px) {
+    #simulator {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    img {
+      grid-row: 1;
+      width: min(78%, 20rem);
+      justify-self: center;
+    }
+    .actions {
+      margin-top: 1rem;
+    }
+  }
+</style>

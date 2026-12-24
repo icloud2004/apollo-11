@@ -68,7 +68,10 @@ export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElemen
     video.addEventListener('ended', sync);
   }
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', stop);
+  window.addEventListener('pagehide', () => {
+    stop();
+    for (const video of videos) video.pause();
+  });
   window.addEventListener('pageshow', sync);
   try {
     enabled = localStorage.getItem('apollo-ambience') === 'true';

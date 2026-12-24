@@ -34,5 +34,5 @@
 - [x] Suavizar el seguimiento del Eagle y animar la propulsión y el contacto con el terreno.
 - [x] Simplificar los instrumentos, incorporar avisos de Houston, animar el cielo y deformar el terreno al aterrizar.
 - [x] Auditar EAGLE en local: instrumentos, sonido opcional, reinicios y compatibilidad sin Web Audio.
-- [ ] Integrar el simulador opcional en el documental.
+- [x] Integrar el simulador opcional en el documental.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

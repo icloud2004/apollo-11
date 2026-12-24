@@ -7,6 +7,7 @@ import Saturn from '../components/Saturn.astro';
 import Launch from '../components/Launch.astro';
 import Journey from '../components/Journey.astro';
 import Landing from '../components/Landing.astro';
+import EagleInvite from '../components/EagleInvite.astro';
 import Moonwalk from '../components/Moonwalk.astro';
 import Return from '../components/Return.astro';
 import Chapters from '../components/Chapters.astro';
@@ -90,6 +91,7 @@ const t = messages[language].page;
       <Launch language={language} />
       <Journey language={language} />
       <Landing language={language} />
+      <EagleInvite language={language} />
       <Moonwalk language={language} />
       <Return language={language} />
     </main>
@@ -107,6 +109,7 @@ const t = messages[language].page;
       <div>
         <h2>{t.sources}</h2>
         <a href="https://www.nasa.gov/mission/apollo-11/">NASA: Apollo 11</a>
+        <a href="https://www.nasa.gov/historical-sounds/">NASA: Historical Sounds</a>
         <a href="https://apollojournals.org/alsj/a11/images11.html">Apollo Lunar Surface Journal</a>
         <a href="https://svs.gsfc.nasa.gov/4720/">{t.mapCredit}</a>
         <a href="https://freesound.org/people/Matio888/sounds/797831/" lang="en">

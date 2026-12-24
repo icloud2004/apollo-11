@@ -1,5 +1,28 @@
 import { expect, test } from '@playwright/test';
 
+for (const path of ['/', '/en/']) {
+  test(`Eagle es opcional y devuelve el foco al documental ${path}`, async ({ page }) => {
+    const requests = new Set<string>();
+    page.on('request', (request) => requests.add(new URL(request.url()).pathname));
+    await page.goto(`${path}#simulator`);
+    const pilot = page.locator('#pilot');
+    await pilot.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await pilot.focus();
+    const top = await pilot.evaluate((el) => el.getBoundingClientRect().top);
+    expect(requests.has('/lunar/blue-marble.webp')).toBe(false);
+    await pilot.press('Enter');
+    await page.waitForURL(`**${path}eagle/#documentary`);
+    await page.locator('#back').click();
+    await page.waitForURL(`**${path}#simulator`);
+    await expect(pilot).toBeFocused();
+    await expect
+      .poll(async () => Math.abs((await pilot.evaluate((el) => el.getBoundingClientRect().top)) - top))
+      .toBeLessThan(3);
+    await page.locator('#simulator a[href="#moonwalk"]').click();
+    await expect(page).toHaveURL(/#moonwalk$/);
+  });
+}
+
 test('el vuelo respeta el sonido guardado sin descargar la música del menú', async ({ page }) => {
   const audio = new Set<string>();
   page.on('request', (request) => audio.add(new URL(request.url()).pathname));

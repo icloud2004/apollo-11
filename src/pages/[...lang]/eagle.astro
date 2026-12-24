@@ -27,7 +27,7 @@ const controls = en
   <body data-phase="ready">
     <canvas aria-hidden="true" data-earth={globe.src}></canvas>
     <header>
-      <a href={en ? '/en/' : '/'}>
+      <a id="back" href={en ? '/en/' : '/'}>
         <span aria-hidden="true">←</span> Apollo 11
       </a>
       <strong>EAGLE / LM-5</strong>
@@ -148,6 +148,19 @@ const controls = en
     </footer>
     <script>
       import { simulate } from '../../simulator/game';
+      if (location.hash === '#documentary') {
+        const back = document.querySelector<HTMLAnchorElement>('#back')!;
+        const path = new URL(back.href).pathname;
+        back.hash = 'simulator';
+        const from = document.referrer && new URL(document.referrer);
+        if (from && from.origin === location.origin && from.pathname === path && history.length > 1) {
+          back.addEventListener('click', (event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+            event.preventDefault();
+            history.back();
+          });
+        }
+      }
       simulate();
     </script>
   </body>

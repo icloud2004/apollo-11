@@ -154,6 +154,16 @@ button {
     padding: 2px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  canvas {
+    animation: eagle-arrival 450ms ease-out;
+  }
+}
+@keyframes eagle-arrival {
+  from {
+    opacity: 0;
+  }
+}
 #reset {
   visibility: hidden;
 }
