@@ -1,0 +1,87 @@
+# Apollo 11 · Guía técnica y fuentes
+
+[Presentación](../README.md) · [English](../README.en.md) · [Fuentes y licencia](#fuentes-y-licencia)
+
+## Organización del código
+
+- `src/pages/[...lang].astro` genera las dos rutas y organiza los capítulos.
+- `src/i18n/` contiene las traducciones. `en.ts` usa `satisfies typeof es` para comprobar que coinciden las claves al ejecutar `npm run check`.
+- `src/data/mission.ts` comparte las marcas del descenso, los tiempos del viaje y el orden de las fotografías entre ambos idiomas.
+- `src/components/MissionVideo.astro` configura los tres vídeos y sus pistas de subtítulos. `src/scripts/playback.ts` evita que suenen a la vez.
+- `src/animations/mission.ts` registra los plugins de GSAP y coordina las animaciones según las preferencias de movimiento.
+
+El SVG del Saturn V es una ilustración original con proporciones aproximadas. Referencia: [What Was the Saturn V? (NASA)](https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/).
+
+## Desarrollo local
+
+Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas y `npm run dev` para iniciar el servidor. Abre la URL indicada en la terminal: `/` muestra español y `/en/` muestra inglés.
+
+`npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
+
+### Calidad y seguridad
+
+[GitHub Actions](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ejecuta `.github/workflows/ci.yml` en cada push y pull request. Windows comprueba ESLint y Prettier y prueba Edge, Edge móvil simulado y Firefox. macOS prueba WebKit en paralelo. Cada sistema instala las dependencias con `npm ci`, valida los tipos, compila con Node.js 24.21.0 y ejecuta Playwright con dos trabajadores.
+
+Si falla una prueba, descarga `playwright-traces-<sistema>` desde la ejecución en Actions. Las trazas se conservan cinco días. Para reproducir la suite completa en local, ejecuta `npm run build` y luego `npx playwright test --workers=2` con los navegadores instalados.
+
+- `npm run lint`: ejecuta las reglas recomendadas de ESLint, TypeScript y Astro. Las advertencias hacen fallar la comprobación.
+- `npm run format:check`: comprueba el estilo sin escribir archivos. `npm run format` aplica Prettier, incluido el formato de los componentes Astro.
+- `npm run check`: valida los tipos. `npm audit` revisa las vulnerabilidades conocidas de las dependencias.
+
+`vercel.json` configura las cabeceras HTTP. La política CSP limita los scripts al origen del sitio, bloquea objetos y la inclusión de la página en marcos. Se admiten estilos en línea para Astro y las animaciones. `assetsInlineLimit: 0` evita que Astro inserte módulos pequeños en el HTML. Los datos JSON-LD no son código ejecutable.
+
+`astro preview` no aplica las cabeceras de Vercel. `tests/security.spec.ts` las simula en las respuestas HTML y comprueba si el navegador registra infracciones. Tras desplegar, revisa las respuestas de `/` y `/en/` en la pestaña Red del navegador.
+
+### Pruebas de extremo a extremo
+
+Con Microsoft Edge instalado, ejecuta `npm test`. El comando valida los tipos, compila el sitio y ejecuta Playwright sobre `dist/`. Usa el puerto local 4399 para la vista previa. Si ya tienes `astro preview` en otro puerto, ciérralo antes con `npx astro preview stop`. Para usar Google Chrome instalado, define `PW_CHANNEL=chrome`.
+
+Las pruebas recorren ambos idiomas a 1440 × 900 y 390 × 844 con interacción táctil simulada en móvil. Comprueban navegación, galería, perfiles, vídeo, subtítulos, movimiento reducido y accesibilidad con axe-core. Para investigar un fallo, ejecuta `npx playwright show-trace` seguido de la ruta al `trace.zip` que indica Playwright.
+
+Para probar otros motores instala los navegadores con `npx playwright install firefox webkit` y ejecuta `npm run test:cross`. Estos proyectos usan las versiones de escritorio de Playwright. WebKit permite detectar diferencias con Chromium, aunque sigue siendo necesario probar Safari en dispositivos Apple.
+
+### Dependencias de SVGO
+
+Astro 7.5.3 utiliza SVGO 4.1.0. Mientras esa versión solicite `css-select` 6 y `css-what` 7, `overrides` fija solo en su árbol `css-select` 7.0.0 y `css-what` 8.1.0. El archivo de bloqueo también resuelve `domutils` 4.1.2. Estas versiones mayores exceden los rangos declarados por SVGO. Al actualizarlo, prueba retirar el ajuste, regenera el archivo de bloqueo con `npm install` y comprueba `npm audit`, `npm run build` y los SVG de Saturn V y del viaje.
+
+### Dominio y SEO
+
+Define `SITE_URL` en el entorno de compilación con el origen público HTTPS del sitio. En Vercel se usa `VERCEL_PROJECT_PRODUCTION_URL` si `SITE_URL` no está definida. Sin estas variables, la compilación local omite el sitemap y las referencias canónicas y alternativas. Las vistas previas con `VERCEL_ENV=preview` llevan `noindex`. Al publicar, verifica `/robots.txt`, `/sitemap-index.xml` y la imagen social en ambos idiomas.
+
+- [Dirección visual](../DESIGN.md)
+- [Plan de desarrollo](../ROADMAP.md)
+- [Guía de colaboración](../AGENTS.md)
+
+## Fuentes y licencia
+
+El reloj MET de la cabecera indica el tiempo desde el despegue hasta el hito del relato, en horas, minutos y segundos. Sigue la [cronología de la NASA, SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm), con tiempos redondeados al segundo. El alunizaje se muestra como `102:45:40` (102:45:39,9). El regreso comienza con el acoplamiento del Eagle y el Columbia (`128:03:00`) y termina con el amerizaje (`195:18:35`). Los controles de los vídeos tienen sus propios tiempos.
+
+Cierre: inscripción de la placa del Eagle, [Apollo Lunar Surface Journal, AS11-40-5899](https://apollojournals.org/alsj/a11/images11.html). Traducción al español propia. La fotografía de fondo muestra el horizonte lunar (NASA, AS11-40-5940).
+
+Uso educativo independiente, sin patrocinio de la NASA. Consulta las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) antes de reutilizar el material, especialmente los retratos y las insignias. La licencia MIT del código no cubre estos recursos.
+
+La [síntesis SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) sitúa el alunizaje el 20 de julio a las 20:17:39 GMT y el primer contacto de Armstrong con la superficie el 21 a las 02:56:15 GMT. La fecha del primer paso en la costa este de EE. UU. era todavía el día 20. Para la explicación de la exosfera en AS11-40-5940, véase [Moon Facts](https://science.nasa.gov/moon/facts/).
+
+Inter, Space Grotesk e IBM Plex Mono: SIL Open Font License 1.1. `/fonts.txt` incluye los avisos y las licencias completos de los paquetes Fontsource instalados. GSAP y sus plugins se usan bajo la [licencia estándar de GSAP](https://gsap.com/standard-license/).
+
+Regreso: [resumen de misión SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) y [recuperación en el Pacífico](https://www.nasa.gov/history/50-years-ago-hornet-3-the-recovery-of-apollo-11/). Duraciones redondeadas al segundo. Imágenes del Apollo Lunar Surface Journal: [AS11-44-6642](https://apollojournals.org/alsj/a11/AS11-44-6642HR.jpg) (Michael Collins/NASA) y [KSC-69PC-467](https://apollojournals.org/alsj/a11/ap11-KSC-69PC-467HR.jpg) (NASA), dominio público en EE. UU., redimensionadas y convertidas a WebP.
+
+Caminata lunar: [primeros pasos de Armstrong](https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv), NASA, dominio público en EE. UU. Fragmento de 00:35 a 00:58, convertido a MP4, con fotograma y subtítulos bilingües. [Referencia temporal](https://commons.wikimedia.org/wiki/TimedText:Apollo_11_Landing_-_first_steps_on_the_moon.ogv.en.srt). El artículo inglés entre corchetes indica que no se distingue claramente en la grabación.
+
+Galería: [Apollo Lunar Surface Journal, rollo 40](https://apollojournals.org/alsj/a11/images11.html). Fotografías NASA AS11-40-5878, 5903, 5940, 5949, 5951 y 5952, dominio público en EE. UU. Copias redimensionadas y convertidas a WebP para la galería y el visor.
+
+Alunizaje: [AP11 FINAL APPROACH](https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv), NASA, dominio público en EE. UU. Fragmento desde 03:31, convertido a MP4 y acompañado de un fotograma. Lecturas y diálogos: [Apollo Lunar Surface Journal](https://apollojournals.org/alsj/a11/a11.landing.html). Referencia temporal para los subtítulos: [TimedText de Wikimedia Commons](https://commons.wikimedia.org/wiki/TimedText:AP11_FINAL_APPROACH.ogv.en.srt). Las velocidades son las últimas comunicadas en cada marca, sin interpolación.
+
+Viaje: [cronología de Apollo 11](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) y [fase translunar](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11f_Translunar_Phase.htm), NASA. Tiempos redondeados al segundo. La posición de la nave representa el avance por el relato, sin escala orbital.
+
+Tierra: [The Blue Marble](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg), tripulación del Apollo 17, NASA, 1972, dominio público en EE. UU. Imagen ilustrativa recortada, sombreada y convertida a WebP.
+
+Lanzamiento: [Jack King's Apollo 11 Launch Commentary](https://commons.wikimedia.org/wiki/File:Jack_King%27s_Apollo_11_Launch_Commentary_o4OBKOlgmfo.webm), NASA, dominio público en EE. UU. Conversión a MP4, fotograma de portada y subtítulos en inglés y español. El reloj sigue la locución del vídeo (cero aproximado a los 15,3 segundos), sin datos de telemetría.
+
+Punto de partida: [NASA — Apollo 11](https://www.nasa.gov/mission/apollo-11/) y [Apollo Lunar Surface Journal](https://www.nasa.gov/history/alsj/).
+
+El código se distribuye bajo [licencia MIT](../LICENSE). Las fotografías, grabaciones y demás recursos de terceros conservan sus propias condiciones de uso.
+
+`src/moon.webp`: [FullMoon2010](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), Gregory H. Revera, 2010. Recorte, conversión a WebP y AVIF y sombreado mediante CSS y SVG. Las adaptaciones de la imagen se distribuyen bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Es una ilustración fotográfica posterior a la misión.
+
+Retratos oficiales de la NASA (dominio público en EE. UU., recortados y convertidos a WebP): [Armstrong](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg), [Aldrin](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin.jpg) y [Collins](https://commons.wikimedia.org/wiki/File:Michael_Collins_(S69-31742).jpg).

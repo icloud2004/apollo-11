@@ -14,4 +14,6 @@
 - [x] Narrar el regreso a la Tierra.
 - [x] Verificar fuentes, licencias, accesibilidad y rendimiento.
 - [x] Probar la navegación con Playwright en español e inglés.
+- [x] Automatizar las pruebas y la compilación con GitHub Actions.
+- [x] Documentar el proyecto en español e inglés con capturas y métricas.
 - [ ] Desplegar en Vercel y comprobar el dominio público.
