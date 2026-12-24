@@ -119,9 +119,13 @@ const number = (n: number) => String(n).padStart(2, '0');
     inset: 0 0 auto;
     z-index: 5;
     padding-block: clamp(.5rem, 3svh, 2.75rem) 0;
-    transition: padding var(--duration);
+    transition: padding var(--duration), background-color var(--duration);
   }
-  #chapter-bar[data-scrolled] { padding: 0; background: var(--space); }
+  #chapter-bar[data-scrolled] {
+    padding: 0;
+    background-color: var(--space);
+    box-shadow: inset 0 -1px rgb(255 255 255 / 8%);
+  }
   .bar-inner {
     display: flex;
     align-items: center;
@@ -181,7 +185,26 @@ const number = (n: number) => String(n).padStart(2, '0');
   }
   #chapters { display: none; }
   #chapters:popover-open { display: block; }
-  #chapters::backdrop { background: color-mix(in srgb, var(--sky) 65%, transparent); }
+  #chapters::backdrop { background: rgb(0 0 0 / 42%); }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference), (not (prefers-reduced-transparency)) {
+      #chapter-bar[data-scrolled], #chapters {
+        --glass-blur: 16px;
+        --secondary: #dededa;
+        -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+        backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+      }
+      #chapter-bar[data-scrolled] { background-color: rgb(3 7 14 / 73%); }
+      #chapter-bar[data-scrolled] .chapter-count { color: #ffae87; }
+      #chapters {
+        background-color: rgb(3 7 14 / 79%);
+        box-shadow: inset 1px -1px rgb(255 255 255 / 9%);
+      }
+      @media (max-width: 800px) {
+        #chapter-bar[data-scrolled], #chapters { --glass-blur: 10px; }
+      }
+    }
+  }
   .chapter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
   #chapters button { font-size: 2rem; }
   #chapters #sky-toggle {
