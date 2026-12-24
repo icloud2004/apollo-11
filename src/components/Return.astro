@@ -52,6 +52,15 @@ const totals = [
       ))}
     </dl>
     <p>{t.units}</p>
+    <figure class="epilogue">
+      <img src="/5940-1800.webp" loading="lazy" decoding="async" alt="" />
+      <blockquote lang="en">“We came in peace for all mankind.”</blockquote>
+      <figcaption>
+        {t.translation && <span>{t.translation}</span>}
+        {t.plaque}
+        <small>NASA · AS11-40-5940</small>
+      </figcaption>
+    </figure>
     <a class="explore" href="#apollo">
       <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.6">
         <path d="M23 34V13m-9 9 9-9 9 9"/>
@@ -94,7 +103,29 @@ const totals = [
   #return dt { color: var(--secondary); }
   #return dd { margin: .5rem 0 0; font: 400 clamp(2rem, 4.6vw, 4.75rem)/1.2 var(--data); }
   #return dd time { font: inherit; color: inherit; }
-  #return .explore { width: fit-content; margin-top: 3rem; }
+  #return .epilogue {
+    position: relative;
+    isolation: isolate;
+    margin-top: var(--chapter-space);
+    min-height: 70svh;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    background: var(--sky);
+  }
+  #return .epilogue img {
+    position: absolute; inset: 0; height: 100%; object-fit: cover; z-index: -1;
+    mask-image: linear-gradient(transparent, #0005 40%, #0006 70%, transparent);
+  }
+  #return .epilogue blockquote {
+    max-width: 21ch; margin: 0 auto; text-wrap: balance;
+    font: 500 clamp(2rem, 5vw, 5rem)/1.1 var(--display);
+    letter-spacing: -.025em;
+  }
+  #return .epilogue figcaption { color: var(--moon); margin-top: 1.5rem; }
+  #return .epilogue span { display: block; margin-bottom: 1rem; font-size: 1rem; }
+  #return .epilogue small { display: block; font: .8rem var(--data); margin-top: .75rem; }
+  #return .explore { width: fit-content; margin: 2rem auto 0; }
   @media (max-width: 820px) {
     #return .reunion, #return .recovery, #return dl { grid-template-columns: minmax(0, 1fr); }
     #return .recovery figure { order: 1; }

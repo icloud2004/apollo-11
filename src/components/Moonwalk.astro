@@ -41,9 +41,12 @@ const { previous, next } = t;
   <a href="https://apollojournals.org/alsj/a11/images11.html">{t.archive}</a>
   <dialog aria-labelledby="photo-name">
     <form method="dialog">
+      <button type="button" data-out aria-label={t.zoomOut}>−</button>
+      <button type="button" data-reset aria-label={t.reset}>100%</button>
+      <button type="button" data-in aria-label={t.zoomIn}>+</button>
       <button aria-label={t.close} autofocus>×</button>
     </form>
-    <img alt="" />
+    <div class="photo-stage"><img alt="" draggable="false" /></div>
     <div class="viewer-nav">
       <button type="button" aria-label={previous}>←</button>
       <span id="photo-name" aria-live="polite"></span>
@@ -53,6 +56,7 @@ const { previous, next } = t;
 </section>
 
 <script>
+  import { setupZoom } from '../scripts/zoom';
   const walk = document.querySelector<HTMLElement>('#moonwalk')!;
   const roll = walk.querySelector<HTMLElement>('.roll')!;
   const links = Array.from(roll.querySelectorAll('a'));
@@ -63,6 +67,7 @@ const { previous, next } = t;
   const title = dialog.querySelector('span')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  const resetZoom = setupZoom(dialog, direction => show(current + direction));
 
   function slide(direction: number) {
     const distance = links[1].offsetLeft - links[0].offsetLeft;
@@ -80,6 +85,7 @@ const { previous, next } = t;
   limits();
 
   function show(index: number) {
+    resetZoom();
     current = (index + links.length) % links.length;
     const link = links[current];
     large.alt = link.querySelector('img')!.alt;
@@ -172,7 +178,12 @@ const { previous, next } = t;
     color: var(--moon);
   }
   #moonwalk dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .75rem; }
-  #moonwalk dialog form { justify-self: end; }
+  #moonwalk dialog form { display: flex; justify-content: center; gap: .4rem; }
+  #moonwalk dialog [data-reset] { font: .9rem var(--data); width: 4rem; border: none; }
+  #moonwalk dialog form button:last-child { margin-left: auto; }
+  .photo-stage { overflow: hidden; touch-action: none; user-select: none; min-width: 0; }
+  .photo-stage[data-zoom] { cursor: grab; }
+  .photo-stage[data-zoom]:active { cursor: grabbing; }
   #moonwalk dialog img { width: 100%; height: 100%; object-fit: contain; }
   #moonwalk .viewer-nav { margin: auto; width: min(100%, 42rem); text-align: center; }
   html:has(#moonwalk dialog[open]) { overflow-y: hidden; }

@@ -127,7 +127,10 @@ export const es = {
     surface: "En la superficie",
     enlarge: "Ampliar",
     archive: "Archivo fotográfico de la misión",
-    close: "Cerrar foto"
+    close: "Cerrar foto",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    reset: "Restablecer zoom"
   },
   home: {
     duration: "Duración de la misión",
@@ -146,6 +149,8 @@ export const es = {
     rescue: "Los tres astronautas se pusieron trajes de aislamiento antes de pasar a la balsa. Un helicóptero los llevó al portaaviones USS Hornet.",
     summary: "Apollo 11 en cifras",
     units: "Duraciones en horas, minutos y segundos.",
-    back: "Volver al inicio"
+    plaque: "Inscripción de la placa del Eagle · Julio de 1969",
+    translation: "«Vinimos en paz en nombre de toda la humanidad».",
+    back: "Volver a explorar la misión"
   }
 };

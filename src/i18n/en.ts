@@ -129,7 +129,10 @@ export const en = {
     surface: "On the surface",
     enlarge: "Enlarge",
     archive: "Mission photo archive",
-    close: "Close photo"
+    close: "Close photo",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    reset: "Reset zoom"
   },
   home: {
     duration: "Mission duration",
@@ -148,6 +151,8 @@ export const en = {
     rescue: "The three astronauts put on isolation suits before climbing into the raft. A helicopter lifted them aboard the aircraft carrier USS Hornet.",
     summary: "Apollo 11 in numbers",
     units: "Durations in hours, minutes and seconds.",
-    back: "Back to the beginning"
+    plaque: "Inscription on Eagle’s plaque · July 1969",
+    translation: "",
+    back: "Explore the mission again"
   }
 } satisfies typeof es;
