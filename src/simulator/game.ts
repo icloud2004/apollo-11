@@ -180,7 +180,7 @@ export function simulate() {
     ),
   );
   scene.add(new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 })));
-  const updateLandscape = landscape(scene, canvas.dataset.earth!, render);
+  const updateLandscape = landscape(scene, canvas.dataset.earth!, () => renderer.render(scene, camera));
   const markers = new T.Group();
   scene.add(markers);
   for (const x of [-7, 7]) {

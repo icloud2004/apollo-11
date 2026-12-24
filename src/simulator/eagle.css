@@ -469,6 +469,12 @@ footer button.active {
   }
 }
 @media (max-height: 610px) and (min-width: 601px) {
+  body:is([data-phase='failed'], [data-phase='landed']) section {
+    padding-block: 4px;
+  }
+  body:is([data-phase='failed'], [data-phase='landed']) #brief {
+    display: none;
+  }
   section,
   [data-phase='ready'] section {
     margin-left: var(--edge);

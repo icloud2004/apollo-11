@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { createEarth } from './earth';
 
 // Perspectiva comprimida: el plano de contacto se mantiene en y=0, z=0.
 function terrain() {
@@ -54,16 +55,7 @@ function terrain() {
 
 export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) {
   const surface = terrain();
-  const earth = new T.Mesh(new T.CircleGeometry(1, 64), new T.MeshBasicMaterial());
-  earth.visible = false;
-  new T.TextureLoader().load(earthUrl, (map) => {
-    map.colorSpace = T.SRGBColorSpace;
-    earth.material.map = map;
-    earth.material.color.setHex(0xbecce2);
-    earth.material.needsUpdate = true;
-    earth.visible = true;
-    redraw();
-  });
+  const { globe: earth, flight } = createEarth(earthUrl, redraw);
   const dustGeometry = new T.BufferGeometry();
   const grains = new T.BufferAttribute(new Float32Array(180 * 3), 3);
   dustGeometry.setAttribute('position', grains);
@@ -96,11 +88,18 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
     report: boolean,
   ) => {
     const span = camera.top * 2;
-    const radius = Math.min(camera.right * 0.13, span * 0.066);
+    flight(!intro);
+    const radius = Math.min(
+      camera.right * (portrait && intro ? 0.139 : 0.169),
+      span * (report ? 0.066 : 0.086),
+    );
     earth.scale.setScalar(radius);
     earth.position.set(
-      camera.position.x + camera.right * (intro && !portrait ? (report ? 0.86 : 0.78) : -0.68),
-      camera.position.y + span * (report ? (portrait ? 0.235 : 0.135) : intro ? 0.27 : 0.065),
+      camera.position.x +
+        camera.right *
+          (intro && !portrait ? (report ? 0.84 : 0.775) : portrait && intro ? -0.78 : -0.68),
+      camera.position.y +
+        span * (report ? (portrait ? 0.235 : 0.1) : intro ? (innerHeight < 550 ? 0.215 : 0.27) : 0.065),
       -35,
     );
     surface.position.y = intro && !landed ? camera.position.y - span * (portrait ? 0.26 : 0.445) : 0;
