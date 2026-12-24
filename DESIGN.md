@@ -23,5 +23,7 @@ La portada se lee como un fotograma. En escritorio, dejar el tercio izquierdo en
 - `--display`: título en peso 600, de 2.5 a 10rem. `--body`: lectura e idioma. `--data`: fechas y valores documentados en gris `#B5B4B0`.
 - `--signal`: naranja para acciones. El subrayado identifica enlaces incluso sin distinguir el color.
 - `--gap`: separación de 1 a 2rem dentro del grupo de texto. `--duration`: 180ms para controles y 0ms con movimiento reducido.
+- `--chapter-space`: separación entre capítulos, de 3.5 a 7rem. Los enlaces de fuentes se muestran en gris y subrayados para distinguirlos de las acciones del recorrido.
+- En la trayectoria, la línea naranja sigue a la nave y el tramo pendiente se mantiene punteado. Con movimiento reducido se muestra la ruta completa en reposo.
 
 Fuentes locales distribuidas por Fontsource bajo SIL OFL 1.1: [Space Grotesk](https://fontsource.org/fonts/space-grotesk), [Inter](https://fontsource.org/fonts/inter) e [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono).

@@ -103,7 +103,7 @@ const { previous, next } = t;
 </script>
 
 <style is:inline>
-  #moonwalk { padding-block: 6svh; }
+  #moonwalk { padding-top: var(--chapter-space); }
   #moonwalk .first-step {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -124,7 +124,7 @@ const { previous, next } = t;
     justify-content: space-between;
     gap: .75rem;
   }
-  #moonwalk .roll-heading { margin: 12svh 0 1rem; }
+  #moonwalk .roll-heading { margin: var(--chapter-space) 0 var(--gap); }
   #moonwalk h3 { font-size: clamp(1.5rem, 3vw, 3rem); }
   #moonwalk .arrows { white-space: nowrap; }
   #moonwalk button {
@@ -151,7 +151,11 @@ const { previous, next } = t;
     margin-bottom: 1rem;
   }
   #moonwalk figure { margin: 0; flex: 0 0 min(83%, clamp(19rem, 33vw, 30rem)); scroll-snap-align: start; }
-  #moonwalk figure a { display: block; cursor: zoom-in; outline-offset: -4px; }
+  #moonwalk figure a { display: block; cursor: zoom-in; outline-offset: -4px; overflow: clip; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #moonwalk figure img { transition: transform 450ms ease-out; }
+    #moonwalk figure a:hover img { transform: scale(1.035); }
+  }
   #moonwalk figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
   #moonwalk small { display: block; margin-top: 1rem; font: .875rem var(--data); color: var(--secondary); }
   #moonwalk h4 { font: 500 1.5rem var(--display); margin: .5rem 0; }

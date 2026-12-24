@@ -62,7 +62,7 @@ const totals = [
 </section>
 
 <style is:inline>
-  #return { padding-block: 10svh; }
+  #return { padding-block: var(--chapter-space); }
   #return .reunion, #return .recovery {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
@@ -71,7 +71,7 @@ const totals = [
   }
   #return .recovery {
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-    margin-block: 14svh;
+    margin-block: var(--chapter-space);
   }
   #return figure { margin: 0; }
   #return img { display: block; width: 100%; height: auto; }
@@ -97,7 +97,6 @@ const totals = [
   #return .explore { width: fit-content; margin-top: 3rem; }
   @media (max-width: 820px) {
     #return .reunion, #return .recovery, #return dl { grid-template-columns: minmax(0, 1fr); }
-    #return .recovery { margin-block: 10svh; }
     #return .recovery figure { order: 1; }
     #return dd { font-size: clamp(2rem, 9vw, 3.5rem); }
   }

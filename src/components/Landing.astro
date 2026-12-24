@@ -67,7 +67,7 @@ const t = messages[language].landing;
 </script>
 
 <style is:inline>
-  #landing { padding-block: 8svh; }
+  #landing { padding-top: var(--chapter-space); }
   #landing .descent {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -78,14 +78,15 @@ const t = messages[language].landing;
   #landing time, #landing .coordinates, #landing .reading { font: 400 1rem/1.5 var(--data); }
   #landing h3 { margin-top: .5rem; font-size: clamp(1.5rem, 3vw, 3rem); }
   #landing p { color: var(--secondary); max-width: 48ch; }
-  #landing .jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
+  #landing .jumps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
   #landing button {
-    font: inherit;
-    padding: .5rem .75rem;
+    font: 500 .875rem var(--body);
+    padding: .5rem .25rem;
     min-height: 44px;
     background: var(--space);
     color: var(--moon);
-    border: 1px solid var(--secondary);
+    border: 1px solid color-mix(in srgb, var(--secondary) 60%, transparent);
+    transition: border-color var(--duration), background-color var(--duration), color var(--duration);
     cursor: pointer;
   }
   #landing button:hover { border-color: var(--signal); }
@@ -93,12 +94,17 @@ const t = messages[language].landing;
   #landing blockquote {
     font: 500 clamp(2rem, 5vw, 5rem)/1.12 var(--display);
     max-width: 24ch;
-    margin: 12svh 0 0;
+    margin: var(--chapter-space) 0 0;
     text-wrap: balance;
   }
   #landing blockquote span { transition: color var(--duration); }
   #landing.landed blockquote span { color: var(--signal); }
   #landing a { margin-right: 1.5rem; }
+  @media (max-width: 1040px) {
+    #landing .jumps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #landing button { grid-column: span 2; }
+    #landing button:nth-last-child(-n+2) { grid-column: span 3; }
+  }
   @media (max-width: 850px) {
     #landing .descent { grid-template-columns: minmax(0, 1fr); }
   }

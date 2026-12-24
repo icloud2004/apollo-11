@@ -61,15 +61,16 @@ const t = messages[language].launch;
     --sky-opacity: 1;
     position: relative;
     isolation: isolate;
-    padding-block: clamp(4rem, 12svh, 10rem);
-    margin-block: 4rem;
+    padding-block: var(--chapter-space);
+    margin-top: var(--chapter-space);
   }
   #launch::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(ellipse at 70% 54%, #285480 0%, transparent 66%);
+    background: linear-gradient(transparent, var(--atmosphere) 60%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 68%);
     opacity: var(--sky-opacity);
   }
   #launch .container {
@@ -80,7 +81,7 @@ const t = messages[language].launch;
   }
   #launch h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 4.25rem); }
   #launch time { font-size: 1rem; }
-  #launch p { max-width: 44ch; margin-block: 1rem 2rem; }
+  #launch p { max-width: 42ch; margin-block: 1rem 2rem; }
   #launch .clock, #launch figcaption { color: var(--secondary); font-size: .875rem; }
   #launch b { display: block; font: 400 clamp(1.75rem, 4vw, 4rem) var(--data); color: var(--moon); }
   #launch figure { margin: 0; }
@@ -89,6 +90,7 @@ const t = messages[language].launch;
   #launch figcaption a { color: var(--moon); }
   @media (max-width: 850px) {
     #launch .container { grid-template-columns: minmax(0, 1fr); }
+    #launch::before { mask-image: linear-gradient(transparent 25%, black 75%); }
   }
   @media (prefers-reduced-motion: reduce) {
     #launch::before { opacity: .4; }
