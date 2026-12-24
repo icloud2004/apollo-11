@@ -20,15 +20,15 @@ En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y b
 
 ### Ambientación opcional
 
-Fuente: [NASA, Sounds from Beyond](https://www.nasa.gov/sounds-from-beyond/), uso educativo según las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/). Son adaptaciones ambientales de otras misiones, independientes del audio histórico del Apollo 11.
+La pista [Ethereal Ambient Sound for Film, de Matio888](https://freesound.org/people/Matio888/sounds/797831/), se distribuye bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `public/audio/ambient.mp3` es una copia estéreo recodificada de 320 a 160 kb/s a 48 kHz. Acompaña el recorrido completo en bucle, incluidos la caminata y los créditos, con entrada gradual de tres segundos al 25 % de volumen.
+
+Se conservan como respaldo, sin reproducirse, las siguientes adaptaciones de [NASA, Sounds from Beyond](https://www.nasa.gov/sounds-from-beyond/), para uso educativo según las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
 - `space.mp3`: [emisiones de radio de Ganímedes captadas por Juno](https://www.nasa.gov/wp-content/uploads/2024/05/e2-wave-ganymede-flyby-compressed.wav), NASA/JPL-Caltech/SwRI/University of Iowa, a media velocidad.
 - `human.mp3`: [viento de Marte con ruido del vehículo filtrado](https://www.nasa.gov/wp-content/uploads/2024/05/sounds-from-mars-filters-out-rover-self-noise.wav), NASA/JPL-Caltech, al 75 % de velocidad.
 - `flight.mp3`: [viento de Marte con ruido del vehículo](https://www.nasa.gov/wp-content/uploads/2024/05/sounds-from-mars-includes-rover-self-noise.wav), NASA/JPL-Caltech, al 62,5 % de velocidad.
 
 Las tres grabaciones se filtraron, se ajustaron de nivel y se enlazaron sus extremos mediante un fundido de dos segundos. MP3 mono a 24 kHz y 64 kb/s.
-
-Una sola pista acompaña el recorrido completo, incluidos la caminata y los créditos. Hasta incorporar la ambientación original en `public/audio/ambient.mp3`, se usa provisionalmente `space.mp3`. Las dos adaptaciones de Marte se conservan sin reproducirse. Al sustituir la pista, actualizar los créditos y documentar la procedencia.
 
 El sonido empieza desactivado. El navegador recuerda la elección cuando permite almacenamiento local y puede requerir otra pulsación para iniciar el audio. Cualquier vídeo, incluso silenciado, pausa el ambiente. Este vuelve gradualmente cuando todos los vídeos están pausados o terminados, la pestaña es visible y el sonido sigue activado. Playwright verifica la continuidad entre capítulos y la pausa durante el lanzamiento. También simula el cambio rápido entre vídeos.
 

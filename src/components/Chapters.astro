@@ -1,6 +1,5 @@
 ---
 import OrbitMark from './OrbitMark.astro';
-import { existsSync } from 'node:fs';
 import { messages, type SectionProps as Props } from '../i18n';
 import { flightEvents, missionTimes } from '../data/mission';
 const { language } = Astro.props;
@@ -24,7 +23,6 @@ const chapters = [
   ['return', t.home.title],
 ] as const;
 const number = (n: number) => String(n).padStart(2, '0');
-const track = existsSync('public/audio/ambient.mp3') ? '/audio/ambient.mp3' : '/audio/space.mp3';
 ---
 
 <header id="chapter-bar">
@@ -44,7 +42,7 @@ const track = existsSync('public/audio/ambient.mp3') ? '/audio/ambient.mp3' : '/
       id="ambience"
       type="button"
       hidden
-      data-track={track}
+      data-track="/audio/ambient.mp3"
       aria-label={t.page.ambience}
       title={t.page.ambience}
       aria-pressed="false"
