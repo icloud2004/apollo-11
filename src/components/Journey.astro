@@ -42,7 +42,10 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
           <path d="M5 -7V7M-11 -7V7" stroke="var(--sky)" stroke-width="3"/>
         </g>
       </svg>
-      <figcaption>{t.caption}</figcaption>
+      <figcaption>
+        <span class="flight-event" aria-hidden="true"></span>
+        {t.caption}
+      </figcaption>
     </figure>
     <div class="milestones">
       {flightEvents.map(({clock, title, body}) => (
@@ -96,6 +99,7 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
   #journey .elapsed { font-size: .875rem; }
   #journey b { display: block; color: var(--signal); font: 400 1.5rem var(--data); }
   #craft { visibility: hidden; }
+  .flight-event:not(:empty) { display: block; color: var(--signal); font: .875rem var(--data); }
   @media (max-width: 820px) {
     #journey .flight { display: block; }
     #journey .orbit { top: var(--bar); height: clamp(10rem, 29svh, 19rem); }
@@ -107,5 +111,10 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
   @media (max-height: 530px) {
     #journey .orbit { position: static; height: auto; }
     #journey .milestones section { padding-block: 2rem; }
+  }
+  @media (orientation: landscape) and (min-width: 600px) and (max-height: 530px) {
+    #journey .flight { display: grid; grid-template-columns: 45% 1fr; }
+    #journey .orbit { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); }
+    #journey svg { max-height: 55svh; }
   }
 </style>

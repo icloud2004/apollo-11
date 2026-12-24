@@ -51,8 +51,45 @@ for (const lang of ['es', 'en']) {
       await page.keyboard.press('ArrowRight');
       await expect(image).not.toHaveAttribute('src', first!);
       await image.evaluate((img: HTMLImageElement) => img.decode());
+      await page.keyboard.press('+');
+      await expect(page.locator('[data-reset]')).toHaveText('150%');
+      await page.keyboard.press('+');
+      await page.keyboard.press('+');
+      await page.keyboard.press('ArrowDown');
+      await expect(image).toHaveCSS('transform', /, -50\)$/);
+      await page.keyboard.press('0');
+      await expect(page.locator('[data-reset]')).toHaveText('100%');
       await page.keyboard.press('Escape');
       await expect(page.locator('dialog')).toBeHidden();
+    });
+
+    test('cierre y retorno en horizontal', async ({ page }) => {
+      await page.setViewportSize({ width: 844, height: 390 });
+      await page.locator('#return').evaluate(el => el.scrollIntoView());
+      await expect(page.locator('.chapter-count')).toHaveText('09 / 09');
+      await page.locator('.epilogue img').evaluate((img: HTMLImageElement) => img.decode());
+      await expect(page.locator('.epilogue blockquote')).toBeVisible();
+      await page.locator('#return .explore').click();
+      await expect(page.locator('.chapter-status')).toBeHidden();
+    });
+
+    test('pinza y deslizamiento táctil', async ({ page, isMobile }) => {
+      test.skip(!isMobile);
+      await page.locator('.roll a').first().tap();
+      const client = await page.context().newCDPSession(page);
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', xs: number[]) =>
+        client.send('Input.dispatchTouchEvent', {
+          type, touchPoints: xs.map((x, id) => ({ x, y: 400, id })),
+        });
+      await touch('touchStart', [145, 245]);
+      await touch('touchMove', [95, 295]);
+      await touch('touchEnd', []);
+      await expect(page.locator('[data-reset]')).toHaveText('200%');
+      await page.locator('[data-reset]').tap();
+      await touch('touchStart', [280]);
+      await touch('touchMove', [100]);
+      await touch('touchEnd', []);
+      await expect(page.locator('#photo-name')).toContainText('2 / 6');
     });
 
     test('vídeos, subtítulos y marcas del descenso', async ({ page }) => {

@@ -13,6 +13,7 @@ const chapters = [
   ['moonwalk', t.moonwalk.title],
   ['return', t.home.title],
 ] as const;
+const number = (n: number) => String(n).padStart(2, '0');
 ---
 <header id="chapter-bar">
   <div class="container bar-inner">
@@ -24,7 +25,10 @@ const chapters = [
       </svg>
       <span>{t.page.program}</span>
     </a>
-    <span class="chapter-name"></span>
+    <div class="chapter-status" hidden>
+      <span class="chapter-count"></span>
+      <span class="chapter-name"></span>
+    </div>
     <nav aria-label={t.page.language}>
       <a lang="es" href="/" aria-label="ES — Español" aria-current={language === 'es' ? 'page' : undefined}>ES</a>
       <a lang="en" href="/en/" aria-label="EN — English" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
@@ -43,13 +47,15 @@ const chapters = [
     {t.page.chapters}
     <button autofocus popovertarget="chapters" popovertargetaction="hide" aria-label={t.page.close}>×</button>
   </div>
-  {chapters.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+  {chapters.map(([id, label], i) => <a href={`#${id}`} data-number={number(i + 1)}>{label}</a>)}
 </nav>
 
 <script>
   const bar = document.querySelector<HTMLElement>('#chapter-bar')!;
   const menu = document.querySelector<HTMLElement>('#chapters')!;
   const name = bar.querySelector<HTMLElement>('.chapter-name')!;
+  const status = bar.querySelector<HTMLElement>('.chapter-status')!;
+  const count = bar.querySelector<HTMLElement>('.chapter-count')!;
   const progress = bar.querySelector<HTMLElement>('.reading-progress')!;
   const languages = bar.querySelectorAll<HTMLAnchorElement>('nav a');
   const chapters = Array.from(menu.querySelectorAll('a'), link => {
@@ -81,6 +87,8 @@ const chapters = [
     const { link } = chapters[index];
     link.setAttribute('aria-current', 'location');
     name.textContent = index ? link.textContent : '';
+    status.hidden = !index;
+    count.textContent = `${link.dataset.number} / ${String(chapters.length).padStart(2, '0')}`;
     for (const language of languages) language.hash = index ? link.hash : '';
   }
   let pending = false;
@@ -118,6 +126,15 @@ const chapters = [
   }
   #chapter-bar .brand { color: var(--moon); text-decoration: none; flex-shrink: 0; }
   .chapter-name { font-size: .9rem; color: var(--secondary); line-height: 1.2; }
+  .chapter-status:not([hidden]) { display: flex; align-items: center; gap: 1rem; }
+  .chapter-count, #chapters a::before { font: .875rem var(--data); white-space: nowrap; color: var(--signal); }
+  #chapters a::before { content: attr(data-number); color: var(--secondary); }
+  #chapters a[aria-current]::before { color: inherit; }
+  @media (max-width: 960px) {
+    .chapter-status:not([hidden]) { display: grid; gap: .1rem; }
+    .chapter-count { font-size: .75rem; }
+  }
+  @media (max-width: 370px) { .chapter-name { display: none; } }
   #chapter-bar nav { margin-left: auto; }
   .reading-progress {
     position: absolute;

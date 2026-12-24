@@ -44,6 +44,8 @@ Define `SITE_URL` en el entorno de compilación con el origen público HTTPS del
 
 ## Fuentes y licencia
 
+Cierre: inscripción de la placa del Eagle, [Apollo Lunar Surface Journal, AS11-40-5899](https://apollojournals.org/alsj/a11/images11.html). Traducción al español propia. La fotografía de fondo muestra el horizonte lunar (NASA, AS11-40-5940).
+
 Uso educativo independiente, sin patrocinio de la NASA. Consulta las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) antes de reutilizar el material, especialmente los retratos y las insignias. La licencia MIT del código no cubre estos recursos.
 
 La [síntesis SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) sitúa el alunizaje el 20 de julio a las 20:17:39 GMT y el primer contacto de Armstrong con la superficie el 21 a las 02:56:15 GMT. La fecha del primer paso en la costa este de EE. UU. era todavía el día 20. Para la explicación de la exosfera en AS11-40-5940, véase [Moon Facts](https://science.nasa.gov/moon/facts/).

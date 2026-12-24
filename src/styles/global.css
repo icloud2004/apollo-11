@@ -181,6 +181,18 @@ a:active {
   outline-offset: 4px;
 }
 
+button, summary, a { transition: color var(--duration), scale var(--duration); }
+button:enabled:active, .explore:active { scale: .96; }
+.explore svg { transition: translate var(--duration); }
+.explore:is(:hover, :focus-visible) svg { translate: 0 4px; }
+#return .explore:is(:hover, :focus-visible) svg { translate: 0 -4px; }
+
+@media (orientation: landscape) and (max-height: 530px) {
+  :root { --bar: 2.875rem; }
+  main section video[controls] { max-height: calc(100svh - var(--bar) - 2rem); object-fit: contain; }
+  #moonwalk dialog[open] { padding: .5rem; gap: .25rem; }
+}
+
 .timeline {
   padding-block: var(--chapter-space) 0;
 }
