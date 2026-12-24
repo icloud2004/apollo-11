@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test';
+
+test('el simulador explica cómo continuar sin WebGL', async ({ page }) => {
+  await page.addInitScript(() => {
+    const proto = HTMLCanvasElement.prototype;
+    proto.getContext = new Proxy(proto.getContext, {
+      apply(target, canvas, args) {
+        return args[0] === 'webgl2' ? null : Reflect.apply(target, canvas, args);
+      },
+    });
+  });
+  await page.goto('/eagle/');
+  await expect(page.locator('h1')).toContainText('WebGL 2');
+  await expect(page.locator('#start')).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Apollo 11' })).toHaveAttribute('href', '/');
+});
+
+test('el nivel conserva el récord y permite pilotar con el teclado', async ({ page }) => {
+  await page.goto('/en/eagle/');
+  test.skip(
+    (await page.locator('body').getAttribute('data-phase')) === 'error',
+    'WebGL 2 no disponible',
+  );
+  await page.evaluate(() => localStorage.setItem('apollo-eagle-v1-commander', '710'));
+  const commander = page.getByRole('button', { name: 'Commander' });
+  await commander.click();
+  await expect(commander).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('b')).toHaveText('710');
+  await page.getByRole('button', { name: 'Start descent' }).click();
+  await page.keyboard.down('ArrowUp');
+  await expect(page.getByRole('button', { name: 'Thrust' })).toHaveClass(/active/);
+  await expect(page.locator('dd').last()).not.toHaveText('100%');
+  await page.keyboard.up('ArrowUp');
+  await expect(page.getByRole('button', { name: 'Thrust' })).not.toHaveClass(/active/);
+});

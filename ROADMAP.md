@@ -29,5 +29,6 @@
 - [x] Prototipo independiente de descenso del Eagle con controles táctiles y de teclado.
 - [x] Detallar el Eagle y añadir el relieve, la Tierra y el polvo del descenso.
 - [x] Añadir tres niveles, avisos de vuelo y récords locales por dificultad.
+- [x] Refinar la presentación, la instrumentación y los informes bilingües del simulador.
 - [ ] Integrar el simulador opcional en el documental.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

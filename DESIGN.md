@@ -8,6 +8,8 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 
 ## Estilo e interacción
 
+En el simulador, la vista previa separa el Eagle de las instrucciones. Durante el vuelo, los cinco instrumentos superiores comparten el espacio con la nave y la zona naranja de contacto. Los valores fuera de los límites se subrayan y el aviso central indica cómo corregir la trayectoria. El informe conserva las lecturas finales.
+
 El sombreado exterior de la portada se desvanece desde un 60 % de opacidad. La sombra interior sigue el disco en ambas versiones. En móvil, la máscara inferior se funde con el cielo antes del título.
 
 La Luna 3D gira ±15° en ciclos de 90 segundos bajo una luz fija. La deriva y el acercamiento al desplazarse se mantienen también en la fotografía de respaldo. Solo las estrellas reaccionan al cursor. La pausa del cielo detiene también el movimiento ambiental de la Luna. Las cinco barras responden a la pista con Web Audio. Sin analizador, una animación indica la reproducción. En pausa o con movimiento reducido permanecen estáticas.

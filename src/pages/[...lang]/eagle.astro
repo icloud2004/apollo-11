@@ -1,6 +1,7 @@
 ---
 import earth from '../../earth.webp';
 import { getImage } from 'astro:assets';
+import '../../simulator/eagle.css';
 const globe = await getImage({ src: earth, width: 384, format: 'webp' });
 export function getStaticPaths() {
   return [undefined, 'en'].map((lang) => ({ params: { lang } }));
@@ -9,6 +10,10 @@ const en = Astro.params.lang === 'en';
 const labels = en
   ? ['Altitude', 'Vertical', 'Horizontal', 'Tilt', 'Fuel']
   : ['Altitud', 'Vertical', 'Horizontal', 'Ángulo', 'Combustible'];
+const levels = en ? ['Cadet', 'Astronaut', 'Commander'] : ['Cadete', 'Astronauta', 'Comandante'];
+const controls = en
+  ? ['Tilt left', 'Thrust', 'Tilt right']
+  : ['Inclinar a la izquierda', 'Motor', 'Inclinar a la derecha'];
 ---
 
 <html lang={en ? 'en' : 'es'}>
@@ -16,55 +21,83 @@ const labels = en
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" />
     <title>Eagle · Apollo 11</title>
   </head>
-  <body>
+  <body data-phase="ready">
     <canvas aria-hidden="true" data-earth={globe.src}></canvas>
     <header>
-      <a href={en ? '/en/' : '/'}>← Apollo 11</a>
+      <a href={en ? '/en/' : '/'}>
+        <span aria-hidden="true">←</span> Apollo 11
+      </a>
       <strong role="status">EAGLE / LM-5</strong>
-      <button id="reset">{en ? 'Reset' : 'Reiniciar'}</button>
-    </header>
-    <dl>
-      {labels.map((label) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>—</dd>
-        </div>
-      ))}
-    </dl>
-    <section>
-      <h1 aria-live="polite">{en ? 'Land the Eagle' : 'Aterriza el Eagle'}</h1>
-      <p>
-        {en
-          ? 'Touch down between the markers. Hold ↑ to brake and use ← → to tilt.'
-          : 'Aterriza entre las marcas. Mantén ↑ para frenar y usa ← → para inclinarte.'}
-      </p>
-      <small>↕ ≤ 2 m/s · ↔ ≤ 1 m/s · ≤ 8°</small>
-      <div class="level">
-        <select aria-label={en ? 'Difficulty' : 'Dificultad'}>
-          <option value="cadet">{en ? 'Cadet' : 'Cadete'}</option>
-          <option value="astronaut">{en ? 'Astronaut' : 'Astronauta'}</option>
-          <option value="commander">{en ? 'Commander' : 'Comandante'}</option>
-        </select>
-        <span>
-          {en ? 'Best' : 'Récord'}: <b>—</b>
-        </span>
-      </div>
-      <button id="start" disabled>
-        {en ? 'Start descent' : 'Iniciar descenso'}
+      <button id="reset">
+        {en ? 'Reset' : 'Reiniciar'} <span aria-hidden="true">↻</span>
       </button>
-    </section>
+    </header>
+    <main>
+      <dl>
+        {labels.map((label) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>—</dd>
+            <i aria-hidden="true"></i>
+          </div>
+        ))}
+      </dl>
+      <section>
+        <div id="phase">{en ? 'Lunar landing simulator' : 'Simulador de alunizaje'}</div>
+        <h1 aria-live="polite">{en ? 'Land the Eagle' : 'Aterriza el Eagle'}</h1>
+        <p>
+          {en
+            ? 'Land between the orange markers. Hold ↑ to brake. While firing, tilt with ← or → to steer.'
+            : 'Aterriza entre las marcas naranjas. Mantén ↑ para frenar y combina con ← o → para dirigir la nave.'}
+        </p>
+        <div id="limits">
+          {en ? 'At touchdown' : 'Al tocar tierra'} <span>↕ ≤ 2 m/s</span>
+          <span>↔ ≤ 1 m/s</span>
+          <span>∠ ≤ 8°</span>
+        </div>
+        <div class="settings">
+          <div class="row">
+            <span>{en ? 'Difficulty' : 'Dificultad'}</span>
+            <span>
+              {en ? 'Best' : 'Récord'} <b>—</b>
+            </span>
+          </div>
+          <div class="levels" role="group" aria-label={en ? 'Difficulty' : 'Dificultad'}>
+            {levels.map((level, i) => (
+              <button
+                data-level={['cadet', 'astronaut', 'commander'][i]}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {level}
+              </button>
+            ))}
+          </div>
+          <small id="brief"></small>
+          <button id="start" disabled>
+            <span>{en ? 'Start descent' : 'Iniciar descenso'}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
     <footer>
-      {['←', '↑', '→'].map((symbol, i) => (
-        <button
-          aria-label={
-            (en
-              ? ['Tilt left', 'Thrust', 'Tilt right']
-              : ['Inclinar a la izquierda', 'Motor', 'Inclinar a la derecha'])[i]
-          }
-        >
-          {symbol}
+      {controls.map((label, i) => (
+        <button aria-label={label}>
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M12 21V3M4 11l8-8 8 8" transform={`rotate(${(i - 1) * 90} 12 12)`} />
+          </svg>
+          {i === 1 && label}
         </button>
       ))}
     </footer>
@@ -74,185 +107,3 @@ const labels = en
     </script>
   </body>
 </html>
-<style>
-  @import '@fontsource/ibm-plex-mono/latin-400.css';
-  @import '@fontsource-variable/space-grotesk/index.css';
-  body {
-    margin: 0;
-    background: #04060a;
-    color: #f2f0eb;
-    font:
-      14px 'IBM Plex Mono',
-      monospace;
-  }
-  canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-  }
-  header,
-  dl,
-  footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 4vw;
-  }
-  header {
-    height: 54px;
-    border-bottom: 1px solid #ffffff33;
-  }
-  a,
-  button {
-    color: inherit;
-    font: inherit;
-    text-decoration: none;
-  }
-  strong,
-  dt {
-    letter-spacing: 0.08em;
-    color: #ff865c;
-  }
-  button {
-    background: #070b10cc;
-    border: 1px solid #ffffff66;
-    padding: 10px;
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
-  }
-  button:focus-visible,
-  a:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 3px;
-  }
-  dl {
-    font-size: clamp(9px, 2vw, 13px);
-    margin: 12px 0;
-  }
-  dt {
-    letter-spacing: 0;
-  }
-  dd {
-    margin: 4px 0;
-    font-size: clamp(10px, 2.4vw, 20px);
-  }
-  section {
-    max-height: calc(100dvh - 125px);
-    overflow: auto;
-    position: absolute;
-    bottom: 4%;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    width: min(90vw, 440px);
-    background: #060a10ed;
-    border-top: 1px solid #ff5722;
-    padding: 16px;
-    box-sizing: border-box;
-  }
-  .level {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    font-size: 13px;
-    margin-top: 12px;
-  }
-  select {
-    color: inherit;
-    background: #111923;
-    border: 1px solid #ffffff66;
-    font: inherit;
-    padding: 10px;
-  }
-  b,
-  dd.danger {
-    color: #ff966e;
-  }
-  dd.danger {
-    text-decoration: underline double;
-    text-underline-offset: 3px;
-  }
-  h1 {
-    font:
-      600 clamp(22px, 4vw, 32px) 'Space Grotesk Variable',
-      sans-serif;
-    margin: 0;
-  }
-  p {
-    line-height: 1.5;
-    margin: 8px 0;
-  }
-  #start {
-    display: block;
-    margin: 14px auto 0;
-    background: #ff692f;
-    color: black;
-    border: none;
-    padding: 13px 24px;
-  }
-  #start[hidden] {
-    display: none;
-  }
-  footer {
-    position: fixed;
-    bottom: 4%;
-    left: 50%;
-    transform: translateX(-50%);
-    gap: 14px;
-  }
-  footer button {
-    width: clamp(62px, 16vw, 90px);
-    height: 58px;
-    font-size: 26px;
-  }
-  footer button.active {
-    background: #ff692f;
-    color: black;
-  }
-  body:has(section:not([hidden])) footer {
-    display: none;
-  }
-  @media (max-height: 550px) {
-    header {
-      height: 42px;
-    }
-    dl {
-      margin: 4px 0;
-      font-size: 10px;
-    }
-    dd {
-      font-size: 12px;
-    }
-    section {
-      max-height: calc(100dvh - 98px);
-      left: 2%;
-      transform: none;
-      width: 40%;
-      font-size: 12px;
-      padding: 8px;
-    }
-    .level {
-      gap: 6px;
-      font-size: 11px;
-    }
-    footer {
-      bottom: 1%;
-    }
-    footer button {
-      height: 46px;
-      padding: 2px;
-    }
-  }
-  @media (max-width: 420px) {
-    header {
-      font-size: 11px;
-    }
-    dl {
-      padding: 0 2vw;
-    }
-  }
-</style>
