@@ -38,6 +38,20 @@ h2, h3, h4 { text-wrap: balance; letter-spacing: -.025em; }
 
 body {
   margin: 0;
+  isolation: isolate;
+}
+
+#space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(155deg, #020408 18%, #081423 76%, #03070c);
+}
+#space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .container {
@@ -47,13 +61,15 @@ body {
 }
 
 .cover {
-  background: var(--sky);
+  /* El disco y su sombra quedan delante del campo estelar incluso durante el zoom. */
+  background: linear-gradient(90deg, transparent 42%, #000 54%);
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
 
 .moon {
+  clip-path: circle(50%);
   --approach: 1;
   scale: var(--approach);
   transform-origin: 15% 45%;
@@ -232,6 +248,9 @@ footer a { color: inherit; }
 footer div { text-wrap: pretty; }
 
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .cover {
+    background: radial-gradient(circle min(68vw, 42svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)), #000 85%, transparent 106%);
+  }
   .moon {
     width: min(135vw, 83svh);
     left: 12%;

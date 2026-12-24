@@ -2,7 +2,10 @@ import { gsap } from 'gsap';
 
 export function animateJourney() {
   // La ruta y la nave comparten las coordenadas del viewBox.
-  gsap.set('#craft', { visibility: 'visible', svgOrigin: '0 0', smoothOrigin: false });
+  gsap.set('#craft', {
+    visibility: 'visible', svgOrigin: '0 0', smoothOrigin: false,
+    motionPath: { path: '#transfer', autoRotate: true, end: 0 },
+  });
   const label = document.querySelector<HTMLElement>('.flight-event')!;
   const events = gsap.utils.toArray<HTMLElement>('.milestones section');
   const updateLabel = () => {

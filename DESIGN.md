@@ -9,6 +9,7 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 ## Estilo e interacción
 
 - Fondo `#050505`, texto `#F2F0EB`, acentos `#FF5722`.
+- Cielo ilustrativo en tres planos sobre azul casi negro. El ratón desplaza las estrellas en sentido opuesto y realza su brillo local. La caminata lunar conserva el fondo negro y las estrellas regresan en los créditos. Sin movimiento con `prefers-reduced-motion`.
 - Space Grotesk para títulos, Inter para lectura e IBM Plex Mono para datos.
 - Desplazamiento nativo, foco visible y audio desactivado al inicio.
 - Respetar `prefers-reduced-motion` y conservar la narrativa sin animaciones.

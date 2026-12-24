@@ -51,6 +51,9 @@ const number = (n: number) => String(n).padStart(2, '0');
 </nav>
 
 <script>
+  import { createSky } from '../animations/sky';
+
+  const setChapter = createSky();
   const bar = document.querySelector<HTMLElement>('#chapter-bar')!;
   const menu = document.querySelector<HTMLElement>('#chapters')!;
   const name = bar.querySelector<HTMLElement>('.chapter-name')!;
@@ -85,6 +88,7 @@ const number = (n: number) => String(n).padStart(2, '0');
     if (active >= 0) chapters[active].link.removeAttribute('aria-current');
     active = index;
     const { link } = chapters[index];
+    setChapter(link.hash.slice(1));
     link.setAttribute('aria-current', 'location');
     name.textContent = index ? link.textContent : '';
     status.hidden = !index;

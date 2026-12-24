@@ -26,11 +26,12 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
             <stop offset="100%" stop-color="#050505" stop-opacity=".98"/>
           </radialGradient>
           <clipPath id="globe"><circle cx="136" cy="213" r="115"/></clipPath>
+          <clipPath id="lunar-edge"><circle cx="691" cy="163" r="56"/></clipPath>
         </defs>
         <image href={globe.src} x="20" y="97" width="232" height="232" clip-path="url(#globe)"/>
         <circle cx="136" cy="213" r="116" fill="url(#shadow)"/>
         <circle cx="136" cy="213" r="130" fill="none" stroke="currentColor" opacity=".3"/>
-        <image href={lunarDisc.src} x="635" y="107" width="112" height="112"/>
+        <image href={lunarDisc.src} x="635" y="107" width="112" height="112" clip-path="url(#lunar-edge)"/>
         <circle cx="691" cy="163" r="57" fill="url(#shadow)"/>
         <circle cx="691" cy="163" r="76" fill="none" stroke="currentColor" opacity=".3"/>
         <path id="transfer" d={route} fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" />
@@ -77,7 +78,7 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
     height: 100svh;
     display: grid;
     align-content: center;
-    background: var(--space);
+    background: transparent;
     z-index: 1;
   }
   #journey svg { width: 100%; max-height: 66svh; }
@@ -101,6 +102,7 @@ const route = 'M214 109 C393 -26 531 206 649 100 Q715 61 756 125';
   #craft { visibility: hidden; }
   .flight-event:not(:empty) { display: block; color: var(--signal); font: .875rem var(--data); }
   @media (max-width: 820px) {
+    #journey .orbit { background: linear-gradient(#030911e6 85%, #030911); }
     #journey .flight { display: block; }
     #journey .orbit { top: var(--bar); height: clamp(10rem, 29svh, 19rem); }
     #journey svg { max-height: clamp(7rem, 24svh, 16rem); }

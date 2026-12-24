@@ -126,6 +126,29 @@ for (const lang of ['es', 'en']) {
         .toBeGreaterThanOrEqual(40);
     });
 
+    test('cielo interactivo, movimiento reducido y noche lunar', async ({ page }) => {
+      const sky = page.locator('#space');
+      const canvas = sky.locator('canvas');
+      await expect(sky).toHaveCSS('opacity', '0.8');
+      await expect(canvas).toHaveCSS('pointer-events', 'none');
+      const snapshot = () => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
+      await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) =>
+        el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data.some(v => v > 0)
+      )).toBe(true);
+      const still = await snapshot();
+      await page.mouse.move(100, 150, { steps: 5 });
+      expect(await snapshot() === still).toBe(true);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.mouse.move(250, 350, { steps: 5 });
+      await expect.poll(async () => await snapshot() !== still).toBe(true);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect.poll(async () => await snapshot() === still).toBe(true);
+      await page.locator('#moonwalk').evaluate(el => el.scrollIntoView());
+      await expect(sky).toHaveCSS('opacity', '0');
+      await page.locator('.epilogue').evaluate(el => el.scrollIntoView());
+      await expect(sky).toHaveCSS('opacity', '0.8');
+    });
+
     test('trayectoria y movimiento reducido', async ({ page }) => {
       const craft = page.locator('#craft');
       await expect(craft).toBeHidden();
