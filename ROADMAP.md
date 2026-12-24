@@ -37,4 +37,5 @@
 - [x] Integrar el simulador opcional en el documental.
 - [x] Compartir el ecualizador y animar el símbolo orbital al entrar y salir de EAGLE.
 - [x] Auditar el documental y EAGLE en local y ajustar las imágenes y el arranque de WebGL.
+- [x] Actualizar la presentación bilingüe, las capturas y las métricas de referencia.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

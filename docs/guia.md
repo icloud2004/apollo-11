@@ -4,7 +4,7 @@
 
 ## Organización del código
 
-- `src/pages/[...lang].astro` genera las dos rutas y organiza los capítulos.
+- `src/pages/[...lang].astro` organiza los capítulos en `/` y `/en/`. `src/pages/[...lang]/eagle.astro` genera `/eagle/` y `/en/eagle/`.
 - `src/i18n/` contiene las traducciones. `en.ts` usa `satisfies typeof es` para comprobar que coinciden las claves al ejecutar `npm run check`.
 - `src/data/mission.ts` comparte las marcas del descenso, los tiempos del viaje y el orden de las fotografías entre ambos idiomas.
 - `src/components/MissionVideo.astro` configura los tres vídeos y sus pistas de subtítulos. `src/scripts/playback.ts` evita que suenen a la vez.
@@ -74,7 +74,7 @@ Centro: [módulo lunar del Apollo 11, Apollo Lunar Surface Journal](https://apol
 
 Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas y `npm run dev` para iniciar el servidor. Abre la URL indicada en la terminal: `/` muestra español y `/en/` muestra inglés.
 
-`npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
+`npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera las cuatro páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
 
 ### Calidad y seguridad
 
