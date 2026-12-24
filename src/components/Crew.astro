@@ -1,95 +1,223 @@
 ---
+import { messages, type SectionProps as Props } from '../i18n';
 import neil from '../neil.webp';
+import { Image } from 'astro:assets';
 import buzz from '../buzz.webp';
 import michael from '../michael.webp';
+import FlightFacts from './FlightFacts.astro';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].crew;
 const crew = [
   {
-    name: 'Neil Armstrong', image: neil,
-    role: es ? 'Comandante' : 'Commander',
-    bio: es
-      ? 'En 1966, Armstrong comandó la Gemini 8 durante el primer acoplamiento de dos vehículos en órbita. Tres años después, tomó el control del Eagle para evitar un campo de rocas y alunizar en el mar de la Tranquilidad.'
-      : 'In 1966, Armstrong commanded Gemini 8 during the first docking of two vehicles in orbit. Three years later, he took control of Eagle to avoid a field of boulders and land in the Sea of Tranquility.',
+    name: 'Neil Armstrong',
+    age: 38,
+    gemini: 8,
+    previousTime: '10 h 41 min',
+    image: neil,
+    role: t.commander,
+    bio: t.armstrong,
   },
   {
-    name: 'Buzz Aldrin', image: buzz,
-    role: es ? 'Piloto del módulo lunar' : 'Lunar module pilot',
-    bio: es
-      ? 'Aldrin estudió cómo reunir dos naves en órbita en su tesis doctoral. Durante el descenso del Eagle, le iba cantando a Armstrong la altitud y la velocidad mientras buscaban dónde aterrizar.'
-      : 'Aldrin studied how two spacecraft could meet in orbit for his doctoral thesis. As Eagle descended, he called out altitude and speed to Armstrong while they searched for a landing site.',
+    name: 'Buzz Aldrin',
+    age: 39,
+    gemini: 12,
+    previousTime: '94 h 35 min',
+    image: buzz,
+    role: t.lunarPilot,
+    bio: t.aldrin,
   },
   {
-    name: 'Michael Collins', image: michael,
-    role: es ? 'Piloto del módulo de mando' : 'Command module pilot',
-    bio: es
-      ? 'Collins ya había realizado dos caminatas espaciales durante la Gemini 10. En el Apollo 11 pilotó el Columbia en solitario alrededor de la Luna hasta que sus compañeros regresaron de la superficie para acoplar las dos naves.'
-      : 'Collins had already completed two spacewalks on Gemini 10. On Apollo 11 he flew Columbia alone around the Moon until his crewmates returned from the surface and the two spacecraft docked.',
+    name: 'Michael Collins',
+    age: 38,
+    gemini: 10,
+    previousTime: '70 h 47 min',
+    image: michael,
+    role: t.commandPilot,
+    bio: t.collins,
   },
 ];
 ---
+
 <section class="container crew" aria-labelledby="crew-title">
-  <h2 id="crew-title">{es ? 'La tripulación' : 'The crew'}</h2>
-  {crew.map(({name, image, role, bio}, index) => (
+  <h2 id="crew-title">{t.title}</h2>
+  {crew.map(({ name, image, role, bio, age, gemini, previousTime }, index) => (
     <details name="crew" open={index === 0}>
-      <summary>{name}</summary>
+      <summary>
+        {name}
+        <span aria-hidden="true" class="cross"></span>
+      </summary>
       <div class="profile">
-        <img src={image.src} width="880" height="1100" alt={name} loading="lazy" />
+        <div class="portrait">
+          <Image
+            src={image}
+            alt={name}
+            format="avif"
+            quality={57}
+            widths={[360, 480, 640, 720, 880]}
+            sizes="(min-width: 56rem) min(38vw, 39rem), 90vw"
+            loading="lazy"
+            fetchpriority="low"
+          />
+        </div>
         <strong>{role}</strong>
         <p>{bio}</p>
+        <FlightFacts
+          facts={[
+            [t.age, `${age} ${t.years}`],
+            [t.previous, `Gemini ${gemini}`],
+            [t.time, previousTime],
+          ]}
+        />
       </div>
     </details>
   ))}
-  <small>{es ? 'Retratos' : 'Portraits'}: NASA</small>
+  <small>{t.portraits}: NASA</small>
 </section>
 
 <script>
-  document.querySelectorAll<HTMLDetailsElement>('.crew details').forEach((profile) => {
-    profile.addEventListener('toggle', () => {
-      if (profile.open && profile.contains(document.activeElement)) {
-        profile.querySelector('summary')?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
-  });
+  import '../animations/crew';
 </script>
 
 <style is:inline>
   @scope (.crew) {
-  :scope {
-    position: relative;
-    margin-block: 6rem;
-  }
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    padding-block: 1rem;
-    font: 500 clamp(1.5rem, 3vw, 3rem)/1.2 var(--display);
-    cursor: pointer;
-    border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--signal); }
-  details[open] summary::after { content: '−'; }
-  summary:hover, strong { color: var(--signal); }
-  strong { font: 400 1rem/1.5 var(--data); }
-  p { max-width: 52ch; margin-bottom: 2rem; }
-  small { display: block; color: var(--secondary); margin-top: 1rem; }
-  img { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
-  @media (min-width: 56rem) {
-    :scope { min-height: min(50vw, 50rem); }
-    details { width: 51%; }
-    img {
-      position: absolute;
-      inset: 0 var(--gutter) auto auto;
-      width: min(38%, 39rem);
+    :scope {
+      position: relative;
+      margin-block: var(--chapter-space);
     }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    details[open] .profile { animation: develop 360ms ease-out; }
-    @keyframes develop { from { opacity: .4; } }
-  }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding-block: 1rem;
+      font: 500 clamp(1.5rem, 3vw, 3rem)/1.2 var(--display);
+      cursor: pointer;
+      border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .cross {
+      display: grid;
+      place-items: center;
+      width: 0.65em;
+      height: 0.65em;
+      transition: rotate 350ms ease;
+    }
+    .cross::before,
+    .cross::after {
+      content: '';
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 2px;
+      background: var(--signal);
+    }
+    .cross::after {
+      rotate: 90deg;
+      transition: opacity var(--duration);
+    }
+    details[open] .cross {
+      rotate: 180deg;
+    }
+    details[open] .cross::after {
+      opacity: 0;
+    }
+    summary:hover,
+    details[open] summary,
+    strong {
+      color: var(--signal);
+    }
+    .profile {
+      display: flow-root;
+    }
+    .portrait {
+      overflow: clip;
+      margin-bottom: 1rem;
+    }
+    :scope .portrait {
+      --edge-x: 13%;
+      --edge-y: 10%;
+      background: #101c29;
+    }
+    .portrait img {
+      filter: saturate(0.9) contrast(1.04);
+      opacity: 0.96;
+    }
+    :scope:has(details[open])::before {
+      content: '';
+      position: absolute;
+      inset: 10% 0 10% 49%;
+      z-index: -1;
+      background: radial-gradient(ellipse, #8facce24, transparent 70%);
+      pointer-events: none;
+    }
+    @media (max-width: 55.999rem) {
+      :scope:has(details[open])::before {
+        inset: 10% 0;
+      }
+    }
+    strong {
+      display: block;
+    }
+    strong {
+      font: 400 1rem/1.5 var(--data);
+    }
+    p {
+      max-width: 52ch;
+      margin-bottom: 1.25rem;
+    }
+    small {
+      display: block;
+      color: var(--secondary);
+      margin-top: 1rem;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    @media (min-width: 56rem) {
+      :scope {
+        min-height: min(50vw, 50rem);
+      }
+      details {
+        width: 51%;
+      }
+      .portrait {
+        position: absolute;
+        inset: 0 var(--gutter) auto auto;
+        width: min(38%, 39rem);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (interpolate-size: allow-keywords) {
+        details::details-content {
+          interpolate-size: allow-keywords;
+          block-size: 0;
+          overflow: clip;
+          transition:
+            block-size 400ms ease,
+            content-visibility 400ms allow-discrete;
+        }
+        details[open]::details-content {
+          block-size: auto;
+        }
+        details:not([open]) .profile {
+          opacity: 0;
+          transition: opacity 180ms;
+        }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cross {
+        transition: none;
+      }
+    }
+    @media (max-width: 55.999rem) {
+      .crew-previous {
+        display: none;
+      }
+    }
   }
 </style>

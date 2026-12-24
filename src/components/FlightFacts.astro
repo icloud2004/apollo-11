@@ -1,0 +1,51 @@
+---
+interface Props {
+  facts: [string, string][];
+}
+const { facts } = Astro.props;
+---
+
+<dl>
+  {facts.map(([label, value]) => (
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl {
+    container-type: inline-size;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    max-width: 52ch;
+    margin: 0 0 1rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+  }
+  dt {
+    color: var(--secondary);
+    font-size: 0.8125rem;
+  }
+  dd {
+    margin: 0.25rem 0 0;
+    font: 400 clamp(0.875rem, 1.25vw, 1.125rem)/1.4 var(--data);
+  }
+  @container (width < 21.5rem) {
+    div {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    dd {
+      margin: 0;
+      flex-shrink: 0;
+    }
+  }
+</style>

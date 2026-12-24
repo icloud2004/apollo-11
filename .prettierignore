@@ -1,0 +1,6 @@
+package-lock.json
+dist
+.astro
+.taste-skill
+test-results
+playwright-report

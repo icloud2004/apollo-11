@@ -12,5 +12,30 @@
 - [x] Narrar el descenso y el alunizaje.
 - [x] Incorporar el primer paso y la galería de la caminata lunar.
 - [x] Narrar el regreso a la Tierra.
-- [ ] Verificar fuentes, licencias, accesibilidad y rendimiento.
-- [ ] Probar la navegación con Playwright y desplegar en Vercel.
+- [x] Verificar fuentes, licencias, accesibilidad y rendimiento.
+- [x] Probar la navegación con Playwright en español e inglés.
+- [x] Automatizar las pruebas y la compilación con GitHub Actions.
+- [x] Documentar el proyecto en español e inglés con capturas y métricas.
+- [x] 16.1 · Afinar la tipografía, los botones y el selector de idioma.
+- [x] 16.2 · Ampliar los datos de la tripulación y del Saturn V.
+- [x] 16.3 · Situar el alunizaje en un mapa interactivo.
+- [x] 16.4 · Ampliar la información de la galería.
+- [x] 16.5 · Refinar las transiciones entre capítulos.
+- [x] 16.6 · Completar el pie de página y los créditos.
+- [x] Optimizar la carga móvil del cielo y las transiciones de capítulos.
+- [x] Integrar la pista continua de Matio888 con pausa automática durante los vídeos.
+- [x] Adoptar la Luna 3D con respaldo fotográfico y simplificar los enlaces secundarios.
+- [x] Refinar la iluminación y el movimiento de la Luna y animar el indicador de sonido.
+- [x] Prototipo independiente de descenso del Eagle con controles táctiles y de teclado.
+- [x] Detallar el Eagle y añadir el relieve, la Tierra y el polvo del descenso.
+- [x] Añadir tres niveles, avisos de vuelo y récords locales por dificultad.
+- [x] Refinar la presentación, la instrumentación y los informes bilingües del simulador.
+- [x] Incorporar la Tierra 3D con atmósfera, nubes y respaldo fotográfico.
+- [x] Suavizar el seguimiento del Eagle y animar la propulsión y el contacto con el terreno.
+- [x] Simplificar los instrumentos, incorporar avisos de Houston, animar el cielo y deformar el terreno al aterrizar.
+- [x] Auditar EAGLE en local: instrumentos, sonido opcional, reinicios y compatibilidad sin Web Audio.
+- [x] Integrar el simulador opcional en el documental.
+- [x] Compartir el ecualizador y animar el símbolo orbital al entrar y salir de EAGLE.
+- [x] Auditar el documental y EAGLE en local y ajustar las imágenes y el arranque de WebGL.
+- [x] Actualizar la presentación bilingüe, las capturas y las métricas de referencia.
+- [x] Desplegar en Vercel y comprobar el [dominio público](https://apollo-11-phi.vercel.app/).

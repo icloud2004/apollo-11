@@ -1,36 +1,29 @@
 ---
-import film from '../launch.mp4?url';
-import poster from '../launch.webp';
+import { messages, type SectionProps as Props } from '../i18n';
+import MissionVideo from './MissionVideo.astro';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].launch;
 ---
+
 <section id="launch" aria-labelledby="launch-title">
   <div class="container">
     <div class="brief">
-      <h2 id="launch-title">{es ? 'El lanzamiento' : 'Liftoff'}</h2>
-      <time datetime="1969-07-16T13:32:00Z">
-        {es ? '16 de julio de 1969' : 'July 16, 1969'} · 13:32 UTC
-      </time>
-      <p>{es
-        ? 'En la plataforma 39A del Centro Espacial Kennedy, los motores del Saturn V empezaron a encenderse antes de que Jack King llegara a cero. Escucha cuándo anuncia el despegue.'
-        : 'At Kennedy Space Center’s pad 39A, the Saturn V engines began firing before Jack King reached zero. Listen for the moment he calls liftoff.'}</p>
+      <h2 id="launch-title">{t.title}</h2>
+      <time datetime="1969-07-16T13:32:00Z">{t.date} · 13:32 UTC</time>
+      <p>{t.description}</p>
       <div class="clock" hidden>
-        <span>{es ? 'Tiempo de lanzamiento' : 'Launch clock'}</span>
+        <span>{t.clock}</span>
         <b>T−00:00:15</b>
       </div>
     </div>
     <figure>
-      <video controls muted playsinline preload="none" poster={poster.src} width="1280" height="720"
-        aria-labelledby="launch-title" src={film}>
-        <track kind="captions" src="/launch-es.vtt" srclang="es" label="Español" default={es} />
-        <track kind="captions" src="/launch-en.vtt" srclang="en" label="English" default={!es} />
-      </video>
+      <MissionVideo clip="launch" language={language} />
       <figcaption>
         <a href="https://commons.wikimedia.org/wiki/File:Jack_King%27s_Apollo_11_Launch_Commentary_o4OBKOlgmfo.webm">
-          {es ? 'Archivo de la NASA' : 'NASA archive'}
+          {t.archive}
         </a>
-        <span>{es ? 'Voz: Jack King' : 'Commentary: Jack King'}</span>
+        <span>{t.voice}</span>
       </figcaption>
     </figure>
   </div>
@@ -46,7 +39,9 @@ const { es } = Astro.props;
   // El cero de la locución es anterior al anuncio del despegue.
   const zero = 15.3;
   const atmosphere = gsap.to(launch, {
-    '--sky-opacity': 0, ease: 'power1.inOut', paused: true,
+    '--sky-opacity': 0,
+    ease: 'power1.inOut',
+    paused: true,
   });
 
   function syncLaunch() {
@@ -67,15 +62,16 @@ const { es } = Astro.props;
     --sky-opacity: 1;
     position: relative;
     isolation: isolate;
-    padding-block: clamp(4rem, 12svh, 10rem);
-    margin-block: 4rem;
+    padding-block: var(--chapter-space);
+    margin-top: var(--chapter-space);
   }
   #launch::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(ellipse at 70% 54%, #285480 0%, transparent 66%);
+    background: linear-gradient(transparent, var(--atmosphere) 60%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 68%);
     opacity: var(--sky-opacity);
   }
   #launch .container {
@@ -84,19 +80,56 @@ const { es } = Astro.props;
     align-items: center;
     gap: var(--gutter);
   }
-  #launch h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 4vw, 4.25rem); }
-  #launch time { font-size: 1rem; }
-  #launch p { max-width: 44ch; margin-block: 1rem 2rem; }
-  #launch .clock, #launch figcaption { color: var(--secondary); font-size: .875rem; }
-  #launch b { display: block; font: 400 clamp(1.75rem, 4vw, 4rem) var(--data); color: var(--moon); }
-  #launch figure { margin: 0; }
-  #launch video { display: block; width: 100%; height: auto; background: var(--sky); }
-  #launch figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-  #launch figcaption a { color: var(--moon); }
+  #launch h2 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 4vw, 4.25rem);
+  }
+  #launch time {
+    font-size: 1rem;
+  }
+  #launch p {
+    max-width: 42ch;
+    margin-block: 1rem 2rem;
+  }
+  #launch .clock,
+  #launch figcaption {
+    color: var(--secondary);
+    font-size: 0.875rem;
+  }
+  #launch b {
+    display: block;
+    font: 400 clamp(1.75rem, 4vw, 4rem) var(--data);
+    color: var(--moon);
+  }
+  #launch figure {
+    margin: 0;
+  }
+  #launch video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--sky);
+  }
+  #launch figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #launch figcaption a {
+    color: var(--moon);
+  }
   @media (max-width: 850px) {
-    #launch .container { grid-template-columns: minmax(0, 1fr); }
+    #launch .container {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #launch::before {
+      mask-image: linear-gradient(transparent 25%, black 75%);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    #launch::before { opacity: .4; }
+    #launch::before {
+      opacity: 0.4;
+    }
   }
 </style>

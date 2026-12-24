@@ -1,81 +1,115 @@
 ---
-import clip from '../step.mp4?url';
-import poster from '../step.webp';
-interface Props { es: boolean }
-const { es } = Astro.props;
-const photos = [
-  [5878, 'La huella de Aldrin', 'Aldrin’s bootprint',
-    'Aldrin fotografió la marca de su bota para documentar cómo se compactaba el suelo lunar.',
-    'Aldrin photographed his bootprint to document how the lunar soil compacted.'],
-  [5903, 'El reflejo en el visor', 'A reflection in the visor',
-    'En el visor de Aldrin se distingue a Armstrong, que sostiene la cámara frente al pecho.',
-    'Look closely at Aldrin’s visor to see Armstrong holding the camera at chest level.'],
-  [5940, 'El horizonte lunar', 'The lunar horizon',
-    'Sin una atmósfera que disperse la luz del Sol, el cielo se ve negro incluso de día.',
-    'Without an atmosphere to scatter sunlight, the sky looks black even in daylight.'],
-  [5949, 'Aldrin y el Eagle', 'Aldrin and Eagle',
-    'Detrás de Aldrin se ve el módulo lunar. En primer plano, una roca partida separa los dos instrumentos científicos.',
-    'The lunar module stands behind Aldrin. A split rock in the foreground lies between the two scientific instruments.'],
-  [5951, 'El sismómetro', 'The seismometer',
-    'Aldrin junto al sismómetro pasivo. Sus sensores registraron vibraciones del suelo, incluidas las pisadas de los astronautas.',
-    'Aldrin beside the passive seismometer. Its sensors recorded vibrations in the ground, including the astronauts’ footsteps.'],
-  [5952, 'Un espejo para la Tierra', 'A mirror for Earth',
-    'El reflector devuelve pulsos láser a los observatorios terrestres. El tiempo de ida y vuelta permite medir la distancia a la Luna.',
-    'The reflector sends laser pulses back to observatories on Earth. The round-trip time reveals the distance to the Moon.'],
-] as const;
-const previous = es ? 'Foto anterior' : 'Previous photo';
-const next = es ? 'Foto siguiente' : 'Next photo';
+import { messages, type SectionProps as Props } from '../i18n';
+import MissionVideo from './MissionVideo.astro';
+import { photoIds } from '../data/mission';
+
+const { language } = Astro.props;
+const t = messages[language].moonwalk;
+const { previous, next } = t;
 ---
+
 <section id="moonwalk" class="container" aria-labelledby="walk-title">
-  <h2 id="walk-title">{es ? 'El primer paso' : 'The first step'}</h2>
+  <h2 id="walk-title">{t.title}</h2>
   <div class="first-step">
-    <video controls muted playsinline preload="none" src={clip} poster={poster.src}
-      width="320" height="240" aria-labelledby="walk-title">
-      <track kind="captions" srclang="es" src="/step-es.vtt" label="Español" default={es} />
-      <track kind="captions" srclang="en" src="/step-en.vtt" label="English" default={!es} />
-    </video>
+    <MissionVideo clip="step" language={language} />
     <div>
-      <time datetime="1969-07-21T02:56Z">{es ? '21 de julio de 1969' : 'July 21, 1969'} · 02:56 UTC</time>
-      <blockquote lang="en"><span>“That’s one small step for [a] man, </span><span>one giant leap for mankind.”</span></blockquote>
-      <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv">Neil Armstrong, NASA</a>
+      <time datetime="1969-07-21T02:56Z">{t.date} · 02:56 UTC</time>
+      <blockquote lang="en">
+        <span>“That’s one small step for [a] man, </span>
+        <span>one giant leap for mankind.”</span>
+      </blockquote>
+      <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv">
+        Neil Armstrong, NASA
+      </a>
     </div>
   </div>
   <div class="roll-heading">
-    <h3 id="roll-title">{es ? 'En la superficie' : 'On the surface'}</h3>
+    <div>
+      <h3 id="roll-title">{t.surface}</h3>
+      <small>
+        {photoIds.length} {t.count}
+      </small>
+    </div>
     <div class="arrows" hidden>
-      <button type="button" aria-label={previous}>←</button>
-      <button type="button" aria-label={next}>→</button>
+      <button type="button" aria-label={previous}>
+        ←
+      </button>
+      <button type="button" aria-label={next}>
+        →
+      </button>
     </div>
   </div>
   <div class="roll" role="region" aria-labelledby="roll-title" tabindex="0">
-    {photos.map(([id, title, titleEn, text, textEn]) => (
+    {photoIds.map((id) => (
       <figure>
-        <a href={`/${id}-1800.webp`} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${es ? title : titleEn}`}>
-          <img loading="lazy" decoding="async" src={`/${id}-540.webp`} width="540" height="540" alt={es ? title : titleEn}/>
+        <a
+          href={`/${id}-1800.webp`}
+          data-frame={`AS11-40-${id}`}
+          aria-label={`${t.enlarge}: ${t.photos[id].title}`}
+        >
+          <img
+            loading="lazy"
+            decoding="async"
+            src={`/${id}-540.webp`}
+            width="540"
+            height="540"
+            alt={t.photos[id].title}
+          />
         </a>
         <figcaption>
-          <small>NASA / AS11-40-{id}</small>
-          <h4>{es ? title : titleEn}</h4>
-          <p>{es ? text : textEn}</p>
+          <small>
+            {id === 5878 ? 'Buzz Aldrin' : 'Neil Armstrong'} · <span>NASA / AS11-40-{id}</span>
+          </small>
+          <h4>{t.photos[id].title}</h4>
+          <p>{t.photos[id].text}</p>
         </figcaption>
       </figure>
     ))}
   </div>
-  <a href="https://apollojournals.org/alsj/a11/images11.html">{es ? 'Archivo fotográfico de la misión' : 'Mission photo archive'}</a>
-  <dialog aria-labelledby="photo-name">
+  <a href="https://apollojournals.org/alsj/a11/images11.html">{t.archive}</a>
+  <dialog aria-labelledby="photo-name" aria-describedby="photo-story photo-credit">
     <form method="dialog">
-      <button aria-label={es ? 'Cerrar foto' : 'Close photo'} autofocus>×</button>
+      <button type="button" data-out aria-label={t.zoomOut}>
+        −
+      </button>
+      <button type="button" data-reset aria-label={t.reset}>
+        100%
+      </button>
+      <button type="button" data-in aria-label={t.zoomIn}>
+        +
+      </button>
+      <button aria-label={t.close} autofocus>
+        ×
+      </button>
     </form>
-    <img alt="" />
-    <div class="viewer-nav">
-      <button type="button" aria-label={previous}>←</button>
-      <span id="photo-name" aria-live="polite"></span>
-      <button type="button" aria-label={next}>→</button>
+    <div class="photo-stage">
+      <img alt="" draggable="false" />
+    </div>
+    <div class="photo-info">
+      <div class="viewer-nav">
+        <button type="button" aria-label={previous}>
+          ←
+        </button>
+        <span id="photo-name" aria-live="polite"></span>
+        <button type="button" aria-label={next}>
+          →
+        </button>
+      </div>
+      <p id="photo-story"></p>
+      <div id="photo-credit"></div>
+      <a
+        href="https://apollojournals.org/alsj/a11/images11.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t.original}
+      </a>
     </div>
   </dialog>
 </section>
 
 <script>
+  import { setupZoom } from '../scripts/zoom';
   const walk = document.querySelector<HTMLElement>('#moonwalk')!;
   const roll = walk.querySelector<HTMLElement>('.roll')!;
   const links = Array.from(roll.querySelectorAll('a'));
@@ -83,9 +117,13 @@ const next = es ? 'Foto siguiente' : 'Next photo';
   const [prev, next] = arrows.querySelectorAll('button');
   const dialog = walk.querySelector('dialog')!;
   const large = dialog.querySelector('img')!;
-  const title = dialog.querySelector('span')!;
+  const title = dialog.querySelector('#photo-name')!;
+  const story = dialog.querySelector('#photo-story')!;
+  const credit = dialog.querySelector('#photo-credit')!;
+  const original = dialog.querySelector('a')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  const resetZoom = setupZoom(dialog, (direction) => show(current + direction));
 
   function slide(direction: number) {
     const distance = links[1].offsetLeft - links[0].offsetLeft;
@@ -102,23 +140,35 @@ const next = es ? 'Foto siguiente' : 'Next photo';
   new ResizeObserver(limits).observe(roll);
   limits();
 
+  large.addEventListener('load', () => {
+    if (!reduced.matches && dialog.open) {
+      large.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+    }
+  });
   function show(index: number) {
+    resetZoom();
     current = (index + links.length) % links.length;
     const link = links[current];
+    const caption = link.parentElement!.querySelector('figcaption')!;
+    story.textContent = caption.querySelector('p')!.textContent;
+    credit.replaceChildren(caption.querySelector('small')!.cloneNode(true));
+    original.href = `https://apollojournals.org/alsj/a11/${link.dataset.frame}HR.jpg`;
     large.alt = link.querySelector('img')!.alt;
     large.src = link.href;
     title.textContent = `${current + 1} / ${links.length} — ${large.alt}`;
   }
-  links.forEach((link, index) => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    show(index);
-    dialog.showModal();
-  }));
+  links.forEach((link, index) =>
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(index);
+      dialog.showModal();
+    }),
+  );
   const [back, forward] = dialog.querySelectorAll('.viewer-nav button');
   back.addEventListener('click', () => show(current - 1));
   forward.addEventListener('click', () => show(current + 1));
-  dialog.addEventListener('keydown', event => {
+  dialog.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft') show(current - 1);
     if (event.key === 'ArrowRight') show(current + 1);
   });
@@ -126,31 +176,50 @@ const next = es ? 'Foto siguiente' : 'Next photo';
 </script>
 
 <style is:inline>
-  #moonwalk { padding-block: 6svh; }
+  #moonwalk {
+    padding-top: var(--chapter-space);
+  }
   #moonwalk .first-step {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: center;
     gap: var(--gutter);
   }
-  #moonwalk video { width: 100%; height: auto; }
-  #moonwalk time { font-size: 1rem; }
+  #moonwalk video {
+    width: 100%;
+    height: auto;
+  }
+  #moonwalk time {
+    font-size: 1rem;
+  }
   #moonwalk blockquote {
     margin: 1.5rem 0;
     font: 500 clamp(2rem, 4vw, 4.5rem)/1.1 var(--display);
     text-wrap: balance;
   }
-  #moonwalk blockquote span { display: block; }
-  #moonwalk .roll-heading, #moonwalk .viewer-nav {
+  #moonwalk blockquote span {
+    display: block;
+  }
+  #moonwalk .roll-heading,
+  #moonwalk .viewer-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .75rem;
+    gap: 0.75rem;
   }
-  #moonwalk .roll-heading { margin: 12svh 0 1rem; }
-  #moonwalk h3 { font-size: clamp(1.5rem, 3vw, 3rem); }
-  #moonwalk .arrows { white-space: nowrap; }
-  #moonwalk button {
+  #moonwalk .roll-heading {
+    margin: var(--chapter-space) 0 var(--gap);
+  }
+  #moonwalk .roll-heading small {
+    margin-top: 0.4rem;
+  }
+  #moonwalk h3 {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+  }
+  #moonwalk .arrows {
+    white-space: nowrap;
+  }
+  #moonwalk :is(.arrows, dialog) button {
     width: 46px;
     height: 46px;
     background: var(--space);
@@ -161,8 +230,14 @@ const next = es ? 'Foto siguiente' : 'Next photo';
     cursor: pointer;
     flex-shrink: 0;
   }
-  #moonwalk button:disabled { opacity: .4; cursor: default; }
-  #moonwalk button:enabled:hover { color: var(--signal); border-color: currentColor; }
+  #moonwalk :is(.arrows, dialog) button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  #moonwalk :is(.arrows, dialog) button:enabled:hover {
+    color: var(--signal);
+    border-color: currentColor;
+  }
   #moonwalk .roll {
     display: flex;
     gap: var(--gap);
@@ -173,12 +248,52 @@ const next = es ? 'Foto siguiente' : 'Next photo';
     padding-bottom: 1rem;
     margin-bottom: 1rem;
   }
-  #moonwalk figure { margin: 0; flex: 0 0 min(83%, clamp(19rem, 33vw, 30rem)); scroll-snap-align: start; }
-  #moonwalk figure a { display: block; cursor: zoom-in; outline-offset: -4px; }
-  #moonwalk figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
-  #moonwalk small { display: block; margin-top: 1rem; font: .875rem var(--data); color: var(--secondary); }
-  #moonwalk h4 { font: 500 1.5rem var(--display); margin: .5rem 0; }
-  #moonwalk figure p { margin: 0; color: var(--secondary); }
+  #moonwalk figure {
+    margin: 0;
+    flex: 0 0 min(83%, clamp(19rem, 33vw, 30rem));
+    scroll-snap-align: start;
+  }
+  #moonwalk figure a {
+    display: block;
+    cursor: zoom-in;
+    outline-offset: -4px;
+    overflow: clip;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #moonwalk figure img {
+      transition: transform 450ms ease-out;
+    }
+    #moonwalk figure a:hover img {
+      transform: scale(1.035);
+    }
+  }
+  #moonwalk figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+  #moonwalk .roll figure img {
+    --edge-x: 5%;
+    --edge-y: 5%;
+    --rim: #0006;
+    filter: saturate(0.92) contrast(1.03);
+  }
+  #moonwalk small {
+    display: block;
+    margin-top: 1rem;
+    font: 0.875rem var(--data);
+    color: var(--secondary);
+  }
+  #moonwalk h4 {
+    font: 500 1.5rem var(--display);
+    margin: 0.5rem 0;
+  }
+  #moonwalk figure p {
+    margin: 0;
+    color: var(--secondary);
+  }
   #moonwalk dialog {
     box-sizing: border-box;
     width: 100%;
@@ -190,12 +305,104 @@ const next = es ? 'Foto siguiente' : 'Next photo';
     background: var(--space);
     color: var(--moon);
   }
-  #moonwalk dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .75rem; }
-  #moonwalk dialog form { justify-self: end; }
-  #moonwalk dialog img { width: 100%; height: 100%; object-fit: contain; }
-  #moonwalk .viewer-nav { margin: auto; width: min(100%, 42rem); text-align: center; }
-  html:has(#moonwalk dialog[open]) { overflow-y: hidden; }
+  #moonwalk dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+  #moonwalk dialog form {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  #moonwalk dialog [data-reset] {
+    font: 0.9rem var(--data);
+    width: 4rem;
+    border: none;
+  }
+  #moonwalk dialog form button:last-child {
+    margin-left: auto;
+  }
+  .photo-stage {
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    min-width: 0;
+  }
+  .photo-stage[data-zoom] {
+    cursor: grab;
+  }
+  .photo-stage[data-zoom]:active {
+    cursor: grabbing;
+  }
+  #moonwalk dialog img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #moonwalk .viewer-nav {
+    margin: auto;
+    width: min(100%, 42rem);
+    text-align: center;
+  }
+  .photo-info {
+    width: min(100%, 40rem);
+    margin-inline: auto;
+    min-width: 0;
+    max-height: 42dvh;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 0.4rem;
+  }
+  #photo-name {
+    font: 500 clamp(1.05rem, 1.55vw, 1.5rem)/1.2 var(--display);
+    text-wrap: balance;
+  }
+  #photo-story {
+    margin: 1rem 0 0;
+    color: var(--secondary);
+  }
+  #photo-credit {
+    margin-top: 1rem;
+  }
+  #moonwalk #photo-credit small {
+    margin: 0;
+    color: var(--moon);
+    line-height: 1.5;
+  }
+  #moonwalk small span {
+    white-space: nowrap;
+  }
+  @media (max-height: 650px) {
+    #moonwalk #photo-credit,
+    #photo-story {
+      margin-top: 0.375rem;
+    }
+    #photo-story {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+  }
+  @media (min-aspect-ratio: 6/5) and (min-width: 600px) {
+    #moonwalk dialog[open] {
+      grid-template-columns: minmax(0, 1fr) clamp(17rem, 32vw, 30rem);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: 3vw;
+    }
+    #moonwalk dialog form {
+      grid-column: 1 / -1;
+    }
+    .photo-info {
+      align-self: center;
+      max-height: 100%;
+    }
+  }
+  html:has(#moonwalk dialog[open]) {
+    overflow-y: hidden;
+  }
   @media (max-width: 760px) {
-    #moonwalk .first-step { grid-template-columns: minmax(0, 1fr); }
+    #moonwalk .first-step {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

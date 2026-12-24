@@ -1,0 +1,158 @@
+---
+import earth from '../../earth.webp';
+import OrbitTransition from '../../components/OrbitTransition.astro';
+import { getImage } from 'astro:assets';
+import '../../simulator/eagle.css';
+const globe = await getImage({ src: earth, width: 384, format: 'webp' });
+export function getStaticPaths() {
+  return [undefined, 'en'].map((lang) => ({ params: { lang } }));
+}
+const en = Astro.params.lang === 'en';
+const labels = en
+  ? ['Altitude', 'Vertical', 'Horizontal', 'Tilt', 'Fuel']
+  : ['Altitud', 'Vertical', 'Horizontal', 'Ángulo', 'Combustible'];
+const levels = en ? ['Cadet', 'Astronaut', 'Commander'] : ['Cadete', 'Astronauta', 'Comandante'];
+const controls = en
+  ? ['Tilt left', 'Thrust', 'Tilt right']
+  : ['Inclinar a la izquierda', 'Motor', 'Inclinar a la derecha'];
+---
+
+<html lang={en ? 'en' : 'es'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Eagle · Apollo 11</title>
+  </head>
+  <body data-phase="ready">
+    <OrbitTransition />
+    <canvas aria-hidden="true" data-earth={globe.src}></canvas>
+    <header>
+      <a id="back" href={en ? '/en/' : '/'}>
+        <span aria-hidden="true">←</span> Apollo 11
+      </a>
+      <strong>EAGLE / LM-5</strong>
+      <div class="switches">
+        <button id="sound" aria-label={en ? 'Sound' : 'Sonido'} aria-pressed="false" disabled>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            {[6, 14, 8, 18, 6].map((height, i) => (
+              <path data-height={height} d={`M${4 + i * 4} ${12 - height / 2}v${height}`} />
+            ))}
+            <path d="M2 22L22 2" />
+          </svg>
+        </button>
+        <button id="reset">
+          {en ? 'Reset' : 'Reiniciar'} <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </header>
+    <div id="caption" hidden>
+      {en
+        ? 'Armstrong: “Houston, Tranquility Base here. The Eagle has landed.”'
+        : 'Armstrong: «Houston, aquí Base Tranquilidad. El Eagle ha aterrizado».'}
+    </div>
+    <main>
+      <dl>
+        {labels.map((label, index) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>—</dd>
+            {index === 4 && <i aria-hidden="true"></i>}
+          </div>
+        ))}
+      </dl>
+      <aside id="radio" hidden>
+        <div aria-hidden="true">
+          Houston <time></time>
+        </div>
+        <div role="status" aria-atomic="true">
+          <span></span>
+          <small></small>
+        </div>
+      </aside>
+      <section>
+        <div id="phase">{en ? 'Lunar landing simulator' : 'Simulador de alunizaje'}</div>
+        <h1 aria-live="polite">{en ? 'Land the Eagle' : 'Aterriza el Eagle'}</h1>
+        <p>
+          {en
+            ? 'Touch down between the orange markers. Hold ↑ to brake and add ← or → to steer.'
+            : 'Posa la nave entre las marcas naranjas. Mantén ↑ para frenar y usa ← o → para inclinarla.'}
+        </p>
+        <div id="limits">
+          <span>
+            {en ? 'Descent' : 'Descenso'} <em>≤ 2 m/s</em>
+          </span>
+          <span>
+            {en ? 'Drift' : 'Deriva'} <em>≤ 1 m/s</em>
+          </span>
+          <span>
+            {en ? 'Tilt' : 'Inclinación'} <em>≤ 8°</em>
+          </span>
+        </div>
+        <div class="settings">
+          <div class="row">
+            <span>{en ? 'Difficulty' : 'Dificultad'}</span>
+            <span>
+              {en ? 'Personal best' : 'Récord personal'} <b>—</b>
+            </span>
+          </div>
+          <div class="levels" role="group" aria-label={en ? 'Difficulty' : 'Dificultad'}>
+            {levels.map((level, i) => (
+              <button
+                data-level={['cadet', 'astronaut', 'commander'][i]}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {level}
+              </button>
+            ))}
+          </div>
+          <div id="brief" aria-live="polite" aria-atomic="true">
+            <div id="tip"></div>
+            <div class="specs">
+              <span>
+                {en ? 'Landing margin' : 'Margen'} <em id="margin"></em>
+              </span>
+              <span>
+                {en ? 'Engine time' : 'Tiempo de motor'} <em id="burn"></em>
+              </span>
+            </div>
+          </div>
+          <button id="start" disabled>
+            <span>{en ? 'Start descent' : 'Iniciar descenso'}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      {controls.map((label, i) => (
+        <button aria-label={label}>
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M12 21V3M4 11l8-8 8 8" transform={`rotate(${(i - 1) * 90} 12 12)`} />
+          </svg>
+          {i === 1 && label}
+        </button>
+      ))}
+    </footer>
+    <script>
+      import { simulate } from '../../simulator/game';
+      simulate();
+    </script>
+  </body>
+</html>

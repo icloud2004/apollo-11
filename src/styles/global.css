@@ -10,12 +10,16 @@
   --moon: #f2f0eb;
   --secondary: #b5b4b0;
   --signal: #ff5722;
+  --atmosphere: #142f49;
   --display: 'Space Grotesk Variable', sans-serif;
   --body: 'Inter Variable', system-ui, sans-serif;
   --data: 'IBM Plex Mono', monospace;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --gap: clamp(1rem, 2vw, 2rem);
+  --chapter-space: clamp(3.5rem, 9svh, 7rem);
   --duration: 180ms;
+  --control-border: color-mix(in srgb, var(--secondary) 60%, transparent);
+  --bar: 3.5rem;
   color-scheme: dark;
   background: var(--space);
   color: var(--moon);
@@ -27,8 +31,75 @@ body {
   overflow-x: clip;
 }
 
+html {
+  scroll-padding-top: var(--bar);
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--sky);
+}
+p,
+figcaption {
+  text-wrap: pretty;
+}
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+
 body {
   margin: 0;
+  isolation: isolate;
+}
+
+#space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(155deg, #020408 18%, #081423 76%, #03070c);
+}
+#space canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#space::before,
+#space::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+#space::before {
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 115% 58% at 40% 138%,
+    #020407 85%,
+    #234766 88%,
+    #132a42 92%,
+    transparent 100%
+  );
+}
+#space::after {
+  background: linear-gradient(165deg, #153353, transparent 55%);
+}
+#space[data-scene='saturn']::before {
+  opacity: 1;
+}
+#space[data-scene='return']::after {
+  opacity: 0.75;
+}
+#space[data-scene='mission']::after {
+  opacity: 0.3;
+}
+#space[data-static]::before,
+#space[data-static]::after {
+  transition: none;
 }
 
 .container {
@@ -37,8 +108,37 @@ body {
   padding-inline: var(--gutter);
 }
 
+/* Desvanecer el perímetro sin oscurecer el centro ni los pies de foto. */
+.crew .portrait,
+#return .reunion img,
+#return .recovery img,
+#moonwalk .roll img {
+  --edge-x: 9%;
+  --edge-y: 8%;
+  --rim: transparent;
+  mask-image:
+    linear-gradient(
+      to right,
+      var(--rim),
+      black var(--edge-x),
+      black calc(100% - var(--edge-x)),
+      var(--rim)
+    ),
+    linear-gradient(var(--rim), black var(--edge-y), black calc(100% - var(--edge-y)), var(--rim));
+  mask-composite: intersect;
+}
+
+@media (forced-colors: active) {
+  .crew .portrait,
+  #return .reunion img,
+  #return .recovery img,
+  #moonwalk .roll img {
+    mask-image: none;
+  }
+}
+
 .cover {
-  background: var(--sky);
+  background: radial-gradient(ellipse 58% 85% at 86% 52%, rgb(0 0 0 / 60%), transparent);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -55,9 +155,77 @@ body {
   left: 53%;
   top: 52%;
   transform: translateY(-50%);
-  mix-blend-mode: screen;
-  filter: grayscale(1) contrast(1.12) brightness(1.28);
-  mask-image: radial-gradient(ellipse 65% 75% at 0% 37%, black 14%, transparent 86%);
+  pointer-events: none;
+}
+/* La sombra sigue al disco durante el zoom y oculta las estrellas solo bajo la Luna. */
+.moon picture {
+  display: block;
+  clip-path: circle(50%);
+  background: linear-gradient(155deg, #020408 18%, #060e19 76%, #03070c);
+}
+.moon canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: circle(49.9%);
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+#space:not([data-static]) ~ main .moon[data-rendered] canvas {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .moon canvas {
+    transition: none;
+  }
+}
+@media (min-width: 701px) and (aspect-ratio > 1/1) {
+  .cover:has(.moon[data-rendered])::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--bar) + 12svh);
+    background: radial-gradient(ellipse 47% 100% at 90% 0%, #000b 22%, transparent);
+    pointer-events: none;
+  }
+}
+.moon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: circle(50%);
+  filter: grayscale(1) contrast(1.15) brightness(1.31);
+  mask-image: radial-gradient(ellipse 65% 75% at 0% 37%, black 19%, #0009 49%, transparent 88%);
+}
+.moon::before {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 85.7%,
+    #ddecff99 86.1%,
+    #b0cefa30 86.35%,
+    #89b1e50a 91%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(ellipse 38% 54% at 13% 31%, black, transparent);
+  opacity: 0.72;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #space:not([data-static]) ~ main .moon {
+    animation: lunar-drift 24s ease-in-out infinite alternate;
+  }
+  #space:not([data-scene='apollo']) ~ main .moon {
+    animation-play-state: paused;
+  }
+  @keyframes lunar-drift {
+    to {
+      translate: -0.65% 0.55%;
+      rotate: -0.45deg;
+    }
+  }
 }
 
 .mission {
@@ -65,14 +233,17 @@ body {
   max-width: 100rem;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 48px 1fr auto;
   align-items: center;
   padding-block: clamp(1rem, 4svh, 3rem) clamp(2rem, 7svh, 5rem);
   justify-items: start;
   gap: var(--gap);
 }
 
-header, .brand, nav, .explore {
+header,
+.brand,
+nav,
+.explore {
   display: flex;
   align-items: center;
 }
@@ -82,15 +253,16 @@ header {
   justify-content: space-between;
 }
 
-.brand, .explore {
-  gap: .875rem;
+.brand,
+.explore {
+  gap: 0.875rem;
   font-weight: 600;
 }
 
 nav a {
   justify-content: center;
   min-width: 44px;
-  font-size: .875rem;
+  font-size: 0.875rem;
   text-decoration: none;
   color: var(--secondary);
 }
@@ -98,7 +270,7 @@ nav a {
 nav a[aria-current] {
   color: var(--moon);
   text-decoration: underline var(--signal) 2px;
-  text-underline-offset: .55em;
+  text-underline-offset: 0.55em;
 }
 
 .intro p:last-child {
@@ -108,32 +280,58 @@ nav a[aria-current] {
   text-wrap: balance;
 }
 
+.intro {
+  grid-row: 2;
+}
+.mission > .explore {
+  grid-row: 3;
+}
+
 .explore {
+  position: relative;
+  isolation: isolate;
+  padding-right: 1.25rem;
+  border-radius: 2rem;
   color: var(--moon);
   text-decoration: none;
 }
 
-.explore svg {
-  border-radius: 50%;
+.explore::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
   background: var(--signal);
-  color: var(--space);
-  transition: background-color var(--duration);
+  clip-path: inset(0 calc(100% - 46px) 0 0 round 2rem);
+  transition: clip-path var(--duration) ease-out;
 }
-
-.explore:hover svg { background: var(--moon); }
+.explore:is(:hover, :focus-visible)::before {
+  clip-path: inset(0 round 2rem);
+}
+.explore:is(:hover, :focus-visible) {
+  color: var(--space);
+  outline-color: var(--moon);
+}
+.explore svg {
+  flex: none;
+  color: var(--space);
+}
 
 h1 {
   min-width: 0;
-  margin: .12em 0 .16em -.045em;
+  margin: 0.12em 0 0.16em -0.045em;
   font: 600 clamp(2.5rem, 10.6vw, 10rem)/1 var(--display);
   letter-spacing: -0.04em;
+  word-spacing: -0.025em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 .mission-date {
+  letter-spacing: 0.045em;
   margin: 0;
-  font: 400 clamp(.875rem, 1.5vw, 1.125rem)/1.5 var(--data);
+  font: 400 clamp(0.875rem, 1.5vw, 1.125rem)/1.5 var(--data);
   color: var(--secondary);
 }
 
@@ -142,7 +340,7 @@ a {
   align-items: center;
   min-height: 44px;
   color: var(--signal);
-  text-underline-offset: .3em;
+  text-underline-offset: 0.3em;
   transition: color var(--duration) ease-out;
 }
 
@@ -155,10 +353,29 @@ a:active {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
+  .explore:is(:hover, :focus-visible) svg {
+    translate: 0 3px;
+  }
+  #return .explore:is(:hover, :focus-visible) svg {
+    translate: 0 -3px;
+  }
+  button:enabled:active,
+  .explore:active {
+    scale: 0.97;
+  }
+}
+
+html[data-measuring] {
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   :root {
     --duration: 0ms;
   }
@@ -169,11 +386,42 @@ a:active {
   outline-offset: 4px;
 }
 
+button,
+summary,
+a {
+  transition:
+    color var(--duration),
+    scale var(--duration);
+}
+.explore svg {
+  transition: translate var(--duration);
+}
+@media (forced-colors: active) {
+  .explore svg {
+    color: LinkText;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 530px) {
+  :root {
+    --bar: 2.875rem;
+  }
+  main section .film-frame:not(:fullscreen) video {
+    max-height: calc(100svh - var(--bar) - 6rem);
+    object-fit: contain;
+  }
+  #moonwalk dialog[open] {
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
+}
+
 .timeline {
-  padding-block: 10svh;
+  padding-block: var(--chapter-space) 0;
 }
 
 h2 {
+  margin-block: 0 clamp(1.5rem, 4vw, 3.5rem);
   font: 600 clamp(2rem, 5vw, 5rem)/1.1 var(--display);
 }
 
@@ -186,25 +434,156 @@ article {
   border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
 }
 
-time { font: 400 1.5rem var(--data); color: var(--signal); }
-h3 { font: 600 1.6rem var(--display); margin: 0; }
-article p { max-width: 60ch; margin: 0; color: var(--secondary); }
-footer.container { padding-bottom: 3rem; font-size: .875rem; color: var(--secondary); }
-footer a { color: inherit; }
+time {
+  font: 400 1.5rem var(--data);
+  color: var(--signal);
+}
+h3 {
+  font: 600 1.6rem var(--display);
+  margin: 0;
+}
+article p {
+  max-width: 60ch;
+  line-height: 1.7;
+  margin: 0;
+  color: var(--secondary);
+}
+main a[href^='https://'],
+footer.container {
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+:is(main, footer) a[href^='https://']:not(p a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2rem;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+}
+:is(main, footer) a[href^='https://']:not(p a)::after {
+  content: '↗' / '';
+  color: var(--signal);
+  font-size: 1rem;
+}
+:is(main, footer) a[href^='https://']:is(:hover, :focus-visible) {
+  color: var(--moon);
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(main, footer) a[href^='https://'],
+  :is(main, footer) a[href^='https://']::after {
+    transition:
+      color 180ms,
+      text-decoration-color 180ms,
+      translate 180ms ease-out;
+  }
+  :is(main, footer) a[href^='https://']:is(:hover, :focus-visible)::after {
+    translate: 2px -2px;
+  }
+}
+footer.container {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1.25fr;
+  gap: 2rem var(--gap);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid color-mix(in srgb, var(--secondary) 25%, transparent);
+}
+footer .signature,
+footer h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin: 0 0 0.75rem;
+  color: var(--moon);
+  font: 500 1.25rem/1.2 var(--display);
+}
+footer .signature {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+footer p {
+  margin: 0;
+}
+footer > div > a,
+footer > div > a[href^='https://']:not(p a) {
+  display: flex;
+  width: fit-content;
+  gap: 0.5rem;
+}
+footer a {
+  color: inherit;
+  text-decoration-color: var(--control-border);
+}
+footer a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--signal);
+}
+footer a span {
+  color: var(--signal);
+}
+@media (max-width: 62rem) {
+  footer.container {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  footer > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 42rem) {
+  footer.container {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
 
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .cover {
+    background: radial-gradient(
+      circle min(88vw, 54svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)),
+      rgb(0 0 0 / 60%),
+      transparent
+    );
+  }
   .moon {
     width: min(135vw, 83svh);
     left: 12%;
     top: 12%;
     transform: none;
-    mask-image: linear-gradient(black, transparent 55%);
   }
-  .intro { align-self: end; padding-top: 26svh; }
-  .intro p:last-child { max-width: 30ch; }
-  h1 { font-size: 18vw; }
-  .brand { gap: .4rem; font-size: .875rem; }
-  .brand svg { width: 36px; }
-  article { grid-template-columns: auto 1fr; }
-  article p { grid-column: 2; }
+  .moon picture {
+    mask-image: linear-gradient(black 58%, transparent 90%);
+  }
+  .moon img {
+    mask-image: linear-gradient(black 5%, #0009 30%, #0002 49%, transparent 62%);
+  }
+  .moon canvas {
+    mask-image: linear-gradient(black 31%, #000c 41%, #0002 54%, transparent 62%);
+  }
+  .moon::before {
+    mask-image: radial-gradient(ellipse 50% 32% at 35% 9%, black, transparent);
+  }
+  .intro {
+    align-self: end;
+    padding-top: 26svh;
+  }
+  .intro p:last-child {
+    max-width: 30ch;
+  }
+  h1 {
+    font-size: 18vw;
+  }
+  .brand {
+    gap: 0.4rem;
+    font-size: 0.875rem;
+  }
+  .brand svg {
+    width: 36px;
+  }
+  article {
+    grid-template-columns: auto 1fr;
+  }
+  article p {
+    grid-column: 2;
+  }
 }

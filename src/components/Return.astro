@@ -1,73 +1,106 @@
 ---
+import { messages, type SectionProps as Props } from '../i18n';
 import reunion from '../reunion.webp';
+import { missionTimes, sampleGrams, sampleWeight } from '../data/mission';
+import { Image } from 'astro:assets';
 import pacific from '../pacific.webp';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].home;
 const totals = [
-  [es ? 'Duración de la misión' : 'Mission duration', '195:18:35', 'PT195H18M35S'],
-  [es ? 'Eagle en la superficie' : 'Eagle on the surface', '21:36:21', 'PT21H36M21S'],
-  [es ? 'Muestras lunares' : 'Lunar samples', es ? '21,55 kg' : '21.55 kg', null],
+  [t.duration, missionTimes.splashdown, 'PT195H18M35S'],
+  [t.onMoon, '21:36:21', 'PT21H36M21S'],
+  [t.samples, sampleWeight(sampleGrams, language), null],
 ] as const;
 ---
+
 <section id="return" class="container" aria-labelledby="return-title">
   <div class="reunion">
     <div>
-      <h2 id="return-title">{es ? 'De vuelta a la Tierra' : 'Back to Earth'}</h2>
-      <time datetime="1969-07-21">{es ? '21 de julio de 1969' : 'July 21, 1969'}</time>
-      <p>{es
-        ? 'Desde el Columbia, Michael Collins fotografió el regreso de sus compañeros. En primer plano, Armstrong y Aldrin a bordo del Eagle. Sobre el horizonte lunar, el resto de la humanidad.'
-        : 'From Columbia, Michael Collins photographed his crewmates returning. In the foreground, Armstrong and Aldrin aboard Eagle. Above the lunar horizon, the rest of humanity.'}</p>
-      <p>{es
-        ? 'Tras el acoplamiento, los astronautas pasaron las muestras al Columbia y se despidieron del Eagle. El 22 de julio encendieron el motor del módulo de servicio para abandonar la órbita lunar.'
-        : 'After docking, the astronauts transferred the samples to Columbia and said goodbye to Eagle. On July 22 they fired the service module engine to leave lunar orbit.'}</p>
+      <h2 id="return-title">{t.title}</h2>
+      <time datetime="1969-07-21">{t.reunionDate}</time>
+      <p>{t.reunion}</p>
+      <p>{t.departure}</p>
     </div>
     <figure>
-      <img loading="lazy" decoding="async" src={reunion.src} width={reunion.width} height={reunion.height}
-        alt={es ? 'El Eagle sobre la Luna y la Tierra azul en la lejanía.' : 'Eagle above the Moon with a distant blue Earth.'}/>
+      <Image
+        src={reunion}
+        format="avif"
+        quality={60}
+        loading="lazy"
+        widths={[420, 720, 960, 1280]}
+        sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
+        alt={t.reunionAlt}
+      />
       <figcaption>Michael Collins / NASA · AS11-44-6642</figcaption>
     </figure>
   </div>
-  <div class="recovery">
+  <div class="recovery" data-met={missionTimes.splashdown}>
     <figure>
-      <img loading="lazy" decoding="async" src={pacific.src} width={pacific.width} height={pacific.height}
-        alt={es ? 'La tripulación en una balsa naranja junto al Columbia en el Pacífico.' : 'The crew in an orange raft beside Columbia in the Pacific.'}/>
+      <Image
+        src={pacific}
+        format="avif"
+        quality={60}
+        loading="lazy"
+        widths={[420, 720, 960, 1280]}
+        sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
+        alt={t.recoveryAlt}
+      />
       <figcaption>NASA · KSC-69PC-467</figcaption>
     </figure>
     <div>
-      <time datetime="1969-07-24T16:50:35Z">{es ? '24 de julio de 1969' : 'July 24, 1969'} · 16:50:35 UTC</time>
-      <h3>{es ? 'Amerizaje en el Pacífico' : 'Pacific splashdown'}</h3>
-      <p>{es
-        ? 'Tres paracaídas frenaron la caída del Columbia. Al tocar el agua, la cápsula quedó boca abajo. Los globos blancos que ves en la foto se inflaron para enderezarla.'
-        : 'Three parachutes slowed Columbia’s descent. The capsule landed upside down in the water. The white bags in the photo inflated to turn it upright.'}</p>
-      <p>{es
-        ? 'Los tres astronautas se pusieron trajes de aislamiento antes de pasar a la balsa. Un helicóptero los llevó al portaaviones USS Hornet.'
-        : 'The three astronauts put on isolation suits before climbing into the raft. A helicopter lifted them aboard the aircraft carrier USS Hornet.'}</p>
+      <time datetime="1969-07-24T16:50:35Z">{t.recoveryDate} · 16:50:35 UTC</time>
+      <h3>{t.recoveryTitle}</h3>
+      <p>{t.splashdown}</p>
+      <p>{t.rescue}</p>
     </div>
   </div>
   <div class="finale">
-    <h3>{es ? 'Apollo 11 en cifras' : 'Apollo 11 in numbers'}</h3>
+    <h3>{t.summary}</h3>
     <dl>
       {totals.map(([label, value, duration]) => (
         <div>
           <dt>{label}</dt>
-          <dd>{duration ? <time datetime={duration}>{value}</time> : value}</dd>
+          <dd>
+            <span class="total">{duration ? <time datetime={duration}>{value}</time> : value}</span>
+            <span class="counter" aria-hidden="true" hidden></span>
+          </dd>
         </div>
       ))}
     </dl>
-    <p>{es ? 'Duraciones en horas, minutos y segundos.' : 'Durations in hours, minutes and seconds.'}</p>
+    <p>{t.units}</p>
+    <figure class="epilogue">
+      <img src="/5940-1800.webp" loading="lazy" decoding="async" alt="" />
+      <blockquote lang="en">“We came in peace for all mankind.”</blockquote>
+      <figcaption>
+        {t.translation && <span>{t.translation}</span>}
+        {t.plaque}
+        <small>NASA · AS11-40-5940</small>
+      </figcaption>
+    </figure>
     <a class="explore" href="#apollo">
-      <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M23 34V13m-9 9 9-9 9 9"/>
+      <svg
+        aria-hidden="true"
+        width="46"
+        height="46"
+        viewBox="0 0 46 46"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+        <path d="M23 34V13m-9 9 9-9 9 9" />
       </svg>
-      {es ? 'Volver al inicio' : 'Back to the beginning'}
+      {t.back}
     </a>
   </div>
 </section>
 
 <style is:inline>
-  #return { padding-block: 10svh; }
-  #return .reunion, #return .recovery {
+  #return {
+    padding-block: var(--chapter-space);
+  }
+  #return .reunion,
+  #return .recovery {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
     align-items: center;
@@ -75,34 +108,162 @@ const totals = [
   }
   #return .recovery {
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-    margin-block: 14svh;
+    margin-block: var(--chapter-space);
   }
-  #return figure { margin: 0; }
-  #return img { display: block; width: 100%; height: auto; }
-  #return figcaption, #return .finale p {
-    margin-top: .75rem;
+  #return figure {
+    margin: 0;
+  }
+  #return img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #return .reunion figure,
+  #return .recovery figure {
+    position: relative;
+    isolation: isolate;
+  }
+  #return .reunion figure::before,
+  #return .recovery figure::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 10% -6% 8%;
+    background: linear-gradient(135deg, transparent, #a7bed624 60%, transparent);
+    filter: blur(2rem);
+    pointer-events: none;
+  }
+  #return .recovery figure::before {
+    background: linear-gradient(160deg, transparent, #2f80af45 68%, transparent);
+  }
+  #return .recovery figure img {
+    filter: saturate(0.92) contrast(1.03);
+  }
+  #return .reunion figure img {
+    --edge-x: 14%;
+    --edge-y: 14%;
+  }
+  #return figcaption,
+  #return .finale p {
+    margin-top: 0.75rem;
     color: var(--secondary);
-    font-size: .875rem;
+    font-size: 0.875rem;
   }
-  #return h2 { margin: 0 0 2rem; text-wrap: balance; }
-  #return h3 { font: 500 clamp(2rem, 3.5vw, 4rem)/1.1 var(--display); text-wrap: balance; }
-  #return .recovery h3 { margin-top: 1rem; }
-  #return p { max-width: 50ch; }
-  #return time { font-size: 1rem; }
+  #return h2 {
+    margin: 0 0 2rem;
+    text-wrap: balance;
+  }
+  #return h3 {
+    font: 500 clamp(2rem, 3.5vw, 4rem)/1.1 var(--display);
+    text-wrap: balance;
+  }
+  #return .recovery h3 {
+    margin-top: 1rem;
+  }
+  #return p {
+    max-width: 50ch;
+  }
+  #return time {
+    font-size: 1rem;
+  }
   #return dl {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
     margin: 3rem 0 0;
   }
-  #return dt { color: var(--secondary); }
-  #return dd { margin: .5rem 0 0; font: 400 clamp(2rem, 4.6vw, 4.75rem)/1.2 var(--data); }
-  #return dd time { font: inherit; color: inherit; }
-  #return .explore { width: fit-content; margin-top: 3rem; }
+  #return dt {
+    color: var(--secondary);
+  }
+  #return dd {
+    margin: 0.5rem 0 0;
+    font: 400 clamp(2rem, 4.6vw, 4.75rem)/1.2 var(--data);
+  }
+  #return dd time {
+    font: inherit;
+    color: inherit;
+  }
+  #return dd {
+    position: relative;
+    white-space: nowrap;
+  }
+  #return dd:has(.counter:not([hidden])) .total {
+    opacity: 0;
+  }
+  #return .counter {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #return .epilogue {
+    position: relative;
+    isolation: isolate;
+    margin-top: var(--chapter-space);
+    min-height: 70svh;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    padding: 4rem 6%;
+    box-sizing: border-box;
+  }
+  #return .epilogue::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--sky);
+    mask-image:
+      linear-gradient(transparent, black 18% 82%, transparent),
+      linear-gradient(90deg, transparent, black 6% 94%, transparent);
+    mask-composite: intersect;
+  }
+  #return .epilogue img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    mask-image:
+      linear-gradient(transparent, #0004 38%, #0004 70%, transparent),
+      linear-gradient(90deg, transparent, black 14% 86%, transparent);
+    mask-composite: intersect;
+  }
+  #return .epilogue blockquote {
+    max-width: 21ch;
+    margin: 0 auto;
+    text-wrap: balance;
+    font: 500 clamp(2rem, 5vw, 5rem)/1.1 var(--display);
+    letter-spacing: -0.025em;
+  }
+  #return .epilogue figcaption {
+    color: var(--moon);
+    margin-top: 1.5rem;
+  }
+  #return .epilogue span {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  #return .epilogue small {
+    display: block;
+    font: 0.8rem var(--data);
+    margin-top: 0.75rem;
+  }
+  #return .explore {
+    width: fit-content;
+    margin: 2rem auto 0;
+  }
   @media (max-width: 820px) {
-    #return .reunion, #return .recovery, #return dl { grid-template-columns: minmax(0, 1fr); }
-    #return .recovery { margin-block: 10svh; }
-    #return .recovery figure { order: 1; }
-    #return dd { font-size: clamp(2rem, 9vw, 3.5rem); }
+    #return .reunion,
+    #return .recovery,
+    #return dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #return .recovery figure {
+      order: 1;
+    }
+    #return dd {
+      font-size: clamp(2rem, 9vw, 3.5rem);
+    }
   }
 </style>

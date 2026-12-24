@@ -1,44 +1,85 @@
 # Apollo 11
 
-Documental web interactivo en español e inglés sobre el viaje a la Luna del 16 al 24 de julio de 1969.
+[Ver el documental](https://apollo-11-phi.vercel.app/) · [Pilotar el Eagle](https://apollo-11-phi.vercel.app/eagle/)
 
-An interactive documentary in Spanish and English tracing Apollo 11’s journey to the Moon, July 16–24, 1969.
+[![CI](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ![Astro 7](https://img.shields.io/badge/Astro-7-25292e) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6) ![Three.js r188](https://img.shields.io/badge/Three.js-r188-25292e)
 
-## Estado
+**Español** · [English](README.en.md) · [Guía técnica](docs/guia.md) · [Fuentes y licencias](docs/guia.md#fuentes-y-licencia)
 
-Portada bilingüe, cronología, perfiles de la tripulación y diagrama interactivo del Saturn V con Astro, TypeScript, CSS y GSAP.
+¿Qué ocurrió entre el despegue del Saturn V y el primer paso de Neil Armstrong, 109 horas después? Este documental interactivo sigue a los tres astronautas desde Florida hasta su regreso al Pacífico. Combina grabaciones de la misión, fotografía de archivo y diagramas en nueve capítulos, en español e inglés.
 
-El SVG del Saturn V es una ilustración original con proporciones aproximadas. Referencia: [What Was the Saturn V? (NASA)](https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/).
+![Portada de Apollo 11 con el disco lunar iluminado sobre el campo estelar](docs/images/cover-es.webp)
 
-## Desarrollo local
+## Explorar la misión
 
-Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas y `npm run dev` para iniciar el servidor. Abre la URL indicada en la terminal: `/` muestra español y `/en/` muestra inglés.
+- **Saturn V:** selecciona una etapa del cohete para ver cómo contribuyó al vuelo.
+- **Rumbo a la Luna:** sigue la trayectoria y localiza la corrección de rumbo que duró solo 3,13 segundos. El reloj MET de la cabecera indica el tiempo transcurrido desde el despegue hasta cada hito.
+- **Alunizaje:** salta a las llamadas de altitud en el vídeo del descenso y escucha la confirmación del aterrizaje.
+- **En la superficie:** amplía las fotos con los dedos o el teclado. En el visor de Aldrin puedes distinguir a Armstrong tomando la foto.
 
-`npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
+![Vistas móviles de Neil Armstrong, el acceso al simulador y el vídeo del primer paso](docs/images/mobile-es.webp)
 
-- [Dirección visual](DESIGN.md)
-- [Plan de desarrollo](ROADMAP.md)
-- [Guía de colaboración](AGENTS.md)
+## EAGLE · Simulador de alunizaje
 
-## Fuentes y licencia
+Tras escuchar el descenso real, puedes tomar los mandos a **38 metros de la superficie** o seguir directamente a la caminata lunar. Elige Cadete, Astronauta o Comandante. Cada nivel cambia la deriva inicial, el combustible disponible y el margen de aterrizaje.
 
-Regreso: [resumen de misión SP-4029](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm) y [recuperación en el Pacífico](https://www.nasa.gov/history/50-years-ago-hornet-3-the-recovery-of-apollo-11/). Duraciones redondeadas al segundo. Imágenes del Apollo Lunar Surface Journal: [AS11-44-6642](https://apollojournals.org/alsj/a11/AS11-44-6642HR.jpg) (Michael Collins/NASA) y [KSC-69PC-467](https://apollojournals.org/alsj/a11/ap11-KSC-69PC-467HR.jpg) (NASA), dominio público en EE. UU., redimensionadas y convertidas a WebP.
+![Eagle sobre el terreno lunar, con la Tierra al fondo y el selector de dificultad](docs/images/eagle-es.webp)
 
-Caminata lunar: [primeros pasos de Armstrong](https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv), NASA, dominio público en EE. UU. Fragmento de 00:35 a 00:58, convertido a MP4, con fotograma y subtítulos bilingües. [Referencia temporal](https://commons.wikimedia.org/wiki/TimedText:Apollo_11_Landing_-_first_steps_on_the_moon.ogv.en.srt). El artículo inglés entre corchetes indica que no se distingue claramente en la grabación.
+Usa **↑** para encender el motor y **← →** para inclinar el módulo, o toca los controles en pantalla. Aterriza entre las marcas naranjas con un máximo de **2 m/s en vertical, 1 m/s en horizontal y 8° de inclinación**. El navegador guarda tu mejor puntuación por nivel, hasta 1000 puntos.
 
-Galería: [Apollo Lunar Surface Journal, rollo 40](https://apollojournals.org/alsj/a11/images11.html). Fotografías NASA AS11-40-5878, 5903, 5940, 5949, 5951 y 5952, dominio público en EE. UU. Copias redimensionadas y convertidas a WebP para la galería y el visor.
+El juego requiere WebGL 2. Puedes recorrer el documental sin él: la portada conserva una fotografía lunar de respaldo.
 
-Alunizaje: [AP11 FINAL APPROACH](https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv), NASA, dominio público en EE. UU. Fragmento desde 03:31, convertido a MP4 y acompañado de un fotograma. Lecturas y diálogos: [Apollo Lunar Surface Journal](https://apollojournals.org/alsj/a11/a11.landing.html). Referencia temporal para los subtítulos: [TimedText de Wikimedia Commons](https://commons.wikimedia.org/wiki/TimedText:AP11_FINAL_APPROACH.ogv.en.srt). Las velocidades son las últimas comunicadas en cada marca, sin interpolación.
+## Ejecutar en local
 
-Viaje: [cronología de Apollo 11](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) y [fase translunar](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11f_Translunar_Phase.htm), NASA. Tiempos redondeados al segundo. La posición de la nave representa el avance por el relato, sin escala orbital.
+Con Node.js 24.21 y npm 11:
 
-Tierra: [The Blue Marble](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg), tripulación del Apollo 17, NASA, 1972, dominio público en EE. UU. Imagen ilustrativa recortada, sombreada y convertida a WebP.
+```sh
+git clone https://github.com/icloud2004/apollo-11.git
+cd apollo-11
+npm ci
+npm run dev
+```
 
-Lanzamiento: [Jack King's Apollo 11 Launch Commentary](https://commons.wikimedia.org/wiki/File:Jack_King%27s_Apollo_11_Launch_Commentary_o4OBKOlgmfo.webm), NASA, dominio público en EE. UU. Conversión a MP4, fotograma de portada y subtítulos en inglés y español. El reloj sigue la locución del vídeo (cero aproximado a los 15,3 segundos), sin datos de telemetría.
+Abre [Español](http://localhost:4321/) o [English](http://localhost:4321/en/). Si el puerto está ocupado, utiliza la dirección que muestra Astro.
 
-Punto de partida: [NASA — Apollo 11](https://www.nasa.gov/mission/apollo-11/) y [Apollo Lunar Surface Journal](https://www.nasa.gov/history/alsj/).
+Acceso directo al simulador: [español](http://localhost:4321/eagle/) · [inglés](http://localhost:4321/en/eagle/).
 
-El código se distribuye bajo [licencia MIT](LICENSE). Las fotografías, grabaciones y demás recursos de terceros conservan sus propias condiciones de uso.
+## Arquitectura y decisiones de ingeniería
 
-`src/moon.webp`: [FullMoon2010](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), Gregory H. Revera, 2010. Recorte, conversión a WebP y tratamiento de luz mediante CSS. La imagen adaptada se distribuye bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Es una ilustración fotográfica posterior a la misión.
-Retratos oficiales de la NASA (dominio público en EE. UU., recortados y convertidos a WebP): [Armstrong](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg), [Aldrin](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin.jpg) y [Collins](https://commons.wikimedia.org/wiki/File:Michael_Collins_(S69-31742).jpg).
+[Astro](src/pages) genera cuatro páginas estáticas: el documental y el simulador en cada idioma. Los [componentes](src/components) presentan el contenido, los [datos de misión](src/data/mission.ts) fijan los hitos históricos y los [módulos del navegador](src/scripts) coordinan vídeo, sonido y navegación.
+
+| Problema | Solución |
+| --- | --- |
+| Mantener dos versiones de la historia | [TypeScript](src/i18n/en.ts) comprueba que las claves de traducción del documental coincidan. |
+| Mostrar el relieve sin bloquear la portada | La [Luna 3D](src/animations/lunarScene.ts) combina brillo y pendientes en una textura. El navegador elige entre tres resoluciones y detiene el renderizado fuera de pantalla. |
+| Separar los controles de la cámara | [El vuelo](src/simulator/game.ts) se calcula en dos dimensiones con gravedad de 1,62 m/s². [La cámara y los efectos](src/simulator/flight.ts) se animan en Three.js sin alterar las colisiones. |
+| Distinguir el tiempo histórico del tiempo de reproducción | [Los datos de misión](src/data/mission.ts) separan las horas desde el despegue de los segundos dentro de cada fragmento de vídeo. |
+| Mantener el recorrido accesible | [GSAP](src/animations/mission.ts) adapta las animaciones a las preferencias de movimiento. El [reproductor](src/components/MissionVideo.astro) conserva los controles nativos cuando JavaScript está desactivado. |
+| Limitar la carga inicial | La portada usa AVIF con tamaños adaptativos. Las fotos posteriores se cargan bajo demanda y los vídeos usan `preload="none"`. |
+
+## Pruebas y rendimiento
+
+[GitHub Actions](.github/workflows/ci.yml) verifica el formato, ESLint, los tipos, la compilación y las [pruebas de Playwright](tests). La ejecución local de referencia cubrió Edge, móvil simulado, Firefox y WebKit: **176 pruebas superadas y 8 omitidas** por depender del navegador o de los controles táctiles.
+
+```sh
+npm run lint
+npm run format:check
+npm run build
+npx playwright install firefox webkit
+npx playwright test --workers=2
+```
+
+Los perfiles de escritorio y móvil usan Microsoft Edge instalado. Para usar Chrome, define `PW_CHANNEL=chrome`. [Guía de pruebas](docs/guia.md#pruebas-de-extremo-a-extremo).
+
+| Lighthouse | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Móvil | 93 | 100 | 100 | 100 | 2,5 s |
+| Escritorio | 100 | 100 | 100 | 100 | 0,6 s |
+
+Medianas de tres pasadas locales por perfil con Lighthouse 13.9.1 en Edge y SwiftShader, [versión 150221c](https://github.com/icloud2004/apollo-11/commit/150221c), ruta `/`. El LCP mide cuánto tarda en aparecer el elemento de contenido más grande de la vista inicial.
+
+## Créditos
+
+Desarrollo: [EmilioCDZ](https://github.com/icloud2004). Relieve lunar: [NASA/GSFC, LROC y LOLA](https://svs.gsfc.nasa.gov/4720/). [Grabaciones de la NASA](https://www.nasa.gov/historical-sounds/): la voz de Armstrong procede del Apollo 11; el motor y el contacto usan fragmentos del transbordador como efectos ilustrativos. Música: [Matio888](https://freesound.org/people/Matio888/sounds/797831/), recodificada a 160 kb/s, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Proyecto educativo independiente. Código bajo [MIT](LICENSE). Fotografías de misión: NASA. Luna de portada: [FullMoon2010, Gregory H. Revera](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), recortada, convertida y sombreada, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Archivo, adaptaciones y licencias de terceros](docs/guia.md#fuentes-y-licencia).
