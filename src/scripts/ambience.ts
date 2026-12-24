@@ -1,7 +1,10 @@
+import { setupMeter } from './meter';
+
 export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElement[]) {
   const audio = new Audio();
   audio.loop = true;
   audio.preload = 'none';
+  if (audio instanceof HTMLAudioElement) setupMeter(audio, toggle);
   let enabled = false;
   let fade = 0;
   let request = 0;

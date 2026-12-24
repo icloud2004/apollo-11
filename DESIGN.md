@@ -8,6 +8,8 @@ Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, aj
 
 ## Estilo e interacción
 
+La fotografía de la portada conserva el encuadre. El borde iluminado, la deriva y el paralaje son efectos ilustrativos. La pausa del cielo detiene también el movimiento ambiental de la Luna. Las cinco barras responden a la pista con Web Audio. Sin analizador, una animación indica la reproducción. En pausa o con movimiento reducido permanecen estáticas.
+
 Los retratos, las miniaturas y las fotografías del regreso se funden con el fondo mediante máscaras CSS. Los ajustes de contraste y saturación son solo de presentación. El visor muestra las imágenes sin estos efectos.
 
 Los vídeos muestran los controles bajo la imagen para dejar libres los subtítulos. El tiempo indica la posición en el fragmento. El selector ofrece ES, EN y — (sin subtítulos). Se puede volver a los controles nativos, que también funcionan sin JavaScript.

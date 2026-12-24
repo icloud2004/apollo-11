@@ -16,6 +16,7 @@ const scenes: Record<string, [number, number]> = {
 
 export function createSky() {
   const sky = document.querySelector<HTMLElement>('#space')!;
+  const moon = document.querySelector<HTMLElement>('.moon')!;
   const canvas = sky.querySelector('canvas')!;
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -69,6 +70,10 @@ export function createSky() {
       layer.x += (targetX - layer.x) * ease;
       layer.y += (targetY - layer.y) * ease;
       moving ||= Math.abs(layer.x - targetX) + Math.abs(layer.y - targetY) > 0.0005;
+    }
+    if (chapter === 'apollo' && !still() && (moving || proximity > 0.002)) {
+      moon.style.transform = `translate(${layers[2].x * 7}px, ${layers[2].y * 5}px) translateY(var(--moon-offset, -50%))`;
+      moon.style.setProperty('--rim-light', String(0.72 + layers[2].x * 0.24));
     }
     ctx.clearRect(0, 0, width, height);
     ctx.globalAlpha = chapter === 'journey' ? 0.95 : 0.68;
@@ -211,6 +216,8 @@ export function createSky() {
     toggle.toggleAttribute('data-paused', paused);
     toggle.textContent = (paused ? toggle.dataset.resume : toggle.dataset.pause)!;
     sky.toggleAttribute('data-static', still());
+    moon.style.removeProperty('transform');
+    moon.style.removeProperty('--rim-light');
     hovering = false;
     time = proximity = targetX = targetY = 0;
     for (const layer of layers) layer.x = layer.y = 0;

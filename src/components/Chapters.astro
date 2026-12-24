@@ -55,7 +55,9 @@ const number = (n: number) => String(n).padStart(2, '0');
         stroke-width="2"
         aria-hidden="true"
       >
-        <path d="M4 9v6M8 5v14M12 8v8M16 3v18M20 9v6" />
+        {[6, 14, 8, 18, 6].map((height, i) => (
+          <path data-height={height} d={`M${4 + i * 4} ${12 - height / 2}v${height}`} />
+        ))}
       </svg>
     </button>
     <nav aria-label={t.page.language}>
@@ -299,6 +301,15 @@ const number = (n: number) => String(n).padStart(2, '0');
   }
   #ambience[aria-pressed='true']:not([hidden]) {
     color: var(--signal);
+  }
+  #ambience path {
+    transform-origin: center;
+    transition: transform 110ms linear;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ambience path {
+      transition: none;
+    }
   }
   #chapter-bar #ambience:not([hidden]) + nav {
     margin-left: 0;

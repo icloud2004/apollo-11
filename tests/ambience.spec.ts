@@ -65,7 +65,13 @@ for (const lang of ['es', 'en']) {
     });
     await expect(toggle).toBeVisible();
     await expect(audio).not.toHaveAttribute('src');
+    const bars = toggle.locator('path');
+    await expect(bars).toHaveCount(5);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await toggle.click();
+    await expect(bars.first()).toHaveCSS('transform', /matrix/);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(bars.first()).toHaveCSS('transform', 'none');
     const track = '/audio/ambient.mp3';
     await expect(audio).toHaveJSProperty('loop', true);
     for (const section of ['#apollo', '#crew-title', '#moonwalk', '#credits', '#launch']) {
@@ -77,13 +83,17 @@ for (const lang of ['es', 'en']) {
         .toBeGreaterThan(before);
     }
     const video = page.locator('#launch video');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(bars.first()).toHaveCSS('transform', /matrix/);
     await video.evaluate(async (el: HTMLVideoElement) => {
       el.muted = true;
       await el.play();
     });
     await expect(audio).toHaveJSProperty('paused', true);
+    await expect(bars.first()).toHaveCSS('transform', 'none');
     await video.evaluate((el: HTMLVideoElement) => el.pause());
     await expect(audio).toHaveJSProperty('paused', false);
+    await expect(bars.first()).toHaveCSS('transform', /matrix/);
     await toggle.click();
     await expect(audio).toHaveJSProperty('paused', true);
   });
