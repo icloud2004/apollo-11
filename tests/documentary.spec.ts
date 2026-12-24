@@ -263,6 +263,7 @@ for (const lang of ['es', 'en']) {
       for (const video of await videos.all()) {
         await expect(video).toHaveJSProperty('muted', true);
         await expect(video.locator('track[default]')).toHaveAttribute('srclang', lang);
+        await video.scrollIntoViewIfNeeded();
         await video.evaluate((v: HTMLVideoElement) => v.play());
         await expect
           .poll(() =>
@@ -273,13 +274,25 @@ for (const lang of ['es', 'en']) {
           )
           .toBeGreaterThan(0);
       }
+      await page.locator('#landing .jumps button').last().scrollIntoViewIfNeeded();
+      // Registrar el estado al iniciar el fragmento, antes de que pueda terminar en CI.
+      await videos.nth(1).evaluate((video: HTMLVideoElement) => {
+        video.addEventListener(
+          'playing',
+          () => {
+            video.dataset.playback = JSON.stringify({
+              paused: Array.from(document.querySelectorAll('video'), (v) => v.paused),
+              time: video.currentTime,
+            });
+          },
+          { once: true },
+        );
+      });
       await page.locator('#landing .jumps button').last().press('Enter');
-      await expect
-        .poll(() => videos.evaluateAll((items: HTMLVideoElement[]) => items.map((v) => v.paused)))
-        .toEqual([true, false, true]);
-      await expect
-        .poll(() => videos.nth(1).evaluate((v: HTMLVideoElement) => v.currentTime))
-        .toBeGreaterThanOrEqual(40);
+      await expect(videos.nth(1)).toHaveAttribute('data-playback', /paused/, { timeout: 15000 });
+      const playback = JSON.parse((await videos.nth(1).getAttribute('data-playback'))!);
+      expect(playback.paused).toEqual([true, false, true]);
+      expect(playback.time).toBeGreaterThanOrEqual(40);
     });
 
     test('cielo interactivo, movimiento reducido y noche lunar', async ({ page }) => {

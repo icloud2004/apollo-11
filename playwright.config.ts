@@ -5,6 +5,7 @@ const channel = process.env.PW_CHANNEL || 'msedge';
 
 export default defineConfig({
   testDir: './tests',
+  timeout: process.env.CI ? 60000 : 30000,
   workers: 1,
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4399',

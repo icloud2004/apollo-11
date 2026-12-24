@@ -9,5 +9,5 @@ export default defineConfig({
   site,
   // La política de seguridad solo permite ejecutar scripts servidos desde el propio sitio.
   vite: { build: { assetsInlineLimit: 0 } },
-  integrations: site ? [sitemap()] : [],
+  integrations: site ? [sitemap({ filter: (url) => !url.endsWith('/eagle/') })] : [],
 });

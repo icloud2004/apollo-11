@@ -1,5 +1,7 @@
 # Apollo 11
 
+[Watch the documentary](https://apollo-11-phi.vercel.app/en/) · [Fly Eagle](https://apollo-11-phi.vercel.app/en/eagle/)
+
 [![CI](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ![Astro 7](https://img.shields.io/badge/Astro-7-25292e) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6) ![Three.js r188](https://img.shields.io/badge/Three.js-r188-25292e)
 
 [Español](README.md) · **English** · [Technical guide in Spanish](docs/guia.md) · [Sources and licenses](docs/guia.md#fuentes-y-licencia)
