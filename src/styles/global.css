@@ -151,17 +151,11 @@ body {
   position: absolute;
   z-index: -1;
   width: min(78vw, 122svh);
-  height: auto;
+  aspect-ratio: 1;
   left: 53%;
   top: 52%;
   transform: translateY(-50%);
   pointer-events: none;
-}
-/* La sombra sigue al disco durante el zoom y oculta las estrellas solo bajo la Luna. */
-.moon picture {
-  display: block;
-  clip-path: circle(50%);
-  background: linear-gradient(155deg, #020408 18%, #060e19 76%, #03070c);
 }
 .moon canvas {
   position: absolute;
@@ -172,7 +166,7 @@ body {
   opacity: 0;
   transition: opacity 900ms ease;
 }
-#space:not([data-static]) ~ main .moon[data-rendered] canvas {
+.moon[data-rendered] canvas {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -190,15 +184,7 @@ body {
     pointer-events: none;
   }
 }
-.moon img {
-  display: block;
-  width: 100%;
-  height: auto;
-  clip-path: circle(50%);
-  filter: grayscale(1) contrast(1.15) brightness(1.31);
-  mask-image: radial-gradient(ellipse 65% 75% at 0% 37%, black 19%, #0009 49%, transparent 88%);
-}
-.moon::before {
+.moon[data-rendered]::before {
   content: '';
   position: absolute;
   inset: -8%;
@@ -551,16 +537,19 @@ footer a span {
     top: 12%;
     transform: none;
   }
-  .moon picture {
+  .moon[data-rendered]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: circle(49.9%);
+    background: linear-gradient(#020408 18%, #060e19 76%, #03070c);
     mask-image: linear-gradient(black 58%, transparent 90%);
-  }
-  .moon img {
-    mask-image: linear-gradient(black 5%, #0009 30%, #0002 49%, transparent 62%);
   }
   .moon canvas {
     mask-image: linear-gradient(black 31%, #000c 41%, #0002 54%, transparent 62%);
   }
-  .moon::before {
+  .moon[data-rendered]::before {
     mask-image: radial-gradient(ellipse 50% 32% at 35% 9%, black, transparent);
   }
   .intro {

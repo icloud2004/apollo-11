@@ -1,18 +1,29 @@
 import { expect, test } from '@playwright/test';
 
-test('la portada fotográfica no descarga la textura 3D', async ({ page }) => {
-  const requests: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().includes('/lunar/')) requests.push(request.url());
+test('la portada mantiene la Luna 3D con movimiento reducido y ahorro de datos', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', { value: { saveData: true } });
   });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const surfaces: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/lunar/surface-')) surfaces.push(new URL(request.url()).pathname);
+  });
   await page.goto('/?moon=photo');
-  await page.locator('.moon img').evaluate((image: HTMLImageElement) => image.decode());
-  await expect(page.locator('.moon canvas')).toHaveCount(0);
-  expect(requests).toEqual([]);
+  await expect(page.locator('.moon img, .moon picture')).toHaveCount(0);
+  test.skip(
+    !(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))),
+    'Sin WebGL 2',
+  );
+  const canvas = page.locator('.moon[data-rendered] canvas');
+  await expect(canvas).toHaveCSS('opacity', '1', { timeout: 15000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('#space')).not.toHaveAttribute('data-static', '');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(canvas).toHaveCSS('opacity', '1');
+  expect(surfaces).toEqual(['/lunar/surface-1728.webp']);
 });
 
-test('la Luna conserva la fotografía sin WebGL y con movimiento reducido', async ({ page }) => {
+test('sin WebGL la portada mantiene el acceso al documental sin foto', async ({ page }) => {
   await page.addInitScript(() => {
     const prototype = HTMLCanvasElement.prototype;
     prototype.getContext = new Proxy(prototype.getContext, {
@@ -25,11 +36,10 @@ test('la Luna conserva la fotografía sin WebGL y con movimiento reducido', asyn
       },
     });
   });
-  await page.goto('/en/?moon=3d');
-  await expect(page.locator('#space')).toHaveAttribute('data-static', '');
-  await expect(page.locator('body')).not.toHaveAttribute('data-webgl');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/en/');
   await expect(page.locator('body')).toHaveAttribute('data-webgl', 'unavailable');
-  await expect(page.locator('.moon img')).toBeVisible();
-  await expect(page.locator('.moon canvas')).toHaveCount(0);
+  await expect(page.locator('.moon img, .moon canvas')).toHaveCount(0);
+  await expect(page.locator('.cover h1')).toBeVisible();
+  await page.locator('.cover .explore').click();
+  await expect(page).toHaveURL(/#mission$/);
 });

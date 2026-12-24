@@ -15,7 +15,17 @@ export async function createLunarScene(
   context: WebGL2RenderingContext,
 ) {
   const maxTexture = context.getParameter(context.MAX_TEXTURE_SIZE);
-  const compact = moon.clientWidth < 760 || navigator.hardwareConcurrency <= 4 || maxTexture < 2304;
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  const compact =
+    connection?.saveData ||
+    connection?.effectiveType?.includes('2g') ||
+    moon.clientWidth < 760 ||
+    navigator.hardwareConcurrency <= 4 ||
+    maxTexture < 2304;
   const pixelRatio = Math.min(2, devicePixelRatio);
   const size = compact ? 1728 : moon.clientWidth * pixelRatio <= 1200 || maxTexture < 3456 ? 2304 : 3456;
   const map = await new TextureLoader().loadAsync(`/lunar/surface-${size}.webp`);
@@ -62,6 +72,7 @@ export async function createLunarScene(
   moon.append(canvas);
   const portrait = matchMedia('(max-aspect-ratio: 1/1), (max-width: 700px)');
   let active = false,
+    rotating = false,
     lost = false,
     frame = 0,
     timer = 0,
@@ -77,15 +88,16 @@ export async function createLunarScene(
   function draw(now: number) {
     if (!active || lost) return;
     // No despertar en cada refresco de pantallas de 90/120 Hz para un giro de 90 s.
-    timer = window.setTimeout(
-      () => {
-        frame = requestAnimationFrame(draw);
-      },
-      compact ? 55 : 40,
-    );
+    if (rotating)
+      timer = window.setTimeout(
+        () => {
+          frame = requestAnimationFrame(draw);
+        },
+        compact ? 55 : 40,
+      );
     const delta = Math.min(100, now - last);
     last = now;
-    elapsed += delta / 1000;
+    if (rotating) elapsed += delta / 1000;
     // Centrar el giro para mantener el limbo dentro del mapa de ±108°.
     const turn = (Math.PI / 12) * Math.sin((2 * Math.PI * elapsed) / 90);
     globe.rotation.set(0.035, turn, -0.09);
@@ -96,22 +108,25 @@ export async function createLunarScene(
     if (!context.isContextLost() && !moon.hasAttribute('data-rendered'))
       moon.setAttribute('data-rendered', '');
   }
-  function setActive(value: boolean) {
-    if (active === value) return;
-    active = value;
+  function refresh() {
     clearTimeout(timer);
     cancelAnimationFrame(frame);
-    if (active) {
+    if (active && !lost) {
       resize();
       frame = requestAnimationFrame(draw);
-    } else if (document.querySelector('#space[data-static]')) {
-      moon.removeAttribute('data-rendered');
     }
   }
-  new ResizeObserver(() => {
-    if (active) resize();
-  }).observe(moon);
-  canvas.addEventListener('webglcontextlost', () => {
+  function setActive(value: boolean, motion: boolean) {
+    if (active === value && rotating === motion) return;
+    active = value;
+    rotating = motion;
+    last = performance.now();
+    refresh();
+  }
+  new ResizeObserver(refresh).observe(moon);
+  portrait.addEventListener('change', refresh);
+  canvas.addEventListener('webglcontextlost', (event) => {
+    event.preventDefault();
     lost = true;
     clearTimeout(timer);
     cancelAnimationFrame(frame);
@@ -119,7 +134,7 @@ export async function createLunarScene(
   });
   canvas.addEventListener('webglcontextrestored', () => {
     lost = false;
-    if (active) frame = requestAnimationFrame(draw);
+    refresh();
   });
   return { setActive };
 }
