@@ -14,11 +14,10 @@ export async function createLunarScene(
   canvas: HTMLCanvasElement,
   context: WebGL2RenderingContext,
 ) {
-  const compact =
-    moon.clientWidth < 760 ||
-    navigator.hardwareConcurrency <= 4 ||
-    context.getParameter(context.MAX_TEXTURE_SIZE) < 3456;
-  const size = compact ? 1728 : 3456;
+  const maxTexture = context.getParameter(context.MAX_TEXTURE_SIZE);
+  const compact = moon.clientWidth < 760 || navigator.hardwareConcurrency <= 4 || maxTexture < 2304;
+  const pixelRatio = Math.min(2, devicePixelRatio);
+  const size = compact ? 1728 : moon.clientWidth * pixelRatio <= 1200 || maxTexture < 3456 ? 2304 : 3456;
   const map = await new TextureLoader().loadAsync(`/lunar/surface-${size}.webp`);
   const renderer = new WebGLRenderer({ canvas, context, alpha: true });
   const scene = new Scene();
@@ -65,20 +64,26 @@ export async function createLunarScene(
   let active = false,
     lost = false,
     frame = 0,
+    timer = 0,
     last = 0,
     elapsed = 0;
   function resize() {
     const side = Math.min(
-      compact ? 800 : 1536,
+      size === 1728 ? 800 : size === 2304 ? 1200 : 1536,
       Math.round(moon.clientWidth * Math.min(2, devicePixelRatio)),
     );
     if (canvas.width !== side) renderer.setSize(side, side, false);
   }
   function draw(now: number) {
     if (!active || lost) return;
-    frame = requestAnimationFrame(draw);
+    // No despertar en cada refresco de pantallas de 90/120 Hz para un giro de 90 s.
+    timer = window.setTimeout(
+      () => {
+        frame = requestAnimationFrame(draw);
+      },
+      compact ? 55 : 40,
+    );
     const delta = Math.min(100, now - last);
-    if (delta < 1000 / (compact ? 16 : 24)) return;
     last = now;
     elapsed += delta / 1000;
     // Centrar el giro para mantener el limbo dentro del mapa de ±108°.
@@ -94,6 +99,7 @@ export async function createLunarScene(
   function setActive(value: boolean) {
     if (active === value) return;
     active = value;
+    clearTimeout(timer);
     cancelAnimationFrame(frame);
     if (active) {
       resize();
@@ -107,6 +113,7 @@ export async function createLunarScene(
   }).observe(moon);
   canvas.addEventListener('webglcontextlost', () => {
     lost = true;
+    clearTimeout(timer);
     cancelAnimationFrame(frame);
     moon.removeAttribute('data-rendered');
   });

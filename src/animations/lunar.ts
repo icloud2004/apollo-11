@@ -53,5 +53,11 @@ function observe() {
   new MutationObserver(update).observe(sky, { attributes: true, attributeFilter: ['data-static'] });
   document.addEventListener('visibilitychange', update);
 }
-if (document.readyState === 'complete') observe();
-else window.addEventListener('load', observe, { once: true });
+function start() {
+  // Dejar que termine la entrada de la fotografía antes de preparar WebGL.
+  if (choice === 'photo') return;
+  if (choice === '3d' || location.hash || window.scrollY > 0) observe();
+  else window.setTimeout(observe, 1250);
+}
+if (document.readyState === 'complete') start();
+else window.addEventListener('load', start, { once: true });
