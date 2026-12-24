@@ -20,6 +20,8 @@ En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y b
 
 ### Simulador de descenso
 
+El documental y EAGLE comparten la preferencia `apollo-ambience`. Si está activa, el menú inicia la pista al entrar. Al comenzar el vuelo, la música cede el paso a los efectos. La transición orbital atenúa el sonido de la página de origen. Si el navegador impide la reproducción automática, iniciar el descenso vuelve a solicitar permiso para reproducir los efectos.
+
 `EagleInvite.astro` ofrece dos rutas después del alunizaje: pilotar el Eagle o pasar a `#moonwalk`. La vista previa es una captura del simulador en WebP (39 644 bytes). El juego se carga en la misma pestaña solo al elegirlo. Al salir se pausa la ambientación del documental. La flecha «Apollo 11» vuelve por el historial si se reconoce la página de origen; `#simulator` sirve de alternativa. Al volver se recuperan el foco y la posición del enlace. El navegador puede exigir otra interacción para reanudar el sonido.
 
 Sonido opcional: [NASA, Historical Sounds](https://www.nasa.gov/historical-sounds/), uso educativo según las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/). `landed.mp3` conserva el original `569462main_eagle_has_landed` (Apollo 11). `open` y `close` son recortes de `578629main_hawquindar` (0,09 y 2,31 s). El motor y el contacto son ilustrativos: fragmentos filtrados o atenuados del lanzamiento STS-131 (`590189main_ringtone_131_launchNats`) y del tren de aterrizaje del transbordador (`590327main_ringtone_landingGearDrop`). El menú reutiliza la pista de Matio888 acreditada en esta guía.

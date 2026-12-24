@@ -1,4 +1,5 @@
 import { setupMeter } from '../scripts/meter';
+import { saveSound, soundEnabled } from '../scripts/soundPreference';
 
 export function cockpit() {
   let mix: GainNode | undefined;
@@ -19,13 +20,11 @@ export function cockpit() {
   let engineVolume = 0;
   ambient.loop = true;
   ambient.volume = 0.12;
-  try {
-    enabled = localStorage.getItem('eagle-sound') === 'on';
-  } catch {
-    /* Opcional */
-  }
+  enabled = soundEnabled();
+  let blocked = false;
+  let request = 0;
   function paint() {
-    button.setAttribute('aria-pressed', String(enabled));
+    button.setAttribute('aria-pressed', String(enabled && !blocked));
     button.title = document.documentElement.lang === 'en' ? 'Sound' : 'Sonido';
   }
   function play(name: Clip, volume: number, rate = 1) {
@@ -49,6 +48,7 @@ export function cockpit() {
     return gain;
   }
   function stop() {
+    request++;
     clearTimeout(timer);
     for (const source of active) source.stop();
     active.clear();
@@ -82,23 +82,32 @@ export function cockpit() {
           .catch(() => {});
       }
     }
-    await ctx.resume().catch(() => {});
-    if (enabled && !document.hidden && document.body.dataset.phase === 'ready') {
-      if (!ambient.src) ambient.src = '/audio/ambient.mp3';
-      void ambient.play().catch(() => {});
+    const token = ++request;
+    const menu = document.body.dataset.phase === 'ready';
+    const gain = mix!.gain;
+    gain.cancelScheduledValues(ctx.currentTime);
+    gain.setValueAtTime(menu ? 0 : 1, ctx.currentTime);
+    if (menu) gain.linearRampToValueAtTime(1, ctx.currentTime + 0.65);
+    if (menu && !ambient.src) ambient.src = '/audio/ambient.mp3';
+    try {
+      await Promise.all([ctx.resume(), menu ? ambient.play() : undefined]);
+      if (token !== request) return;
+      blocked = false;
+    } catch {
+      if (token !== request) return;
+      blocked = true;
+      stop();
     }
+    paint();
   }
   button.disabled = !window.AudioContext;
   if (button.disabled) enabled = false;
   paint();
   button.onclick = () => {
-    enabled = !enabled;
+    enabled = blocked || !enabled;
+    blocked = false;
     paint();
-    try {
-      localStorage.setItem('eagle-sound', enabled ? 'on' : 'off');
-    } catch {
-      /* Opcional */
-    }
+    saveSound(enabled);
     if (enabled) void unlock();
     else stop();
   };
@@ -106,13 +115,27 @@ export function cockpit() {
     if (document.hidden) {
       stop();
       void ctx?.suspend();
-    } else if (ctx) void unlock();
+    } else void unlock();
+  });
+  window.addEventListener('orbit-exit', () => {
+    if (!ctx || !mix) return;
+    mix.gain.cancelScheduledValues(ctx.currentTime);
+    mix.gain.setValueAtTime(mix.gain.value, ctx.currentTime);
+    mix.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
   });
   window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted || button.disabled) return;
+    enabled = soundEnabled(enabled);
+    blocked = false;
+    paint();
+    if (enabled) void unlock();
+    else stop();
+  });
   return {
     reset(start: boolean) {
       stop();
-      if (start || ctx) void unlock();
+      if (enabled) void unlock();
       nextTone = performance.now() + 950;
       if (start) timer = window.setTimeout(() => play('open', 0.14), 350);
     },

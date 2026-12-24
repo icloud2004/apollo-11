@@ -24,10 +24,10 @@ for (const path of ['/', '/en/']) {
   });
 }
 
-test('el vuelo respeta el sonido guardado sin descargar la música del menú', async ({ page }) => {
+test('el vuelo respeta el sonido compartido y permite silenciarlo', async ({ page }) => {
   const audio = new Set<string>();
   page.on('request', (request) => audio.add(new URL(request.url()).pathname));
-  await page.addInitScript(() => localStorage.setItem('eagle-sound', 'on'));
+  await page.addInitScript(() => localStorage.setItem('apollo-ambience', 'true'));
   await page.goto('/eagle/');
   test.skip((await page.locator('body').getAttribute('data-phase')) === 'error', 'Sin WebGL');
   const sound = page.getByRole('button', { name: 'Sonido' });
@@ -40,13 +40,12 @@ test('el vuelo respeta el sonido guardado sin descargar la música del menú', a
     expect([...audio].some((path) => path.startsWith('/audio/'))).toBe(false);
     return;
   }
-  await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#start').click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => audio.has('/audio/thrust.mp3')).toBe(true);
   await sound.click();
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
-  expect(await page.evaluate(() => localStorage.getItem('eagle-sound'))).toBe('off');
-  expect(audio.has('/audio/ambient.mp3')).toBe(false);
+  expect(await page.evaluate(() => localStorage.getItem('apollo-ambience'))).toBe('false');
 });
 
 test('el simulador explica cómo continuar sin WebGL', async ({ page }) => {

@@ -1,4 +1,5 @@
 import { setupMeter } from './meter';
+import { saveSound, soundEnabled } from './soundPreference';
 
 export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElement[]) {
   const audio = new Audio();
@@ -12,11 +13,7 @@ export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElemen
   function setEnabled(value: boolean) {
     enabled = value;
     toggle.setAttribute('aria-pressed', String(value));
-    try {
-      localStorage.setItem('apollo-ambience', String(value));
-    } catch {
-      // La preferencia aún funciona durante esta visita.
-    }
+    saveSound(value);
     sync();
   }
 
@@ -72,12 +69,24 @@ export function setupAmbience(toggle: HTMLButtonElement, videos: HTMLVideoElemen
     stop();
     for (const video of videos) video.pause();
   });
-  window.addEventListener('pageshow', sync);
-  try {
-    enabled = localStorage.getItem('apollo-ambience') === 'true';
-  } catch {
-    // El sonido permanece apagado por defecto.
+  window.addEventListener('orbit-exit', () => {
+    if (audio.paused) return;
+    cancelAnimationFrame(fade);
+    const start = performance.now();
+    const initial = audio.volume;
+    function out(now: number) {
+      audio.volume = initial * Math.max(0, 1 - Math.max(0, now - start) / 500);
+      if (audio.volume > 0) fade = requestAnimationFrame(out);
+    }
+    fade = requestAnimationFrame(out);
+  });
+  function restore() {
+    enabled = soundEnabled(enabled);
+    toggle.setAttribute('aria-pressed', String(enabled));
+    sync();
   }
-  toggle.setAttribute('aria-pressed', String(enabled));
-  sync();
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restore();
+  });
+  restore();
 }

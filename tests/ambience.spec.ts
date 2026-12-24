@@ -1,5 +1,33 @@
 import { expect, test } from '@playwright/test';
 
+test('Eagle reproduce el ambiente del documental y devuelve el silencio elegido', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Comprobación de reproducción automática en Edge');
+  await page.addInitScript(() => {
+    window.Audio = class extends Audio {
+      constructor() {
+        super();
+        this.hidden = true;
+        document.body.append(this);
+      }
+    };
+  });
+  await page.goto('/#simulator');
+  await page.locator('#ambience').click();
+  await page.locator('#pilot').click();
+  await page.waitForURL('**/eagle/#documentary');
+  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
+  await expect
+    .poll(() => page.locator('audio').evaluate((el: HTMLAudioElement) => el.currentTime))
+    .toBeGreaterThan(0.1);
+  await page.locator('#sound').click();
+  await page.locator('#back').click();
+  await expect(page.locator('#ambience')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('audio')).toHaveJSProperty('paused', true);
+});
+
 test('cualquier vídeo interrumpe el ambiente aunque esté silenciado', async ({ page }) => {
   // Simular las pistas sin descargar ni reproducir sonido durante las pruebas.
   await page.addInitScript(() => {
