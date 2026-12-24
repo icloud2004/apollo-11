@@ -20,9 +20,17 @@ En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y b
 
 ### Ambientación opcional
 
+Fuente: [NASA, Sounds from Beyond](https://www.nasa.gov/sounds-from-beyond/), uso educativo según las [directrices de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/). Son adaptaciones ambientales de otras misiones, independientes del audio histórico del Apollo 11.
+
+- `space.mp3`: [emisiones de radio de Ganímedes captadas por Juno](https://www.nasa.gov/wp-content/uploads/2024/05/e2-wave-ganymede-flyby-compressed.wav), NASA/JPL-Caltech/SwRI/University of Iowa, a media velocidad.
+- `human.mp3`: [viento de Marte con ruido del vehículo filtrado](https://www.nasa.gov/wp-content/uploads/2024/05/sounds-from-mars-filters-out-rover-self-noise.wav), NASA/JPL-Caltech, al 75 % de velocidad.
+- `flight.mp3`: [viento de Marte con ruido del vehículo](https://www.nasa.gov/wp-content/uploads/2024/05/sounds-from-mars-includes-rover-self-noise.wav), NASA/JPL-Caltech, al 62,5 % de velocidad.
+
+Las tres grabaciones se filtraron, se ajustaron de nivel y se enlazaron sus extremos mediante un fundido de dos segundos. MP3 mono a 24 kHz y 64 kb/s.
+
 El control solo se habilita si al compilar existen las tres pistas autorizadas en `public/audio/`: `space.mp3` (portada y trayectoria), `human.mp3` (tripulación y regreso) y `flight.mp3` (cronología, Saturn V, lanzamiento y descenso). Deben admitir reproducción en bucle. Documentar autoría y permisos antes de distribuirlas. La caminata y los créditos quedan en silencio.
 
-El sonido empieza desactivado. El navegador recuerda la elección cuando permite almacenamiento local y puede requerir otra pulsación para iniciar el audio. Cualquier vídeo, incluso silenciado, pausa el ambiente. Este vuelve gradualmente cuando todos los vídeos están pausados o terminados, la pestaña es visible y el sonido sigue activado. Las pruebas usan un reproductor simulado.
+El sonido empieza desactivado. El navegador recuerda la elección cuando permite almacenamiento local y puede requerir otra pulsación para iniciar el audio. Cualquier vídeo, incluso silenciado, pausa el ambiente. Este vuelve gradualmente cuando todos los vídeos están pausados o terminados, la pestaña es visible y el sonido sigue activado. Playwright valida la reproducción de los tres MP3 y el vídeo de lanzamiento. También simula el cambio rápido entre vídeos.
 
 ### Fichas de vuelo
 

@@ -2,11 +2,6 @@ import { expect, test } from '@playwright/test';
 
 test('cualquier vídeo interrumpe el ambiente aunque esté silenciado', async ({ page }) => {
   // Simular las pistas sin descargar ni reproducir sonido durante las pruebas.
-  await page.route('**/en/', async (route) => {
-    const response = await route.fetch();
-    const body = (await response.text()).replace('id="ambience"', 'id="ambience" data-ready="true"');
-    await route.fulfill({ response, body });
-  });
   await page.addInitScript(() => {
     class SilentTrack {
       paused = true;
@@ -48,4 +43,42 @@ test('cualquier vídeo interrumpe el ambiente aunque esté silenciado', async ({
   await toggle.click();
   await signal(2, 'pause');
   await expect(body).not.toHaveAttribute('data-track');
+});
+
+test('las pistas reales cambian por capítulo y ceden el audio al vídeo', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.Audio = new Proxy(window.Audio, {
+      construct(target, args) {
+        const audio = new target(...args);
+        audio.hidden = true;
+        document.body.append(audio);
+        return audio;
+      },
+    });
+  });
+  await page.goto('/');
+  const audio = page.locator('audio');
+  const toggle = page.getByRole('button', { name: 'Sonido ambiental' });
+  await expect(toggle).toBeVisible();
+  await expect(audio).not.toHaveAttribute('src');
+  await toggle.click();
+  for (const [section, track] of [
+    ['#apollo', 'space'],
+    ['#crew-title', 'human'],
+    ['#launch', 'flight'],
+  ]) {
+    await page.locator(section).evaluate((el) => el.scrollIntoView());
+    await expect(audio).toHaveAttribute('src', `/audio/${track}.mp3`);
+    await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0);
+  }
+  const video = page.locator('#launch video');
+  await video.evaluate(async (el: HTMLVideoElement) => {
+    el.muted = true;
+    await el.play();
+  });
+  await expect(audio).toHaveJSProperty('paused', true);
+  await video.evaluate((el: HTMLVideoElement) => el.pause());
+  await expect(audio).toHaveJSProperty('paused', false);
+  await toggle.click();
+  await expect(audio).toHaveJSProperty('paused', true);
 });
