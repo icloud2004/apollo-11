@@ -14,8 +14,20 @@ concurrency:
 
 jobs:
   validate:
-    name: Calidad, compilación y navegadores
-    runs-on: windows-2025
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            label: Edge, móvil y Firefox
+            browser: firefox
+            projects: --project=desktop --project=mobile --project=firefox
+          - os: macos-15
+            label: WebKit
+            browser: webkit
+            projects: --project=webkit
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,20 +40,22 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: ESLint
+        if: runner.os == 'Windows'
         run: npm run lint
       - name: Prettier
+        if: runner.os == 'Windows'
         run: npm run format:check
       - name: Verificar tipos y compilar
         run: npm run build
-      - name: Instalar Firefox y WebKit
-        run: npx playwright install firefox webkit
-      - name: Probar Edge, Edge móvil simulado, Firefox y WebKit
-        run: npx playwright test --workers=2 "--reporter=github,list"
+      - name: Instalar navegador de Playwright
+        run: npx playwright install ${{ matrix.browser }}
+      - name: Ejecutar pruebas
+        run: npx playwright test ${{ matrix.projects }} --workers=2 "--reporter=github,list"
       - name: Guardar trazas de pruebas fallidas
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-traces
+          name: playwright-traces-${{ matrix.os }}
           path: test-results/**/trace.zip
           if-no-files-found: ignore
           retention-days: 5
