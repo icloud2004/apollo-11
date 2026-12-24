@@ -25,6 +25,8 @@ test('el nivel conserva el récord y permite pilotar con el teclado', async ({ p
   const commander = page.getByRole('button', { name: 'Commander' });
   await commander.click();
   await expect(commander).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#margin')).toHaveText('±1.25 m');
+  await expect(page.locator('#burn')).toHaveText('5.7 s');
   await expect(page.locator('b')).toHaveText('710');
   await page.getByRole('button', { name: 'Start descent' }).click();
   await page.keyboard.down('ArrowUp');
@@ -32,4 +34,24 @@ test('el nivel conserva el récord y permite pilotar con el teclado', async ({ p
   await expect(page.locator('dd').last()).not.toHaveText('100%');
   await page.keyboard.up('ArrowUp');
   await expect(page.getByRole('button', { name: 'Thrust' })).not.toHaveClass(/active/);
+});
+
+test('cada dificultad explica su maniobra y muestra el margen y el tiempo de motor', async ({
+  page,
+}) => {
+  await page.goto('/eagle/');
+  test.skip(
+    (await page.locator('body').getAttribute('data-phase')) === 'error',
+    'WebGL 2 no disponible',
+  );
+  for (const [name, tip, margin, burn] of [
+    ['Cadete', 'centro', '±4 m', '25 s'],
+    ['Astronauta', 'hacia la derecha', '±2,5 m', '9,6 s'],
+    ['Comandante', 'Derivas a la izquierda', '±1,25 m', '5,7 s'],
+  ]) {
+    await page.getByRole('button', { name }).click();
+    await expect(page.locator('#tip')).toContainText(tip);
+    await expect(page.locator('#margin')).toHaveText(margin);
+    await expect(page.locator('#burn')).toHaveText(burn);
+  }
 });

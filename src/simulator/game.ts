@@ -97,7 +97,22 @@ export function simulate() {
   let selected = 0;
   const phase = panel.querySelector<HTMLElement>('#phase')!;
   const initialPhase = phase.textContent;
-  const brief = panel.querySelector<HTMLElement>('#brief')!;
+  const tip = panel.querySelector<HTMLElement>('#tip')!;
+  const margin = panel.querySelector<HTMLElement>('#margin')!;
+  const burn = panel.querySelector<HTMLElement>('#burn')!;
+  const descriptions = en
+    ? [
+        'You start over the center. Use short bursts to control your descent.',
+        'You drift right toward the target. Tilt left and fire to slow down before you pass it.',
+        'You drift left. Fire briefly to the right and save fuel for the final descent.',
+      ]
+    : [
+        'Empiezas sobre el centro. Practica el descenso con impulsos cortos.',
+        'La nave avanza hacia la derecha. Impúlsate a la izquierda antes de pasar el centro.',
+        'Derivas a la izquierda. Da un impulso a la derecha y reserva combustible para frenar.',
+      ];
+  const format = new Intl.NumberFormat(en ? 'en' : 'es', { maximumFractionDigits: 2 });
+  const thrustPower = 4;
   const introLayout = matchMedia('(max-width:850px) and (orientation:portrait),(max-width:600px)');
   const record = panel.querySelector('b')!;
   const message = panel.querySelector('p')!;
@@ -247,7 +262,7 @@ export function simulate() {
       stats[i].parentElement!.style.setProperty('--fill', String(Math.min(1, fills[i])));
     });
     const brake =
-      vy < -2 && y < (vy * vy - 4) / (2 * (4 * Math.cos(angle) - 1.62)) + Math.abs(vy) * 0.85;
+      vy < -2 && y < (vy * vy - 4) / (2 * (thrustPower * Math.cos(angle) - 1.62)) + Math.abs(vy) * 0.85;
     const warning =
       fuel === 0
         ? ['SIN COMBUSTIBLE', 'NO FUEL']
@@ -277,15 +292,9 @@ export function simulate() {
     level = levels[selected];
     document.body.dataset.phase = play ? 'flight' : 'ready';
     phase.textContent = initialPhase;
-    brief.textContent = (
-      en
-        ? ['No drift · 4 m margin', 'Drift right · 2.5 m margin', 'Drift left · 1.25 m margin']
-        : [
-            'Sin deriva · Margen de 4 m',
-            'Deriva a la derecha · Margen de 2,5 m',
-            'Deriva a la izquierda · Margen de 1,25 m',
-          ]
-    )[selected];
+    tip.textContent = descriptions[selected];
+    margin.textContent = `±${format.format(level.margin)} m`;
+    burn.textContent = `${format.format(Math.round(1000 / (thrustPower * level.burn)) / 10)} s`;
     markers.scale.x = (3 + level.margin) / 7;
     elapsed = 0;
     best();
@@ -298,7 +307,7 @@ export function simulate() {
     fuel = 100;
     running = play;
     panel.hidden = play;
-    window.scrollTo(0, 0);
+    if (play) window.scrollTo(0, 0);
     title.textContent = en ? 'Land the Eagle' : 'Aterriza el Eagle';
     last = performance.now();
     render();
@@ -311,7 +320,7 @@ export function simulate() {
     const direction = Number(held.has(keys[2])) - Number(held.has(keys[0]));
     angle += (direction * 0.48 - angle) * (1 - Math.exp(-5 * dt));
     flame.visible = held.has(keys[1]) && fuel > 0;
-    const thrust = flame.visible && dt > 0 ? Math.min(4, fuel / (level.burn * dt)) : 0;
+    const thrust = flame.visible && dt > 0 ? Math.min(thrustPower, fuel / (level.burn * dt)) : 0;
     fuel = Math.max(0, fuel - thrust * dt * level.burn);
     vx += Math.sin(angle) * thrust * dt;
     vy += (Math.cos(angle) * thrust - 1.62) * dt;

@@ -50,19 +50,25 @@ const controls = en
         <h1 aria-live="polite">{en ? 'Land the Eagle' : 'Aterriza el Eagle'}</h1>
         <p>
           {en
-            ? 'Land between the orange markers. Hold ↑ to brake. While firing, tilt with ← or → to steer.'
-            : 'Aterriza entre las marcas naranjas. Mantén ↑ para frenar y combina con ← o → para dirigir la nave.'}
+            ? 'Touch down between the orange markers. Hold ↑ to brake and add ← or → to steer.'
+            : 'Posa la nave entre las marcas naranjas. Mantén ↑ para frenar y usa ← o → para inclinarla.'}
         </p>
         <div id="limits">
-          {en ? 'At touchdown' : 'Al tocar tierra'} <span>↕ ≤ 2 m/s</span>
-          <span>↔ ≤ 1 m/s</span>
-          <span>∠ ≤ 8°</span>
+          <span>
+            {en ? 'Descent' : 'Descenso'} <em>≤ 2 m/s</em>
+          </span>
+          <span>
+            {en ? 'Drift' : 'Deriva'} <em>≤ 1 m/s</em>
+          </span>
+          <span>
+            {en ? 'Tilt' : 'Inclinación'} <em>≤ 8°</em>
+          </span>
         </div>
         <div class="settings">
           <div class="row">
             <span>{en ? 'Difficulty' : 'Dificultad'}</span>
             <span>
-              {en ? 'Best' : 'Récord'} <b>—</b>
+              {en ? 'Personal best' : 'Récord personal'} <b>—</b>
             </span>
           </div>
           <div class="levels" role="group" aria-label={en ? 'Difficulty' : 'Dificultad'}>
@@ -75,7 +81,17 @@ const controls = en
               </button>
             ))}
           </div>
-          <small id="brief"></small>
+          <div id="brief" aria-live="polite" aria-atomic="true">
+            <div id="tip"></div>
+            <div class="specs">
+              <span>
+                {en ? 'Landing margin' : 'Margen'} <em id="margin"></em>
+              </span>
+              <span>
+                {en ? 'Engine time' : 'Tiempo de motor'} <em id="burn"></em>
+              </span>
+            </div>
+          </div>
           <button id="start" disabled>
             <span>{en ? 'Start descent' : 'Iniciar descenso'}</span>
             <span aria-hidden="true">→</span>
