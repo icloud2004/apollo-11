@@ -1,41 +1,34 @@
 ---
-interface Props { es: boolean }
-const { es } = Astro.props;
+import { messages, type SectionProps as Props } from '../i18n';
+const { language } = Astro.props;
+const t = messages[language].saturn;
 const parts = [
   {
     id: 'apollo-csm', label: 'Apollo', y: 108,
-    title: es ? 'La nave Apollo' : 'The Apollo spacecraft',
-    text: es
-      ? 'Durante el lanzamiento, los tres astronautas viajaban en el módulo de mando Columbia. El módulo lunar Eagle iba plegado dentro del adaptador cónico, debajo del módulo de servicio.'
-      : 'At launch, all three astronauts rode in the command module Columbia. The lunar module Eagle was stowed inside the tapered adapter beneath the service module.',
+    title: t.spacecraft,
+    text: t.spacecraftText,
   },
   {
     id: 's-ivb', label: 'S-IVB', y: 233,
-    title: es ? 'Tercera etapa' : 'Third stage',
-    text: es
-      ? 'Un solo motor J-2 hizo dos trabajos. El primer encendido dejó a la tripulación en órbita terrestre. El segundo aceleró la nave para ponerla rumbo a la Luna.'
-      : 'One J-2 engine did two jobs. Its first burn put the crew into Earth orbit. The second accelerated the spacecraft onto a path to the Moon.',
+    title: t.third,
+    text: t.thirdText,
   },
   {
     id: 's-ii', label: 'S-II', y: 384,
-    title: es ? 'Segunda etapa' : 'Second stage',
-    text: es
-      ? 'Tras separarse la primera etapa, cinco motores J-2 quemaron hidrógeno líquido con oxígeno líquido. Durante unos seis minutos, la nave ganó gran parte de la velocidad que necesitaba para entrar en órbita.'
-      : 'After the first stage separated, five J-2 engines burned liquid hydrogen with liquid oxygen. Over roughly six minutes they supplied much of the speed needed to reach orbit.',
+    title: t.second,
+    text: t.secondText,
   },
   {
     id: 's-ic', label: 'S-IC', y: 612,
-    title: es ? 'Primera etapa' : 'First stage',
-    text: es
-      ? 'Cinco motores F-1 levantaron el Saturn V de la plataforma 39A. Consumían queroseno refinado y oxígeno líquido. Dos minutos y medio después del despegue, esta etapa se desprendió.'
-      : 'Five F-1 engines lifted Saturn V off pad 39A. They burned refined kerosene and liquid oxygen. Two and a half minutes after liftoff, this stage fell away.',
+    title: t.first,
+    text: t.firstText,
   },
 ];
 ---
 <section id="saturn" class="container" aria-labelledby="saturn-title">
   <h2 id="saturn-title">Saturn V</h2>
   <div class="explorer">
-    <nav class="diagram" aria-label={es ? 'Partes del Saturn V' : 'Saturn V components'}>
+    <nav class="diagram" aria-label={t.diagram}>
       <svg viewBox="0 0 340 760" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="skin">
@@ -63,7 +56,7 @@ const parts = [
         </text>
         <text transform="translate(121 538) rotate(90)" font-size="13" fill="#a33121" font-weight="700">UNITED STATES</text>
         <path d="M52 6H32v736h20M32 6h20" stroke="#888" fill="none"/>
-        <text transform="translate(22 410) rotate(-90)" font-size="20" fill="currentColor">{es ? '110,6 m' : '110.6 m'}</text>
+        <text transform="translate(22 410) rotate(-90)" font-size="20" fill="currentColor">{t.height}</text>
       </svg>
       {parts.map(({id, label, y}) => (
         <a href={`#${id}`} style={`top:${y / 760 * 100}%`}>{label}</a>
@@ -74,13 +67,13 @@ const parts = [
         <section id={id} tabindex="-1">
           <h3>{title}</h3>
           <p>{text}</p>
-          <a href="#saturn-title">{es ? 'Volver al diagrama' : 'Back to diagram'} · {label}</a>
+          <a href="#saturn-title">{t.back} · {label}</a>
         </section>
       ))}
     </div>
   </div>
   <a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/">
-    {es ? 'Fuente: NASA. Esquema ilustrativo.' : 'Source: NASA. Illustrative diagram.'}
+    {t.source}
   </a>
 </section>
 

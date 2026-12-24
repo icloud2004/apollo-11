@@ -1,36 +1,30 @@
 ---
-import film from '../launch.mp4?url';
-import poster from '../launch.webp';
+import { messages, type SectionProps as Props } from '../i18n';
+import MissionVideo from './MissionVideo.astro';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].launch;
 ---
 <section id="launch" aria-labelledby="launch-title">
   <div class="container">
     <div class="brief">
-      <h2 id="launch-title">{es ? 'El lanzamiento' : 'Liftoff'}</h2>
+      <h2 id="launch-title">{t.title}</h2>
       <time datetime="1969-07-16T13:32:00Z">
-        {es ? '16 de julio de 1969' : 'July 16, 1969'} · 13:32 UTC
+        {t.date} · 13:32 UTC
       </time>
-      <p>{es
-        ? 'En la plataforma 39A del Centro Espacial Kennedy, los motores del Saturn V empezaron a encenderse antes de que Jack King llegara a cero. Escucha cuándo anuncia el despegue.'
-        : 'At Kennedy Space Center’s pad 39A, the Saturn V engines began firing before Jack King reached zero. Listen for the moment he calls liftoff.'}</p>
+      <p>{t.description}</p>
       <div class="clock" hidden>
-        <span>{es ? 'Tiempo de lanzamiento' : 'Launch clock'}</span>
+        <span>{t.clock}</span>
         <b>T−00:00:15</b>
       </div>
     </div>
     <figure>
-      <video controls muted playsinline preload="none" poster={poster.src} width="1280" height="720"
-        aria-labelledby="launch-title" src={film}>
-        <track kind="captions" src="/launch-es.vtt" srclang="es" label="Español" default={es} />
-        <track kind="captions" src="/launch-en.vtt" srclang="en" label="English" default={!es} />
-      </video>
+      <MissionVideo clip="launch" language={language} />
       <figcaption>
         <a href="https://commons.wikimedia.org/wiki/File:Jack_King%27s_Apollo_11_Launch_Commentary_o4OBKOlgmfo.webm">
-          {es ? 'Archivo de la NASA' : 'NASA archive'}
+          {t.archive}
         </a>
-        <span>{es ? 'Voz: Jack King' : 'Commentary: Jack King'}</span>
+        <span>{t.voice}</span>
       </figcaption>
     </figure>
   </div>

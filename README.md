@@ -6,7 +6,15 @@ An interactive documentary in Spanish and English tracing Apollo 11’s journey 
 
 ## Estado
 
-Portada bilingüe, cronología, perfiles de la tripulación y diagrama interactivo del Saturn V con Astro, TypeScript, CSS y GSAP.
+Documental bilingüe desde el lanzamiento hasta el regreso a la Tierra con Astro, TypeScript, CSS y GSAP.
+
+## Organización del código
+
+- `src/pages/[...lang].astro` genera las dos rutas y organiza los capítulos.
+- `src/i18n/` contiene las traducciones. `en.ts` usa `satisfies typeof es` para comprobar que coinciden las claves al ejecutar `npm run check`.
+- `src/data/mission.ts` comparte las marcas del descenso, los tiempos del viaje y el orden de las fotografías entre ambos idiomas.
+- `src/components/MissionVideo.astro` configura los tres vídeos y sus pistas de subtítulos. `src/scripts/playback.ts` evita que suenen a la vez.
+- `src/animations/mission.ts` registra los plugins de GSAP y coordina las animaciones según las preferencias de movimiento.
 
 El SVG del Saturn V es una ilustración original con proporciones aproximadas. Referencia: [What Was the Saturn V? (NASA)](https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/).
 

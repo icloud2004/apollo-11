@@ -1,47 +1,35 @@
 ---
-import film from '../landing.mp4?url';
-import poster from '../landing.webp';
+import { messages, type SectionProps as Props } from '../i18n';
+import MissionVideo from './MissionVideo.astro';
+import { landingCues } from '../data/mission';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
-const cues = [
-  [0, es ? '40 pies' : '40 ft', es ? 'Descenso: 2,5 pies/s' : 'Descent: 2.5 ft/s'],
-  [4.5, es ? '30 pies' : '30 ft', es ? 'Descenso: 2,5 pies/s' : 'Descent: 2.5 ft/s'],
-  [12.56, es ? '20 pies' : '20 ft', es ? 'Descenso: 0,5 pies/s' : 'Descent: 0.5 ft/s'],
-  [19.85, es ? 'Contacto' : 'Contact', es ? 'Se enciende la luz de contacto' : 'Contact light on'],
-  [40.2, 'Houston', es ? 'Armstrong confirma el alunizaje' : 'Armstrong confirms landing'],
-] as const;
+const { language } = Astro.props;
+const t = messages[language].landing;
 ---
 <section class="container" id="landing" aria-labelledby="landing-title">
-  <h2 id="landing-title">{es ? 'El alunizaje' : 'Touchdown'}</h2>
+  <h2 id="landing-title">{t.title}</h2>
   <div class="descent">
-    <video controls muted playsinline preload="none" width="320" height="240" src={film}
-      poster={poster.src} aria-labelledby="landing-title">
-      <track kind="captions" src="/landing-es.vtt" srclang="es" label="Español" default={es} />
-      <track kind="captions" src="/landing-en.vtt" srclang="en" label="English" default={!es} />
-    </video>
+    <MissionVideo clip="landing" language={language} />
     <div>
-      <time datetime="1969-07-20">{es ? '20 de julio de 1969' : 'July 20, 1969'}</time>
-      <h3>{es ? 'Mar de la Tranquilidad' : 'Sea of Tranquility'}</h3>
+      <time datetime="1969-07-20">{t.date}</time>
+      <h3>{t.location}</h3>
       <p class="coordinates">0.674° N, 23.473° E</p>
-      <p>{es
-        ? 'Mientras Armstrong pilotaba el Eagle, Aldrin leía la altura y la velocidad de descenso. A 40 pies de la superficie, el motor ya levantaba polvo.'
-        : 'As Armstrong piloted Eagle, Aldrin called out altitude and descent speed. At 40 feet above the surface, the engine was already kicking up dust.'}</p>
+      <p>{t.description}</p>
       <div class="moments" hidden>
-        <p>{es ? 'Reproducir desde:' : 'Play from:'}</p>
+        <p>{t.play}</p>
         <div class="jumps">
-          {cues.map(([at, label, detail]) => (
-            <button type="button" data-at={at} data-detail={detail}>{label}</button>
+          {landingCues.map(({at, label, detail}) => (
+            <button type="button" data-at={at} data-detail={t[detail]}>{t[label]}</button>
           ))}
         </div>
-        <p class="reading">{cues[0][2]}</p>
+        <p class="reading">{t[landingCues[0].detail]}</p>
       </div>
     </div>
   </div>
   <blockquote lang="en">“Houston, Tranquility Base here. <span>The Eagle has landed.”</span></blockquote>
   <p>Neil Armstrong</p>
-  <a href="https://apollojournals.org/alsj/a11/a11.landing.html">{es ? 'Transcripción del descenso' : 'Descent transcript'}</a>
-  <a href="https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv">{es ? 'Grabación de la NASA' : 'NASA recording'}</a>
+  <a href="https://apollojournals.org/alsj/a11/a11.landing.html">{t.transcript}</a>
+  <a href="https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv">{t.recording}</a>
 </section>
 
 <script>

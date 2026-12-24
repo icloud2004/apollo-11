@@ -1,32 +1,29 @@
 ---
+import { messages, type SectionProps as Props } from '../i18n';
 import reunion from '../reunion.webp';
 import { Image } from 'astro:assets';
 import pacific from '../pacific.webp';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].home;
 const totals = [
-  [es ? 'Duración de la misión' : 'Mission duration', '195:18:35', 'PT195H18M35S'],
-  [es ? 'Eagle en la superficie' : 'Eagle on the surface', '21:36:21', 'PT21H36M21S'],
-  [es ? 'Muestras lunares' : 'Lunar samples', es ? '21,55 kg' : '21.55 kg', null],
+  [t.duration, '195:18:35', 'PT195H18M35S'],
+  [t.onMoon, '21:36:21', 'PT21H36M21S'],
+  [t.samples, t.weight, null],
 ] as const;
 ---
 <section id="return" class="container" aria-labelledby="return-title">
   <div class="reunion">
     <div>
-      <h2 id="return-title">{es ? 'De vuelta a la Tierra' : 'Back to Earth'}</h2>
-      <time datetime="1969-07-21">{es ? '21 de julio de 1969' : 'July 21, 1969'}</time>
-      <p>{es
-        ? 'Desde el Columbia, Michael Collins fotografió el regreso de sus compañeros. En primer plano, Armstrong y Aldrin a bordo del Eagle. Sobre el horizonte lunar, el resto de la humanidad.'
-        : 'From Columbia, Michael Collins photographed his crewmates returning. In the foreground, Armstrong and Aldrin aboard Eagle. Above the lunar horizon, the rest of humanity.'}</p>
-      <p>{es
-        ? 'Tras el acoplamiento, los astronautas pasaron las muestras al Columbia y se despidieron del Eagle. El 22 de julio encendieron el motor del módulo de servicio para abandonar la órbita lunar.'
-        : 'After docking, the astronauts transferred the samples to Columbia and said goodbye to Eagle. On July 22 they fired the service module engine to leave lunar orbit.'}</p>
+      <h2 id="return-title">{t.title}</h2>
+      <time datetime="1969-07-21">{t.reunionDate}</time>
+      <p>{t.reunion}</p>
+      <p>{t.departure}</p>
     </div>
     <figure>
       <Image src={reunion} format="avif" quality={60} loading="lazy"
         widths={[420, 720, 960, 1280]} sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
-        alt={es ? 'El Eagle sobre la Luna y la Tierra azul en la lejanía.' : 'Eagle above the Moon with a distant blue Earth.'}/>
+        alt={t.reunionAlt}/>
       <figcaption>Michael Collins / NASA · AS11-44-6642</figcaption>
     </figure>
   </div>
@@ -34,22 +31,18 @@ const totals = [
     <figure>
       <Image src={pacific} format="avif" quality={60} loading="lazy"
         widths={[420, 720, 960, 1280]} sizes="(max-width: 820px) 90vw, min(48vw, 48rem)"
-        alt={es ? 'La tripulación en una balsa naranja junto al Columbia en el Pacífico.' : 'The crew in an orange raft beside Columbia in the Pacific.'}/>
+        alt={t.recoveryAlt}/>
       <figcaption>NASA · KSC-69PC-467</figcaption>
     </figure>
     <div>
-      <time datetime="1969-07-24T16:50:35Z">{es ? '24 de julio de 1969' : 'July 24, 1969'} · 16:50:35 UTC</time>
-      <h3>{es ? 'Amerizaje en el Pacífico' : 'Pacific splashdown'}</h3>
-      <p>{es
-        ? 'Tres paracaídas frenaron la caída del Columbia. Al tocar el agua, la cápsula quedó boca abajo. Los globos blancos que ves en la foto se inflaron para enderezarla.'
-        : 'Three parachutes slowed Columbia’s descent. The capsule landed upside down in the water. The white bags in the photo inflated to turn it upright.'}</p>
-      <p>{es
-        ? 'Los tres astronautas se pusieron trajes de aislamiento antes de pasar a la balsa. Un helicóptero los llevó al portaaviones USS Hornet.'
-        : 'The three astronauts put on isolation suits before climbing into the raft. A helicopter lifted them aboard the aircraft carrier USS Hornet.'}</p>
+      <time datetime="1969-07-24T16:50:35Z">{t.recoveryDate} · 16:50:35 UTC</time>
+      <h3>{t.recoveryTitle}</h3>
+      <p>{t.splashdown}</p>
+      <p>{t.rescue}</p>
     </div>
   </div>
   <div class="finale">
-    <h3>{es ? 'Apollo 11 en cifras' : 'Apollo 11 in numbers'}</h3>
+    <h3>{t.summary}</h3>
     <dl>
       {totals.map(([label, value, duration]) => (
         <div>
@@ -58,12 +51,12 @@ const totals = [
         </div>
       ))}
     </dl>
-    <p>{es ? 'Duraciones en horas, minutos y segundos.' : 'Durations in hours, minutes and seconds.'}</p>
+    <p>{t.units}</p>
     <a class="explore" href="#apollo">
       <svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.6">
         <path d="M23 34V13m-9 9 9-9 9 9"/>
       </svg>
-      {es ? 'Volver al inicio' : 'Back to the beginning'}
+      {t.back}
     </a>
   </div>
 </section>

@@ -1,37 +1,32 @@
 ---
+import { messages, type SectionProps as Props } from '../i18n';
 import neil from '../neil.webp';
 import { Image } from 'astro:assets';
 import buzz from '../buzz.webp';
 import michael from '../michael.webp';
 
-interface Props { es: boolean }
-const { es } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].crew;
 const crew = [
   {
     name: 'Neil Armstrong', image: neil,
-    role: es ? 'Comandante' : 'Commander',
-    bio: es
-      ? 'En 1966, Armstrong comandó la Gemini 8 durante el primer acoplamiento de dos vehículos en órbita. Tres años después, tomó el control del Eagle para evitar un campo de rocas y alunizar en el mar de la Tranquilidad.'
-      : 'In 1966, Armstrong commanded Gemini 8 during the first docking of two vehicles in orbit. Three years later, he took control of Eagle to avoid a field of boulders and land in the Sea of Tranquility.',
+    role: t.commander,
+    bio: t.armstrong,
   },
   {
     name: 'Buzz Aldrin', image: buzz,
-    role: es ? 'Piloto del módulo lunar' : 'Lunar module pilot',
-    bio: es
-      ? 'Aldrin estudió cómo reunir dos naves en órbita en su tesis doctoral. Durante el descenso del Eagle, le iba cantando a Armstrong la altitud y la velocidad mientras buscaban dónde aterrizar.'
-      : 'Aldrin studied how two spacecraft could meet in orbit for his doctoral thesis. As Eagle descended, he called out altitude and speed to Armstrong while they searched for a landing site.',
+    role: t.lunarPilot,
+    bio: t.aldrin,
   },
   {
     name: 'Michael Collins', image: michael,
-    role: es ? 'Piloto del módulo de mando' : 'Command module pilot',
-    bio: es
-      ? 'Collins ya había realizado dos caminatas espaciales durante la Gemini 10. En el Apollo 11 pilotó el Columbia en solitario alrededor de la Luna hasta que sus compañeros regresaron de la superficie para acoplar las dos naves.'
-      : 'Collins had already completed two spacewalks on Gemini 10. On Apollo 11 he flew Columbia alone around the Moon until his crewmates returned from the surface and the two spacecraft docked.',
+    role: t.commandPilot,
+    bio: t.collins,
   },
 ];
 ---
 <section class="container crew" aria-labelledby="crew-title">
-  <h2 id="crew-title">{es ? 'La tripulación' : 'The crew'}</h2>
+  <h2 id="crew-title">{t.title}</h2>
   {crew.map(({name, image, role, bio}, index) => (
     <details name="crew" open={index === 0}>
       <summary>{name}</summary>
@@ -44,7 +39,7 @@ const crew = [
       </div>
     </details>
   ))}
-  <small>{es ? 'Retratos' : 'Portraits'}: NASA</small>
+  <small>{t.portraits}: NASA</small>
 </section>
 
 <script>

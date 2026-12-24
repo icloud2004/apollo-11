@@ -1,0 +1,26 @@
+---
+import launch from '../launch.mp4?url';
+import landing from '../landing.mp4?url';
+import step from '../step.mp4?url';
+import launchPoster from '../launch.webp';
+import landingPoster from '../landing.webp';
+import stepPoster from '../step.webp';
+import type { Locale } from '../i18n';
+
+const videos = {
+  launch: { src: launch, poster: launchPoster, heading: 'launch-title' },
+  landing: { src: landing, poster: landingPoster, heading: 'landing-title' },
+  step: { src: step, poster: stepPoster, heading: 'walk-title' },
+};
+interface Props {
+  clip: keyof typeof videos;
+  language: Locale;
+}
+const { clip, language } = Astro.props;
+const { src, poster, heading } = videos[clip];
+---
+<video controls muted playsinline preload="none" src={src} poster={poster.src}
+  width={poster.width} height={poster.height} aria-labelledby={heading}>
+  <track kind="captions" src={`/${clip}-es.vtt`} srclang="es" label="Español" default={language === 'es'} />
+  <track kind="captions" src={`/${clip}-en.vtt`} srclang="en" label="English" default={language === 'en'} />
+</video>

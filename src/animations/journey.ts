@@ -1,0 +1,27 @@
+import { gsap } from 'gsap';
+
+export function animateJourney() {
+  // La ruta y la nave comparten las coordenadas del viewBox.
+  gsap.set('#craft', { visibility: 'visible', svgOrigin: '0 0', smoothOrigin: false });
+  gsap.to('#craft', {
+    motionPath: { path: '#transfer', autoRotate: true },
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.flight',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+    },
+  });
+  gsap.to('.orbit svg', {
+    scale: 1.45,
+    transformOrigin: '96% 45%',
+    ease: 'power2.in',
+    scrollTrigger: {
+      trigger: '.milestones section:last-child',
+      start: 'top 85%',
+      end: 'bottom bottom',
+      scrub: true,
+    },
+  });
+}

@@ -1,70 +1,47 @@
 ---
-import clip from '../step.mp4?url';
-import poster from '../step.webp';
-interface Props { es: boolean }
-const { es } = Astro.props;
-const photos = [
-  [5878, 'La huella de Aldrin', 'Aldrin’s bootprint',
-    'Aldrin fotografió la marca de su bota para documentar cómo se compactaba el suelo lunar.',
-    'Aldrin photographed his bootprint to document how the lunar soil compacted.'],
-  [5903, 'El reflejo en el visor', 'A reflection in the visor',
-    'En el visor de Aldrin se distingue a Armstrong, que sostiene la cámara frente al pecho.',
-    'Look closely at Aldrin’s visor to see Armstrong holding the camera at chest level.'],
-  [5940, 'El horizonte lunar', 'The lunar horizon',
-    'Sin una atmósfera que disperse la luz del Sol, el cielo se ve negro incluso de día.',
-    'Without an atmosphere to scatter sunlight, the sky looks black even in daylight.'],
-  [5949, 'Aldrin y el Eagle', 'Aldrin and Eagle',
-    'Detrás de Aldrin se ve el módulo lunar. En primer plano, una roca partida separa los dos instrumentos científicos.',
-    'The lunar module stands behind Aldrin. A split rock in the foreground lies between the two scientific instruments.'],
-  [5951, 'El sismómetro', 'The seismometer',
-    'Aldrin junto al sismómetro pasivo. Sus sensores registraron vibraciones del suelo, incluidas las pisadas de los astronautas.',
-    'Aldrin beside the passive seismometer. Its sensors recorded vibrations in the ground, including the astronauts’ footsteps.'],
-  [5952, 'Un espejo para la Tierra', 'A mirror for Earth',
-    'El reflector devuelve pulsos láser a los observatorios terrestres. El tiempo de ida y vuelta permite medir la distancia a la Luna.',
-    'The reflector sends laser pulses back to observatories on Earth. The round-trip time reveals the distance to the Moon.'],
-] as const;
-const previous = es ? 'Foto anterior' : 'Previous photo';
-const next = es ? 'Foto siguiente' : 'Next photo';
+import { messages, type SectionProps as Props } from '../i18n';
+import MissionVideo from './MissionVideo.astro';
+import { photoIds } from '../data/mission';
+
+const { language } = Astro.props;
+const t = messages[language].moonwalk;
+const { previous, next } = t;
 ---
 <section id="moonwalk" class="container" aria-labelledby="walk-title">
-  <h2 id="walk-title">{es ? 'El primer paso' : 'The first step'}</h2>
+  <h2 id="walk-title">{t.title}</h2>
   <div class="first-step">
-    <video controls muted playsinline preload="none" src={clip} poster={poster.src}
-      width="320" height="240" aria-labelledby="walk-title">
-      <track kind="captions" srclang="es" src="/step-es.vtt" label="Español" default={es} />
-      <track kind="captions" srclang="en" src="/step-en.vtt" label="English" default={!es} />
-    </video>
+    <MissionVideo clip="step" language={language} />
     <div>
-      <time datetime="1969-07-21T02:56Z">{es ? '21 de julio de 1969' : 'July 21, 1969'} · 02:56 UTC</time>
+      <time datetime="1969-07-21T02:56Z">{t.date} · 02:56 UTC</time>
       <blockquote lang="en"><span>“That’s one small step for [a] man, </span><span>one giant leap for mankind.”</span></blockquote>
       <a href="https://commons.wikimedia.org/wiki/File:Apollo_11_Landing_-_first_steps_on_the_moon.ogv">Neil Armstrong, NASA</a>
     </div>
   </div>
   <div class="roll-heading">
-    <h3 id="roll-title">{es ? 'En la superficie' : 'On the surface'}</h3>
+    <h3 id="roll-title">{t.surface}</h3>
     <div class="arrows" hidden>
       <button type="button" aria-label={previous}>←</button>
       <button type="button" aria-label={next}>→</button>
     </div>
   </div>
   <div class="roll" role="region" aria-labelledby="roll-title" tabindex="0">
-    {photos.map(([id, title, titleEn, text, textEn]) => (
+    {photoIds.map((id) => (
       <figure>
-        <a href={`/${id}-1800.webp`} aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${es ? title : titleEn}`}>
-          <img loading="lazy" decoding="async" src={`/${id}-540.webp`} width="540" height="540" alt={es ? title : titleEn}/>
+        <a href={`/${id}-1800.webp`} aria-label={`${t.enlarge}: ${t.photos[id].title}`}>
+          <img loading="lazy" decoding="async" src={`/${id}-540.webp`} width="540" height="540" alt={t.photos[id].title}/>
         </a>
         <figcaption>
           <small>NASA / AS11-40-{id}</small>
-          <h4>{es ? title : titleEn}</h4>
-          <p>{es ? text : textEn}</p>
+          <h4>{t.photos[id].title}</h4>
+          <p>{t.photos[id].text}</p>
         </figcaption>
       </figure>
     ))}
   </div>
-  <a href="https://apollojournals.org/alsj/a11/images11.html">{es ? 'Archivo fotográfico de la misión' : 'Mission photo archive'}</a>
+  <a href="https://apollojournals.org/alsj/a11/images11.html">{t.archive}</a>
   <dialog aria-labelledby="photo-name">
     <form method="dialog">
-      <button aria-label={es ? 'Cerrar foto' : 'Close photo'} autofocus>×</button>
+      <button aria-label={t.close} autofocus>×</button>
     </form>
     <img alt="" />
     <div class="viewer-nav">

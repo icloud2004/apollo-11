@@ -10,31 +10,25 @@ import Landing from '../components/Landing.astro';
 import Moonwalk from '../components/Moonwalk.astro';
 import Return from '../components/Return.astro';
 
+import { messages, type Locale } from '../i18n';
+
 export function getStaticPaths() {
-  return [
-    { params: { lang: undefined }, props: { language: 'es', dates: '16–24 de julio de 1969' } },
-    { params: { lang: 'en' }, props: { language: 'en', dates: 'July 16–24, 1969' } },
-  ];
+  return (Object.keys(messages) as Locale[]).map(language => ({
+    params: { lang: language === 'es' ? undefined : language },
+    props: { language },
+  }));
 }
 
-const { language, dates } = Astro.props;
+const { language } = Astro.props;
+const t = messages[language].page;
 const es = language === 'es';
-const events = es ? [
-  ['16', 'Despegue', 'Neil Armstrong, Buzz Aldrin y Michael Collins despegaron de Florida a bordo del Saturn V.'],
-  ['20', 'Alunizaje', 'Armstrong y Aldrin aterrizaron en el mar de la Tranquilidad. Collins siguió en órbita a bordo del Columbia.'],
-  ['24', 'Regreso', 'La cápsula Columbia amerizó en el océano Pacífico con los tres astronautas a bordo.'],
-] : [
-  ['16', 'Liftoff', 'Neil Armstrong, Buzz Aldrin and Michael Collins lifted off from Florida aboard the Saturn V.'],
-  ['20', 'Moon landing', 'Armstrong and Aldrin landed in the Sea of Tranquility. Collins remained in lunar orbit aboard Columbia.'],
-  ['24', 'Return', 'Columbia splashed down in the Pacific Ocean with all three astronauts aboard.'],
-];
 ---
 <!doctype html>
 <html lang={language}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Apollo 11 | {dates}</title>
+    <title>Apollo 11 | {t.dates}</title>
   </head>
   <body>
     <main>
@@ -52,50 +46,50 @@ const events = es ? [
                 <ellipse cx="24" cy="24" rx="26" ry="6" transform="rotate(-39 24 24)"/>
                 <circle cx="40" cy="9" r="3" fill="var(--signal)" stroke="none"/>
               </svg>
-              {es ? 'Programa Apollo' : 'Apollo Program'}
+              {t.program}
             </div>
-            <nav aria-label={es ? 'Idioma' : 'Language'}>
+            <nav aria-label={t.language}>
               <a lang="es" href="/" aria-label="ES — Español" aria-current={es ? 'page' : undefined}>ES</a>
               <a lang="en" href="/en/" aria-label="EN — English" aria-current={!es ? 'page' : undefined}>EN</a>
             </nav>
           </header>
           <div class="intro">
-            <p class="mission-date">{dates}</p>
+            <p class="mission-date">{t.dates}</p>
             <h1>Apollo 11</h1>
-            <p>{es ? 'El primer viaje humano a la superficie lunar.' : 'The first human journey to the lunar surface.'}</p>
+            <p>{t.intro}</p>
           </div>
           <a class="explore" href="#mission">
             <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M23 12v21m-9-9 9 9 9-9"/>
             </svg>
-            {es ? 'Explorar la misión' : 'Explore the mission'}
+            {t.explore}
           </a>
         </div>
       </section>
       <section id="mission" class="container timeline" tabindex="-1">
-        <h2>{es ? 'Julio de 1969' : 'July 1969'}</h2>
-        {events.map(([day, title, text]) => (
+        <h2>{t.month}</h2>
+        {Object.entries(t.timeline).map(([day, { title, text }]) => (
           <article>
             <time datetime={`1969-07-${day}`}>{day}</time>
             <h3>{title}</h3>
             <p>{text}</p>
           </article>
         ))}
-        <a href="#crew-title">{es ? 'Conocer a la tripulación' : 'Meet the crew'}</a>
+        <a href="#crew-title">{t.meet}</a>
       </section>
-      <Crew es={es} />
-      <Saturn es={es} />
-      <Launch es={es} />
-      <Journey es={es} />
-      <Landing es={es} />
-      <Moonwalk es={es} />
-      <Return es={es} />
+      <Crew language={language} />
+      <Saturn language={language} />
+      <Launch language={language} />
+      <Journey language={language} />
+      <Landing language={language} />
+      <Moonwalk language={language} />
+      <Return language={language} />
     </main>
     <footer class="container">
       <a href="https://www.nasa.gov/mission/apollo-11/">NASA: Apollo 11</a>
       <div>
         <a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">FullMoon2010, Gregory H. Revera</a>
-        {es ? ' (recorte y sombreado) ' : ' (cropped and shaded) '}
+        {t.credit}
         <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
       </div>
     </footer>
