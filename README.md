@@ -1,6 +1,6 @@
 # Apollo 11
 
-[![CI](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml/badge.svg?branch=feature%2Flunar-simulator)](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ![Astro 7](https://img.shields.io/badge/Astro-7-25292e) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6) ![Three.js r188](https://img.shields.io/badge/Three.js-r188-25292e)
+[![CI](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ![Astro 7](https://img.shields.io/badge/Astro-7-25292e) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6) ![Three.js r188](https://img.shields.io/badge/Three.js-r188-25292e)
 
 **Español** · [English](README.en.md) · [Guía técnica](docs/guia.md) · [Fuentes y licencias](docs/guia.md#fuentes-y-licencia)
 
@@ -32,7 +32,7 @@ El juego requiere WebGL 2. Puedes recorrer el documental sin él: la portada con
 Con Node.js 24.21 y npm 11:
 
 ```sh
-git clone --branch feature/lunar-simulator https://github.com/icloud2004/apollo-11.git
+git clone https://github.com/icloud2004/apollo-11.git
 cd apollo-11
 npm ci
 npm run dev
