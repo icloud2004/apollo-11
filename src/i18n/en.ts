@@ -140,6 +140,8 @@ export const en = {
     recording: 'NASA recording',
   },
   moonwalk: {
+    count: 'photographs',
+    original: 'View high-resolution original',
     photos: {
       5878: {
         title: 'Aldrin’s bootprint',

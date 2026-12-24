@@ -138,6 +138,8 @@ export const es = {
     recording: 'Grabación de la NASA',
   },
   moonwalk: {
+    count: 'fotografías',
+    original: 'Ver original en alta resolución',
     photos: {
       5878: {
         title: 'La huella de Aldrin',

@@ -82,6 +82,8 @@ Caminata lunar: [primeros pasos de Armstrong](https://commons.wikimedia.org/wiki
 
 Galería: [Apollo Lunar Surface Journal, rollo 40](https://apollojournals.org/alsj/a11/images11.html). Fotografías NASA AS11-40-5878, 5903, 5940, 5949, 5951 y 5952, dominio público en EE. UU. Copias redimensionadas y convertidas a WebP para la galería y el visor.
 
+Buzz Aldrin fotografió [su huella](https://apollojournals.org/alsj/a11/images11.html#5878). Neil Armstrong tomó las otras cinco fotografías de la selección. El visor enlaza los JPEG de alta resolución del archivo (`AS11-40-…HR.jpg`).
+
 Alunizaje: [AP11 FINAL APPROACH](https://commons.wikimedia.org/wiki/File:AP11_FINAL_APPROACH.ogv), NASA, dominio público en EE. UU. Fragmento desde 03:31, convertido a MP4 y acompañado de un fotograma. Lecturas y diálogos: [Apollo Lunar Surface Journal](https://apollojournals.org/alsj/a11/a11.landing.html). Referencia temporal para los subtítulos: [TimedText de Wikimedia Commons](https://commons.wikimedia.org/wiki/TimedText:AP11_FINAL_APPROACH.ogv.en.srt). Las velocidades son las últimas comunicadas en cada marca, sin interpolación.
 
 Viaje: [cronología de Apollo 11](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) y [fase translunar](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11f_Translunar_Phase.htm), NASA. Tiempos redondeados al segundo. La posición de la nave representa el avance por el relato, sin escala orbital.

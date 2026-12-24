@@ -24,7 +24,12 @@ const { previous, next } = t;
     </div>
   </div>
   <div class="roll-heading">
-    <h3 id="roll-title">{t.surface}</h3>
+    <div>
+      <h3 id="roll-title">{t.surface}</h3>
+      <small>
+        {photoIds.length} {t.count}
+      </small>
+    </div>
     <div class="arrows" hidden>
       <button type="button" aria-label={previous}>
         ←
@@ -37,7 +42,11 @@ const { previous, next } = t;
   <div class="roll" role="region" aria-labelledby="roll-title" tabindex="0">
     {photoIds.map((id) => (
       <figure>
-        <a href={`/${id}-1800.webp`} aria-label={`${t.enlarge}: ${t.photos[id].title}`}>
+        <a
+          href={`/${id}-1800.webp`}
+          data-frame={`AS11-40-${id}`}
+          aria-label={`${t.enlarge}: ${t.photos[id].title}`}
+        >
           <img
             loading="lazy"
             decoding="async"
@@ -48,7 +57,9 @@ const { previous, next } = t;
           />
         </a>
         <figcaption>
-          <small>NASA / AS11-40-{id}</small>
+          <small>
+            {id === 5878 ? 'Buzz Aldrin' : 'Neil Armstrong'} · <span>NASA / AS11-40-{id}</span>
+          </small>
           <h4>{t.photos[id].title}</h4>
           <p>{t.photos[id].text}</p>
         </figcaption>
@@ -56,7 +67,7 @@ const { previous, next } = t;
     ))}
   </div>
   <a href="https://apollojournals.org/alsj/a11/images11.html">{t.archive}</a>
-  <dialog aria-labelledby="photo-name">
+  <dialog aria-labelledby="photo-name" aria-describedby="photo-story photo-credit">
     <form method="dialog">
       <button type="button" data-out aria-label={t.zoomOut}>
         −
@@ -74,14 +85,21 @@ const { previous, next } = t;
     <div class="photo-stage">
       <img alt="" draggable="false" />
     </div>
-    <div class="viewer-nav">
-      <button type="button" aria-label={previous}>
-        ←
-      </button>
-      <span id="photo-name" aria-live="polite"></span>
-      <button type="button" aria-label={next}>
-        →
-      </button>
+    <div class="photo-info">
+      <div class="viewer-nav">
+        <button type="button" aria-label={previous}>
+          ←
+        </button>
+        <span id="photo-name" aria-live="polite"></span>
+        <button type="button" aria-label={next}>
+          →
+        </button>
+      </div>
+      <p id="photo-story"></p>
+      <div id="photo-credit"></div>
+      <a target="_blank" rel="noopener noreferrer">
+        {t.original} <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </dialog>
 </section>
@@ -95,7 +113,10 @@ const { previous, next } = t;
   const [prev, next] = arrows.querySelectorAll('button');
   const dialog = walk.querySelector('dialog')!;
   const large = dialog.querySelector('img')!;
-  const title = dialog.querySelector('span')!;
+  const title = dialog.querySelector('#photo-name')!;
+  const story = dialog.querySelector('#photo-story')!;
+  const credit = dialog.querySelector('#photo-credit')!;
+  const original = dialog.querySelector('a')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   const resetZoom = setupZoom(dialog, (direction) => show(current + direction));
@@ -115,10 +136,19 @@ const { previous, next } = t;
   new ResizeObserver(limits).observe(roll);
   limits();
 
+  large.addEventListener('load', () => {
+    if (!reduced.matches && dialog.open) {
+      large.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+    }
+  });
   function show(index: number) {
     resetZoom();
     current = (index + links.length) % links.length;
     const link = links[current];
+    const caption = link.parentElement!.querySelector('figcaption')!;
+    story.textContent = caption.querySelector('p')!.textContent;
+    credit.replaceChildren(caption.querySelector('small')!.cloneNode(true));
+    original.href = `https://apollojournals.org/alsj/a11/${link.dataset.frame}HR.jpg`;
     large.alt = link.querySelector('img')!.alt;
     large.src = link.href;
     title.textContent = `${current + 1} / ${links.length} — ${large.alt}`;
@@ -175,6 +205,9 @@ const { previous, next } = t;
   }
   #moonwalk .roll-heading {
     margin: var(--chapter-space) 0 var(--gap);
+  }
+  #moonwalk .roll-heading small {
+    margin-top: 0.4rem;
   }
   #moonwalk h3 {
     font-size: clamp(1.5rem, 3vw, 3rem);
@@ -307,6 +340,64 @@ const { previous, next } = t;
     margin: auto;
     width: min(100%, 42rem);
     text-align: center;
+  }
+  .photo-info {
+    width: min(100%, 40rem);
+    margin-inline: auto;
+    min-width: 0;
+    max-height: 42dvh;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 0.4rem;
+  }
+  #photo-name {
+    font: 500 clamp(1.05rem, 1.55vw, 1.5rem)/1.2 var(--display);
+    text-wrap: balance;
+  }
+  #photo-story {
+    margin: 1rem 0 0;
+    color: var(--secondary);
+  }
+  #photo-credit {
+    margin-top: 1rem;
+  }
+  #moonwalk #photo-credit small {
+    margin: 0;
+    color: var(--moon);
+    line-height: 1.5;
+  }
+  #moonwalk small span {
+    white-space: nowrap;
+  }
+  @media (max-height: 650px) {
+    #moonwalk #photo-credit,
+    #photo-story {
+      margin-top: 0.375rem;
+    }
+    #photo-story {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+  }
+  .photo-info a {
+    gap: 0.5rem;
+  }
+  .photo-info a span {
+    color: var(--signal);
+  }
+  @media (min-aspect-ratio: 6/5) and (min-width: 600px) {
+    #moonwalk dialog[open] {
+      grid-template-columns: minmax(0, 1fr) clamp(17rem, 32vw, 30rem);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: 3vw;
+    }
+    #moonwalk dialog form {
+      grid-column: 1 / -1;
+    }
+    .photo-info {
+      align-self: center;
+      max-height: 100%;
+    }
   }
   html:has(#moonwalk dialog[open]) {
     overflow-y: hidden;

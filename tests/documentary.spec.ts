@@ -125,7 +125,16 @@ for (const lang of ['es', 'en']) {
       const image = page.locator('dialog img');
       await expect(image).toBeVisible();
       const first = await image.getAttribute('src');
+      await expect(page.locator('#photo-credit')).toContainText('Buzz Aldrin · NASA / AS11-40-5878');
       await page.keyboard.press('ArrowRight');
+      await expect(page.locator('#photo-credit')).toContainText('Neil Armstrong · NASA / AS11-40-5903');
+      await expect(page.locator('#photo-story')).toHaveText(
+        await page.locator('.roll p').nth(1).innerText(),
+      );
+      await expect(page.locator('.photo-info a')).toHaveAttribute(
+        'href',
+        'https://apollojournals.org/alsj/a11/AS11-40-5903HR.jpg',
+      );
       await expect(image).not.toHaveAttribute('src', first!);
       await image.evaluate((img: HTMLImageElement) => img.decode());
       await page.keyboard.press('+');
