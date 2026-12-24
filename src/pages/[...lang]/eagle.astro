@@ -1,4 +1,7 @@
 ---
+import earth from '../../earth.webp';
+import { getImage } from 'astro:assets';
+const globe = await getImage({ src: earth, width: 384, format: 'webp' });
 export function getStaticPaths() {
   return [undefined, 'en'].map((lang) => ({ params: { lang } }));
 }
@@ -16,7 +19,7 @@ const labels = en
     <title>Eagle · Apollo 11</title>
   </head>
   <body>
-    <canvas aria-hidden="true"></canvas>
+    <canvas aria-hidden="true" data-earth={globe.src}></canvas>
     <header>
       <a href={en ? '/en/' : '/'}>← Apollo 11</a>
       <strong>EAGLE / LM-5</strong>

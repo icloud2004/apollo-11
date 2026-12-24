@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { landscape } from './landscape';
 
 function eagle() {
   const ship = new T.Group();
@@ -24,12 +25,31 @@ function eagle() {
     );
     bar.rotation.z = Math.atan2(x - u, v - y);
   }
-  part(new T.CylinderGeometry(2, 2, 1.36, 8), gold, 0, -0.48, 0).rotation.y = Math.PI / 8;
+  const foil = new T.CylinderGeometry(2, 2, 1.36, 80, 14);
+  const points = foil.attributes.position;
+  for (let i = 0; i < points.count; i++) {
+    const a = Math.atan2(points.getX(i), points.getZ(i));
+    const r =
+      1.84 / Math.cos(a - (Math.round(a / (Math.PI / 4)) * Math.PI) / 4) +
+      0.024 * Math.sin(85 * a + points.getY(i) * 36);
+    if (Math.hypot(points.getX(i), points.getZ(i)) > 1)
+      points.setXYZ(i, r * Math.sin(a), points.getY(i), r * Math.cos(a));
+  }
+  foil.computeVertexNormals();
+  part(foil, gold, 0, -0.48, 0);
+  for (const y of [0.2, -1.16])
+    part(new T.CylinderGeometry(2.02, 2.02, 0.075, 8), black, 0, y, 0).rotation.y = Math.PI / 8;
   part(new T.CylinderGeometry(0.32, 0.68, 0.86, 12), black, 0, -1.55, 0);
   part(new T.CylinderGeometry(1.06, 1.55, 1.96, 8), silver, 0, 1.2, 0);
   part(new T.CylinderGeometry(1, 1, 1.5, 8), 0x83888b, 0, 1.25, 0.94).rotation.x = Math.PI / 2;
   part(new T.BoxGeometry(0.82, 0.72, 0.14), black, 0, 0.85, 1.73);
+  part(new T.BoxGeometry(0.69, 0.57, 0.05), silver, 0, 0.85, 1.83);
+  part(new T.BoxGeometry(0.22, 0.08, 0.04), black, 0.15, 0.87, 1.88);
   for (const s of [-1, 1]) {
+    part(new T.BoxGeometry(0.65, 0.51, 0.08), silver, s * 0.48, 1.62, 1.68).rotation.z = s * 0.32;
+    rod(s * 0.83, 1.94, s * 0.98, 2.47, 0, 0.025);
+    part(new T.CylinderGeometry(0.14, 0.22, 0.26, 8), black, s * 1.88, 0.4, 0);
+    rod(s * 1.51, -0.4, s * 2.54, -1.9, 1.04, 0.052);
     part(new T.BoxGeometry(0.56, 0.42, 0.12), 0x101a25, s * 0.48, 1.62, 1.73).rotation.z = s * 0.32;
     part(new T.SphereGeometry(0.63, 10, 8), black, s * 1.35, 1, 0);
     part(new T.BoxGeometry(0.52, 0.38, 0.5), gold, s * 1.88, 0.66, 0);
@@ -83,21 +103,7 @@ export function simulate() {
     ),
   );
   scene.add(new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 })));
-  const ground = new T.Mesh(
-    new T.BoxGeometry(240, 12, 10),
-    new T.MeshStandardMaterial({ color: 0x545457 }),
-  );
-  ground.position.y = -6;
-  scene.add(ground);
-  for (let i = 0; i < 100; i++) {
-    const rock = new T.Mesh(
-      new T.DodecahedronGeometry(1),
-      new T.MeshStandardMaterial({ color: 0x77777a, flatShading: true }),
-    );
-    rock.position.set(i - 50, 0, -12);
-    rock.scale.set(3, 1 + Math.random() * 3, 2);
-    scene.add(rock);
-  }
+  const updateLandscape = landscape(scene, canvas.dataset.earth!, render);
   for (const x of [-7, 7]) {
     const marker = new T.Mesh(
       new T.BoxGeometry(0.22, 1.4, 0.2),
@@ -128,7 +134,7 @@ export function simulate() {
       width = innerWidth;
     const intro = !running && y > 0;
     const top = Math.min(0.32, 120 / height);
-    const bottom = Math.min(0.23, 94 / height);
+    const bottom = height <= 550 ? 0.19 : 0.04 + 80 / height;
     const span = intro
       ? Math.max(18, (17 * height) / width)
       : Math.max(21, (y + 7) / (1 - top - bottom), ((17 + Math.abs(x) * 2) * height) / width);
@@ -141,6 +147,7 @@ export function simulate() {
     camera.updateProjectionMatrix();
     ship.position.set(x, y + 2.7, 0);
     ship.rotation.set(0.08, 0.14, -angle, 'ZXY');
+    updateLandscape(camera, intro, x, y, flame.visible, last);
     renderer.render(scene, camera);
     [
       `${y.toFixed(1)} m`,
