@@ -38,6 +38,22 @@ for (const lang of ['es', 'en']) {
       await expect(page).toHaveURL(lang === 'es' ? '/en/#saturn' : '/#saturn');
     });
 
+    test('cambio rápido de astronauta y movimiento reducido', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      const profiles = page.locator('.crew summary');
+      await profiles.nth(1).press('Enter');
+      await profiles.last().press('Enter');
+      const active = page.locator('.crew details[open]');
+      await expect(active.locator('summary')).toHaveText('Michael Collins');
+      await expect(active.locator('p')).toHaveCSS('opacity', '1');
+      await expect(page.locator('.crew-previous')).toHaveCount(0);
+      await profiles.first().press('Enter');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(active.locator('summary')).toHaveText('Neil Armstrong');
+      await expect(active.locator('img')).toHaveCSS('transform', 'none');
+      await expect(page.locator('.crew-previous')).toHaveCount(0);
+    });
+
     test('perfiles y visor fotográfico', async ({ page }) => {
       await page.locator('.crew summary').last().press('Enter');
       await expect(page.locator('.crew details[open]')).toHaveCount(1);

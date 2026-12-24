@@ -29,11 +29,13 @@ const crew = [
   <h2 id="crew-title">{t.title}</h2>
   {crew.map(({name, image, role, bio}, index) => (
     <details name="crew" open={index === 0}>
-      <summary>{name}</summary>
+      <summary>{name}<span aria-hidden="true" class="cross"></span></summary>
       <div class="profile">
-        <Image src={image} alt={name} format="avif" quality={57}
-          widths={[360, 480, 640, 880]} sizes="(min-width: 56rem) min(38vw, 39rem), 90vw"
-          loading="lazy" fetchpriority="low" />
+        <div class="portrait">
+          <Image src={image} alt={name} format="avif" quality={57}
+            widths={[360, 480, 640, 880]} sizes="(min-width: 56rem) min(38vw, 39rem), 90vw"
+            loading="lazy" fetchpriority="low" />
+        </div>
         <strong>{role}</strong>
         <p>{bio}</p>
       </div>
@@ -43,13 +45,7 @@ const crew = [
 </section>
 
 <script>
-  document.querySelectorAll<HTMLDetailsElement>('.crew details').forEach((profile) => {
-    profile.addEventListener('toggle', () => {
-      if (profile.open && profile.contains(document.activeElement)) {
-        profile.querySelector('summary')?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    });
-  });
+  import '../animations/crew';
 </script>
 
 <style is:inline>
@@ -69,25 +65,53 @@ const crew = [
     border-top: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
   }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--signal); }
-  details[open] summary::after { content: '−'; }
-  summary:hover, strong { color: var(--signal); }
+  .cross {
+    display: grid;
+    place-items: center;
+    width: .65em;
+    height: .65em;
+    transition: rotate 350ms ease;
+  }
+  .cross::before, .cross::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 2px;
+    background: var(--signal);
+  }
+  .cross::after { rotate: 90deg; transition: opacity var(--duration); }
+  details[open] .cross { rotate: 180deg; }
+  details[open] .cross::after { opacity: 0; }
+  summary:hover, details[open] summary, strong { color: var(--signal); }
+  .profile { display: flow-root; }
+  .portrait { overflow: clip; margin-bottom: 1rem; }
+  strong { display: block; }
   strong { font: 400 1rem/1.5 var(--data); }
   p { max-width: 52ch; margin-bottom: 2rem; }
   small { display: block; color: var(--secondary); margin-top: 1rem; }
-  img { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
+  img { display: block; width: 100%; height: auto; }
   @media (min-width: 56rem) {
     :scope { min-height: min(50vw, 50rem); }
     details { width: 51%; }
-    img {
+    .portrait {
       position: absolute;
       inset: 0 var(--gutter) auto auto;
       width: min(38%, 39rem);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    details[open] .profile img { animation: develop 360ms ease-out; }
-    @keyframes develop { from { opacity: .4; } }
+    @supports (interpolate-size: allow-keywords) {
+      details::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 400ms ease, content-visibility 400ms allow-discrete;
+      }
+      details[open]::details-content { block-size: auto; }
+      details:not([open]) .profile { opacity: 0; transition: opacity 180ms; }
+    }
   }
+  @media (prefers-reduced-motion: reduce) { .cross { transition: none; } }
+  @media (max-width: 55.999rem) { .crew-previous { display: none; } }
   }
 </style>
