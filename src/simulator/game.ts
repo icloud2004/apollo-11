@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { landscape } from './landscape';
+import { flightEffects } from './flight';
 
 function eagle() {
   const ship = new T.Group();
@@ -79,9 +80,10 @@ function eagle() {
       depthWrite: false,
       blending: T.AdditiveBlending,
       vertexShader: `varying vec2 v; void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `varying vec2 v; void main(){
+      uniforms: { power: { value: 0 } },
+      fragmentShader: `uniform float power; varying vec2 v; void main(){
       float core=abs(cos(v.x*6.283185));
-      gl_FragColor=vec4(mix(vec3(1.,.28,.06),vec3(1.,.9,.68),core*v.y),v.y*v.y*core);
+      gl_FragColor=vec4(mix(vec3(1.,.28,.06),vec3(1.,.9,.68),core*v.y),pow(v.y,1.4)*core*power);
     }`,
     }),
   );
@@ -168,6 +170,7 @@ export function simulate() {
   const sun = new T.DirectionalLight(0xfff3df, 3.4);
   sun.position.set(-9, 4, 5);
   const { ship, flame } = eagle();
+  const effects = flightEffects(ship, flame);
   const rim = new T.DirectionalLight(0xc6dcff, 2.8);
   rim.position.set(5, 3, -6);
   scene.add(ship, sun, rim, new T.HemisphereLight(0xe1ecff, 0x756351, 0.92));
@@ -179,7 +182,8 @@ export function simulate() {
       3,
     ),
   );
-  scene.add(new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 })));
+  const sky = new T.Points(stars, new T.PointsMaterial({ size: 1.4, color: 0x8594a7 }));
+  scene.add(sky);
   const updateLandscape = landscape(scene, canvas.dataset.earth!, () => renderer.render(scene, camera));
   const markers = new T.Group();
   scene.add(markers);
@@ -208,41 +212,63 @@ export function simulate() {
     running = false,
     last = 0,
     frame = 0;
-  function render() {
+  let contact = -1,
+    impact = 0,
+    tilt = 0,
+    firing = false;
+  function render(dt = 0) {
     const height = innerHeight,
       width = innerWidth;
-    const intro = !running;
+    const intro = !running && contact < 0;
     const portrait = introLayout.matches;
     const ready = document.body.dataset.phase === 'ready';
     const top = Math.min(0.36, (height <= 610 ? 116 : 174) / height);
     const bottom = height <= 550 ? 0.19 : 0.04 + 80 / height;
+    const visual = effects.update(
+      dt,
+      elapsed + Math.max(0, contact),
+      x,
+      y,
+      vy,
+      angle,
+      tilt,
+      firing,
+      top,
+      bottom,
+      width / height,
+      contact,
+      impact,
+    );
     const span = intro
       ? portrait
         ? Math.max(ready ? 26 : 36, (10 * height) / width)
         : Math.max(ready ? 12 : 14, (17 * height) / width)
-      : Math.max(21, (y + 7) / (1 - top - bottom), ((17 + Math.abs(x) * 2) * height) / width);
+      : visual.span;
     camera.left = (-span * width) / height / 2;
     camera.right = -camera.left;
     camera.top = span / 2;
     camera.bottom = -span / 2;
     camera.position.y = intro
       ? y + 2.7 - span * (portrait ? (ready ? 0.26 : 0.2) : ready ? 0.025 : -0.06)
-      : span * (0.5 - bottom);
-    camera.position.x = intro ? x + (portrait ? 0 : camera.left * 0.46) : 0;
-    markers.visible = running;
+      : span * (0.5 - bottom) + visual.offset;
+    camera.position.x = intro ? x + (portrait ? 0 : camera.left * 0.46) : visual.pan;
+    markers.visible = !intro;
+    sky.scale.setScalar(span / 85);
+    sky.position.set(camera.position.x * 0.96, camera.position.y - span * 0.46, -45 + 45 * sky.scale.z);
     camera.updateProjectionMatrix();
-    ship.position.set(x, y + 2.7, 0);
-    ship.rotation.set(0.08, intro ? 0.34 : 0.14, -angle, 'ZXY');
+    if (intro) ship.rotation.set(0.08, 0.34, -angle, 'ZXY');
     updateLandscape(
       camera,
       intro,
       x,
       y,
-      flame.visible,
+      visual.power,
       last,
       portrait,
       document.body.dataset.phase === 'landed',
       intro && !ready,
+      contact,
+      impact,
     );
     renderer.render(scene, camera);
     [
@@ -284,10 +310,14 @@ export function simulate() {
   function clear() {
     held.clear();
     buttons.forEach((b) => b.classList.remove('active'));
-    flame.visible = false;
+    firing = false;
+    tilt = 0;
   }
   function reset(play: boolean) {
     cancelAnimationFrame(frame);
+    contact = -1;
+    impact = 0;
+    effects.reset();
     clear();
     level = levels[selected];
     document.body.dataset.phase = play ? 'flight' : 'ready';
@@ -317,10 +347,10 @@ export function simulate() {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     elapsed += dt;
-    const direction = Number(held.has(keys[2])) - Number(held.has(keys[0]));
-    angle += (direction * 0.48 - angle) * (1 - Math.exp(-5 * dt));
-    flame.visible = held.has(keys[1]) && fuel > 0;
-    const thrust = flame.visible && dt > 0 ? Math.min(thrustPower, fuel / (level.burn * dt)) : 0;
+    tilt = Number(held.has(keys[2])) - Number(held.has(keys[0]));
+    angle += (tilt * 0.48 - angle) * (1 - Math.exp(-5 * dt));
+    firing = held.has(keys[1]) && fuel > 0;
+    const thrust = firing && dt > 0 ? Math.min(thrustPower, fuel / (level.burn * dt)) : 0;
     fuel = Math.max(0, fuel - thrust * dt * level.burn);
     vx += Math.sin(angle) * thrust * dt;
     vy += (Math.cos(angle) * thrust - 1.62) * dt;
@@ -346,7 +376,7 @@ export function simulate() {
         : en
           ? 'The Eagle has landed'
           : 'El Eagle ha aterrizado';
-      document.body.dataset.phase = reason ? 'failed' : 'landed';
+      const result = reason ? 'failed' : 'landed';
       phase.textContent = reason
         ? en
           ? 'Flight report · Retry'
@@ -390,7 +420,6 @@ export function simulate() {
         const improved = best(points);
         message.textContent = `${points} / 1000 · ${elapsed.toFixed(1)} s${improved ? (en ? ' · New best!' : ' · ¡Nuevo récord!') : ''}`;
       }
-      panel.hidden = false;
       action.textContent = reason
         ? en
           ? 'Try again'
@@ -398,9 +427,28 @@ export function simulate() {
         : en
           ? 'Fly again'
           : 'Volver a volar';
-      start.focus({ preventScroll: true });
+      function finish() {
+        contact = -1;
+        effects.reset();
+        document.body.dataset.phase = result;
+        panel.hidden = false;
+        start.focus({ preventScroll: true });
+        render();
+      }
+      if (y > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+      impact = reason ? Math.min(1, Math.hypot(vy, vx) / 10 + 0.18) : 0;
+      contact = 0;
+      function touchdown(stamp: number) {
+        const delta = Math.min(0.08, (stamp - last) / 1000);
+        last = stamp;
+        contact += delta;
+        if (contact >= 0.85) return finish();
+        render(delta);
+        frame = requestAnimationFrame(touchdown);
+      }
+      frame = requestAnimationFrame(touchdown);
     } else frame = requestAnimationFrame(step);
-    render();
+    render(dt);
   }
   function press(i: number, on: boolean) {
     if (!running || i < 0) return;

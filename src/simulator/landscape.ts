@@ -55,9 +55,51 @@ function terrain() {
 
 export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) {
   const surface = terrain();
+  const rocks = new T.InstancedMesh(
+    new T.DodecahedronGeometry(1),
+    new T.MeshStandardMaterial({ color: 0x77777e, flatShading: true }),
+    180,
+  );
+  const stone = new T.Object3D();
+  for (let i = 0; i < rocks.count; i++) {
+    const z = 2 + T.MathUtils.seededRandom() * 7;
+    const x = (T.MathUtils.seededRandom() - 0.5) * 60;
+    const size = 0.04 + T.MathUtils.seededRandom() ** 3 * 0.38;
+    stone.position.set(x, -z * 0.19 - 0.022 * Math.max(0, z - 6) ** 2, z);
+    stone.rotation.set(0, i * 0.3, i * 0.71);
+    stone.scale.set(size * 1.5, size * 0.65, size);
+    stone.updateMatrix();
+    rocks.setMatrixAt(i, stone.matrix);
+  }
+  const fragments = new T.InstancedMesh(new T.IcosahedronGeometry(1), rocks.material, 24);
+  fragments.frustumCulled = false;
+  const mountains = new T.Mesh(
+    new T.PlaneGeometry(180, 8, 360, 30),
+    new T.MeshStandardMaterial({ color: 0x464b54, side: T.DoubleSide }),
+  );
+  const ridge = mountains.geometry.attributes.position;
+  for (let i = 0; i < ridge.count; i++) {
+    const x = ridge.getX(i);
+    const d = (ridge.getY(i) + 4) / 8;
+    const crest =
+      6 +
+      1.1 * Math.sin(x * 0.21) +
+      0.76 * Math.sin(x * 0.48 + d * 3) +
+      0.44 * Math.sin(x * 1.12 - d * 6);
+    ridge.setY(i, crest * Math.sin(Math.PI * d * 0.78) + 0.65 * T.MathUtils.seededRandom());
+    ridge.setZ(i, 4 - d * 12);
+  }
+  mountains.geometry.computeVertexNormals();
   const { globe: earth, flight } = createEarth(earthUrl, redraw);
   const dustGeometry = new T.BufferGeometry();
-  const grains = new T.BufferAttribute(new Float32Array(180 * 3), 3);
+  const grains = new T.BufferAttribute(new Float32Array(420 * 3), 3);
+  const paths = Array.from({ length: grains.count }, () => ({
+    phase: T.MathUtils.seededRandom(),
+    speed: 0.001 + T.MathUtils.seededRandom() * 0.0014,
+    range: 2 + T.MathUtils.seededRandom() * 7,
+    rise: 0.35 + T.MathUtils.seededRandom() ** 2 * 4.6,
+    depth: T.MathUtils.seededRandom(),
+  }));
   dustGeometry.setAttribute('position', grains);
   const dust = new T.Points(
     dustGeometry,
@@ -75,19 +117,43 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
       fragmentShader: `varying vec2 v;uniform float density;void main(){gl_FragColor=vec4(.01,.013,.02,density*(1.-smoothstep(.08,.5,length(v-.5))));}`,
     }),
   );
-  scene.add(surface, earth, dust, shadow);
+  scene.add(surface, earth, dust, shadow, rocks, fragments, mountains);
   return (
     camera: T.OrthographicCamera,
     intro: boolean,
     x: number,
     y: number,
-    thrust: boolean,
+    power: number,
     time: number,
     portrait: boolean,
     landed: boolean,
     report: boolean,
+    contact: number,
+    impact: number,
   ) => {
     const span = camera.top * 2;
+    rocks.visible = mountains.visible = !intro;
+    const distance = Math.max(0.76, span / 55);
+    mountains.scale.set(Math.max(1, camera.right / 80), distance, 1);
+    mountains.position.set(camera.position.x * 0.72, 1.8 * distance, -35);
+    rocks.scale.y = Math.max(0.68, span / 52);
+    fragments.visible = contact >= 0 && impact > 0 && !reduced.matches;
+    if (fragments.visible) {
+      for (let i = 0; i < fragments.count; i++) {
+        const side = i % 2 ? 1 : -1;
+        const t = Math.min(1, contact / (0.4 + 0.06 * (i % 8)));
+        stone.position.set(
+          x + side * (1 + t * (2 + (i % 5)) * impact),
+          -0.55 + 4 * t * (1 - t) * impact * (0.35 + (i % 4) * 0.4),
+          3.2,
+        );
+        stone.scale.setScalar((0.045 + 0.02 * (i % 4)) * (1 - t * t));
+        stone.rotation.set(t * 8, i, t * 10);
+        stone.updateMatrix();
+        fragments.setMatrixAt(i, stone.matrix);
+      }
+      fragments.instanceMatrix.needsUpdate = true;
+    }
     flight(!intro);
     const radius = Math.min(
       camera.right * (portrait && intro ? 0.139 : 0.169),
@@ -109,16 +175,25 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
     shadow.material.uniforms.density.value = 0.84 * (1 - y / 16);
     surface.scale.set(
       Math.max(1, camera.right / 75),
-      intro ? span / (landed && portrait ? 72 : 32) : Math.max(1, span / 52),
+      intro ? span / (landed && portrait ? 72 : 32) : Math.max(0.68, span / 52),
       1,
     );
-    dust.visible = thrust && y < 6 && !reduced.matches;
+    const wash =
+      contact >= 0 ? (1 - contact / 0.85) ** 2 : power * (1 - T.MathUtils.smoothstep(y, 0, 6));
+    dust.visible = wash > 0.01 && !reduced.matches;
     if (!dust.visible) return;
-    dust.material.opacity = 0.65 * (1 - y / 6);
+    dust.material.opacity = 0.52 * wash;
+    dust.material.size = Math.min(3, 1.1 + 23 / span);
     for (let i = 0; i < grains.count; i++) {
-      const t = (time * 0.0015 + i * 0.618) % 1;
+      const path = paths[i];
+      const t = (time * path.speed + path.phase) % 1;
       const side = i % 2 ? 1 : -1;
-      grains.setXYZ(i, x + side * t * (4 + (i % 6)), t * (1 - t) * (1 + (i % 7)) - 0.22, 2.5);
+      grains.setXYZ(
+        i,
+        x + side * (t + Math.max(0, contact)) * path.range,
+        t * (1 - t) * path.rise - path.depth * 0.5,
+        2.5 + path.depth,
+      );
     }
     grains.needsUpdate = true;
   };
