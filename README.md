@@ -16,6 +16,10 @@ Con Node.js 24.21 y npm 11, ejecuta `npm ci` para instalar las versiones fijadas
 
 `npm run check` revisa los tipos. `npm run build` ejecuta esa revisión y genera ambas páginas en `dist/`. Usa `npm run preview` para comprobar la compilación.
 
+### Dependencias de SVGO
+
+Astro 7.5.3 utiliza SVGO 4.1.0. Mientras esa versión solicite `css-select` 6 y `css-what` 7, `overrides` fija solo en su árbol `css-select` 7.0.0 y `css-what` 8.1.0. El archivo de bloqueo también resuelve `domutils` 4.1.2. Estas versiones mayores exceden los rangos declarados por SVGO. Al actualizarlo, prueba retirar el ajuste, regenera el archivo de bloqueo con `npm install` y comprueba `npm audit`, `npm run build` y los SVG de Saturn V y del viaje.
+
 - [Dirección visual](DESIGN.md)
 - [Plan de desarrollo](ROADMAP.md)
 - [Guía de colaboración](AGENTS.md)
