@@ -40,7 +40,7 @@ NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content
 
 ### Mapa de la Base de la Tranquilidad
 
-**Portada experimental:** `/?moon=photo` conserva la fotografía y `/?moon=3d` solicita WebGL 2 incluso si el navegador considera lenta la aceleración gráfica. Ambos modos respetan la pausa del cielo y el movimiento reducido. Por defecto la fotografía aparece primero. Solo se solicita Three.js si la portada está visible, el contexto gráfico está disponible y el navegador no avisa de ahorro de datos o conexión 2G.
+**Portada 3D:** La fotografía aparece primero y se conserva como respaldo. Por defecto se carga Three.js si la portada está visible, el contexto gráfico está disponible y el navegador no avisa de ahorro de datos o conexión 2G. Para comparar, `/?moon=photo` conserva la fotografía y `/?moon=3d` solicita WebGL 2 incluso si el navegador considera lenta la aceleración gráfica. Ambos modos respetan la pausa del cielo y el movimiento reducido.
 
 Texturas derivadas de [CGI Moon Kit, NASA/GSFC, Ernie Wright, LROC/ASU y LOLA](https://svs.gsfc.nasa.gov/4720/). Se recortó el intervalo de longitud de −108° a +108° del mosaico `lroc_color_poles_8k.tif` y de la elevación `ldem_16_uint.tif` (0,5 m por unidad). Los WebP de 1728 y 3456 píxeles de ancho combinan brillo en el canal verde y pendientes del terreno en rojo y azul. El shader modifica las normales de la esfera para iluminar los cráteres. El relieve se exagera visualmente y no altera la silueta. La luz y el giro son ilustrativos, sin correspondencia con una fecha astronómica.
 

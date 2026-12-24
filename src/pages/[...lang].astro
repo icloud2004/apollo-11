@@ -84,7 +84,6 @@ const t = messages[language].page;
             <p>{text}</p>
           </article>
         ))}
-        <a href="#crew-title">{t.meet}</a>
       </section>
       <Crew language={language} />
       <Saturn language={language} />
@@ -103,9 +102,7 @@ const t = messages[language].page;
         <p>
           {t.author} <a href="https://github.com/icloud2004">EmilioCDZ</a>
         </p>
-        <a href="https://github.com/icloud2004/apollo-11">
-          {t.code} <span aria-hidden="true">↗</span>
-        </a>
+        <a href="https://github.com/icloud2004/apollo-11">{t.code}</a>
       </div>
       <div>
         <h2>{t.sources}</h2>

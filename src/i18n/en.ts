@@ -47,7 +47,6 @@ export const en = {
     intro: 'The first human journey to the lunar surface.',
     explore: 'Explore the mission',
     month: 'July 1969',
-    meet: 'Meet the crew',
     independent: 'An independent interactive documentary.',
     author: 'Design and development:',
     code: 'Source code on GitHub',
@@ -93,7 +92,7 @@ export const en = {
       'The F-1 engines burned refined kerosene with liquid oxygen. They ignited on pad 39A before liftoff. The four outer engines shut down 2 min 42 s into the flight.',
     diagram: 'Saturn V components',
     height: '110.6 m',
-    back: 'Back to diagram',
+    back: 'Back to Saturn V',
     source: 'Source: NASA. Illustrative diagram.',
   },
   launch: {

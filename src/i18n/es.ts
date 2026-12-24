@@ -45,7 +45,6 @@ export const es = {
     intro: 'El primer viaje humano a la superficie lunar.',
     explore: 'Explorar la misión',
     month: 'Julio de 1969',
-    meet: 'Conocer a la tripulación',
     independent: 'Documental interactivo independiente.',
     author: 'Diseño y desarrollo:',
     code: 'Código en GitHub',
@@ -91,7 +90,7 @@ export const es = {
       'Los F-1 quemaban queroseno refinado y oxígeno líquido. Se encendieron en la plataforma 39A antes del despegue. Los cuatro motores exteriores se apagaron a los 2 min 42 s de vuelo.',
     diagram: 'Partes del Saturn V',
     height: '110,6 m',
-    back: 'Volver al diagrama',
+    back: 'Volver al Saturn V',
     source: 'Fuente: NASA. Esquema ilustrativo.',
   },
   launch: {

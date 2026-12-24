@@ -145,7 +145,7 @@ const parts = [
       ))}
     </nav>
     <div class="notes">
-      {parts.map(({ id, title, text, label, specs }) => (
+      {parts.map(({ id, title, text, specs }) => (
         <section id={id} tabindex="-1">
           <h3>{title}</h3>
           <p>{text}</p>
@@ -159,7 +159,7 @@ const parts = [
             />
           )}
           <a href="#saturn-title">
-            {t.back} · {label}
+            <span aria-hidden="true">↑</span> {t.back}
           </a>
         </section>
       ))}
@@ -265,7 +265,25 @@ const parts = [
       font-size: clamp(1rem, 1.4vw, 1.25rem);
     }
     .notes a {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      gap: 0.5rem;
+      color: var(--secondary);
+      text-decoration: none;
       font-size: 0.875rem;
+    }
+    .notes a span {
+      color: var(--signal);
+      font-size: 1.2rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .notes a span {
+        transition: translate 180ms ease-out;
+      }
+      .notes a:is(:hover, :focus-visible) span {
+        translate: 0 -3px;
+      }
     }
     @media (max-width: 720px), (max-height: 480px) {
       .explorer {
@@ -314,6 +332,9 @@ const parts = [
       }
     }
     @media (max-height: 650px) {
+      .notes a {
+        display: inline-flex;
+      }
       .diagram::before {
         display: none;
       }
@@ -360,6 +381,7 @@ const parts = [
         padding-block: 1rem;
       }
       .notes a {
+        display: none;
         scroll-margin-top: 0;
       }
     }

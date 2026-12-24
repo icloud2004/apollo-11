@@ -24,6 +24,6 @@
 - [x] 16.6 · Completar el pie de página y los créditos.
 - [x] Optimizar la carga móvil del cielo y las transiciones de capítulos.
 - [x] Integrar la pista continua de Matio888 con pausa automática durante los vídeos.
-- [ ] Comparar la portada fotográfica y el experimento de Luna 3D antes de elegir la versión definitiva.
+- [x] Adoptar la Luna 3D con respaldo fotográfico y simplificar los enlaces secundarios.
 - [x] Refinar la iluminación y el movimiento de la Luna y animar el indicador de sonido.
 - [ ] Desplegar en Vercel y comprobar el dominio público.

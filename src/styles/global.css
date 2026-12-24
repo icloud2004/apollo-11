@@ -453,9 +453,34 @@ footer.container {
   color: var(--secondary);
   font-size: 0.875rem;
 }
-main a[href^='https://']:hover,
-footer a:hover {
+:is(main, footer) a[href^='https://']:not(p a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2rem;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.25em;
+}
+:is(main, footer) a[href^='https://']:not(p a)::after {
+  content: '↗' / '';
+  color: var(--signal);
+  font-size: 1rem;
+}
+:is(main, footer) a[href^='https://']:is(:hover, :focus-visible) {
   color: var(--moon);
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(main, footer) a[href^='https://'],
+  :is(main, footer) a[href^='https://']::after {
+    transition:
+      color 180ms,
+      text-decoration-color 180ms,
+      translate 180ms ease-out;
+  }
+  :is(main, footer) a[href^='https://']:is(:hover, :focus-visible)::after {
+    translate: 2px -2px;
+  }
 }
 footer.container {
   display: grid;
@@ -481,7 +506,8 @@ footer .signature {
 footer p {
   margin: 0;
 }
-footer > div > a {
+footer > div > a,
+footer > div > a[href^='https://']:not(p a) {
   display: flex;
   width: fit-content;
   gap: 0.5rem;
