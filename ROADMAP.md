@@ -43,3 +43,13 @@
 - [x] Girar la superficie lunar con el ratón o el dedo y explorar la cara oculta.
 - [x] Elegir y guardar el nivel de animación y explorar el cielo con gestos táctiles.
 - [x] Sincronizar el Saturn V en escritorio y el recorrido Tierra-Luna en móvil con la lectura de cada bloque.
+- [x] Renovar los créditos bilingües con enlaces a las fuentes, licencias y tecnologías.
+- [x] Incorporar a la portada la Tierra con giro automático, nubes y halo atmosférico. Mantener el arrastre exclusivo de la Luna.
+- [x] Coordinar la entrada de la portada con el cielo en cinco planos y respetar la preferencia de movimiento reducido.
+
+## Fase 22 · Documentación de GitHub
+
+- [x] Actualizar los README en español e inglés con las funciones de [la versión publicada](https://github.com/icloud2004/apollo-11/pull/5).
+- [x] Renovar las capturas de portada y EAGLE en ambos idiomas e incorporar las de créditos.
+- [x] Enlazar los resultados de las pruebas de la rama principal desde ambos README.
+- [x] Auditar la portada pública con Lighthouse y publicar las medianas de tres ejecuciones por perfil.

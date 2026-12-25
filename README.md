@@ -1,17 +1,20 @@
 # Apollo 11
 
-[Ver el documental](https://apollo-11-phi.vercel.app/) · [Pilotar el Eagle](https://apollo-11-phi.vercel.app/eagle/)
+[Ver el documental](https://apollo-11-phi.vercel.app/) · [Pilotar el Eagle](https://apollo-11-phi.vercel.app/eagle/) · [Créditos](https://apollo-11-phi.vercel.app/#credits)
 
 [![CI](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml) ![Astro 7](https://img.shields.io/badge/Astro-7-25292e) ![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178c6) ![Three.js r188](https://img.shields.io/badge/Three.js-r188-25292e)
 
-**Español** · [English](README.en.md) · [Guía técnica](docs/guia.md) · [Fuentes y licencias](docs/guia.md#fuentes-y-licencia)
+[![Abrir en Vercel](https://img.shields.io/badge/Vercel-Producci%C3%B3n-161b22)](https://apollo-11-phi.vercel.app/) [![Pruebas de Playwright](https://img.shields.io/badge/Pruebas-Playwright-236b42)](tests)
+
+**Español** · [English](README.en.md) · [Guía técnica](docs/guia.md) · [Historial de mejoras](ROADMAP.md) · [Fuentes y licencias](docs/guia.md#fuentes-y-licencia)
 
 ¿Qué ocurrió entre el despegue del Saturn V y el primer paso de Neil Armstrong, 109 horas después? Este documental interactivo sigue a los tres astronautas desde Florida hasta su regreso al Pacífico. Combina grabaciones de la misión, fotografía de archivo y diagramas en nueve capítulos, en español e inglés.
 
-![Portada de Apollo 11 con el disco lunar iluminado sobre el campo estelar](docs/images/cover-es.webp)
+[![La Tierra sobre el título Apollo 11 y la Luna iluminada a la derecha](docs/images/cover-es.webp)](https://apollo-11-phi.vercel.app/)
 
 ## Explorar la misión
 
+- **Portada:** arrastra la Luna para explorar la cara oculta. La Tierra gira sola al fondo. En el menú de animaciones puedes pausar el cielo o reducir el movimiento.
 - **Saturn V:** selecciona una etapa del cohete para ver cómo contribuyó al vuelo.
 - **Rumbo a la Luna:** sigue la trayectoria y localiza la corrección de rumbo que duró solo 3,13 segundos. El reloj MET de la cabecera indica el tiempo transcurrido desde el despegue hasta cada hito.
 - **Alunizaje:** salta a las llamadas de altitud en el vídeo del descenso y escucha la confirmación del aterrizaje.
@@ -27,7 +30,7 @@ Tras escuchar el descenso real, puedes tomar los mandos a **38 metros de la supe
 
 Usa **↑** para encender el motor y **← →** para inclinar el módulo, o toca los controles en pantalla. Aterriza entre las marcas naranjas con un máximo de **2 m/s en vertical, 1 m/s en horizontal y 8° de inclinación**. El navegador guarda tu mejor puntuación por nivel, hasta 1000 puntos.
 
-La Luna 3D de la portada y el juego requieren WebGL 2. Sin él, la portada muestra el cielo y el texto, y puedes recorrer el documental.
+La Tierra y la Luna en 3D y el simulador requieren WebGL 2. Sin él, la portada muestra el cielo y el texto, y puedes recorrer el documental.
 
 ## Ejecutar en local
 
@@ -55,11 +58,12 @@ Acceso directo al simulador: [español](http://localhost:4321/eagle/) · [inglé
 | Separar los controles de la cámara | [El vuelo](src/simulator/game.ts) se calcula en dos dimensiones con gravedad de 1,62 m/s². [La cámara y los efectos](src/simulator/flight.ts) se animan en Three.js sin alterar las colisiones. |
 | Distinguir el tiempo histórico del tiempo de reproducción | [Los datos de misión](src/data/mission.ts) separan las horas desde el despegue de los segundos dentro de cada fragmento de vídeo. |
 | Mantener el recorrido accesible | [GSAP](src/animations/mission.ts) adapta las animaciones a las preferencias de movimiento. El [reproductor](src/components/MissionVideo.astro) conserva los controles nativos cuando JavaScript está desactivado. |
-| Limitar la carga inicial | La portada usa AVIF con tamaños adaptativos. Las fotos posteriores se cargan bajo demanda y los vídeos usan `preload="none"`. |
+| Dar profundidad al cielo | [Canvas](src/animations/sky.ts) combina polvo estelar y cuatro capas de estrellas, hasta 1800 según el tamaño de pantalla. Los halos se generan una sola vez y se reutilizan. |
+| Limitar la carga inicial | La [Tierra](src/simulator/earth.ts) usa mapas WebP de 768 × 384 px de la superficie y las nubes. Las fotos posteriores se cargan bajo demanda y los vídeos usan `preload="none"`. |
 
 ## Pruebas y rendimiento
 
-[GitHub Actions](.github/workflows/ci.yml) verifica el formato, ESLint, los tipos, la compilación y las [pruebas de Playwright](tests). La ejecución local de referencia cubrió Edge, móvil simulado, Firefox y WebKit: **176 pruebas superadas y 8 omitidas** por depender del navegador o de los controles táctiles.
+[GitHub Actions](.github/workflows/ci.yml) verifica el formato, ESLint, los tipos y la compilación. Las [pruebas de Playwright](tests) cubren Edge, móvil simulado, Firefox y WebKit. [Consultar resultados de la rama principal](https://github.com/icloud2004/apollo-11/actions/workflows/ci.yml?query=branch%3Amain).
 
 ```sh
 npm run lint
@@ -73,12 +77,16 @@ Los perfiles de escritorio y móvil usan Microsoft Edge instalado. Para usar Chr
 
 | Lighthouse | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Móvil | 93 | 100 | 100 | 100 | 2,5 s |
-| Escritorio | 100 | 100 | 100 | 100 | 0,6 s |
+| Móvil | 80 | 100 | 100 | 100 | 1,27 s |
+| Escritorio | 97 | 100 | 100 | 100 | 0,42 s |
 
-Medianas de tres pasadas locales por perfil con Lighthouse 13.9.1 en Edge y SwiftShader, [versión 150221c](https://github.com/icloud2004/apollo-11/commit/150221c), ruta `/`. El LCP mide cuánto tarda en aparecer el elemento de contenido más grande de la vista inicial.
+Medianas de tres auditorías por perfil con Lighthouse 13.9.1 en Edge con SwiftShader sobre la [portada pública en español](https://apollo-11-phi.vercel.app/) de la [versión fc8c693](https://github.com/icloud2004/apollo-11/commit/fc8c693). El LCP mide cuánto tarda en aparecer el elemento de contenido más grande de la vista inicial. Son mediciones de laboratorio; en móvil el rendimiento varió entre 76 y 85.
 
 ## Créditos
+
+[![Créditos con enlaces a los archivos de la misión, fotografías, sonido y tecnologías](docs/images/credits-es.webp)](https://apollo-11-phi.vercel.app/#credits)
+
+La Tierra combina datos de NASA Blue Marble y MODIS. Las nubes y el cielo estrellado son ilustrativos. [Procedencia y tratamiento de los mapas](docs/guia.md).
 
 Desarrollo: [EmilioCDZ](https://github.com/icloud2004). Relieve lunar: [NASA/GSFC, LROC y LOLA](https://svs.gsfc.nasa.gov/4720/). [Grabaciones de la NASA](https://www.nasa.gov/historical-sounds/): la voz de Armstrong procede del Apollo 11; el motor y el contacto usan fragmentos del transbordador como efectos ilustrativos. Música: [Matio888](https://freesound.org/people/Matio888/sounds/797831/), recodificada a 160 kb/s, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
