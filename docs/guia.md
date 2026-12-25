@@ -62,7 +62,9 @@ NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content
 
 **Portada 3D:** Al entrar en pantalla se solicita WebGL 2. Con ahorro de datos o conexión 2G se elige la textura más pequeña. La pausa del cielo y el movimiento reducido conservan la esfera estática. Sin WebGL 2 o si falla la textura, la portada mantiene el cielo y el texto. La fotografía lunar se utiliza únicamente en el diagrama de trayectoria.
 
-Texturas derivadas de [CGI Moon Kit, NASA/GSFC, Ernie Wright, LROC/ASU y LOLA](https://svs.gsfc.nasa.gov/4720/). Se recortó el intervalo de longitud de −108° a +108° del mosaico `lroc_color_poles_8k.tif` y de la elevación `ldem_16_uint.tif` (0,5 m por unidad). Los WebP de 1728, 2304 y 3456 píxeles de ancho combinan brillo en el canal verde y pendientes del terreno en rojo y azul. La versión intermedia se obtuvo reduciendo la de 3456 con Sharp (WebP, calidad 91, `smartSubsample`). El shader modifica las normales de la esfera para iluminar los cráteres. El relieve se exagera visualmente y no altera la silueta. La luz y el giro son ilustrativos, sin correspondencia con una fecha astronómica.
+Texturas globales derivadas de [CGI Moon Kit, NASA/GSFC, Ernie Wright, LROC/ASU y LOLA](https://svs.gsfc.nasa.gov/4720/). Los WebP de 2048, 3072 y 4608 píxeles de ancho combinan el brillo de `lroc_color_poles_8k.tif` en el canal verde y las pendientes de `ldem_16_uint.tif` (0,5 m por unidad) en rojo y azul. Para calcular la pendiente horizontal se unen los extremos del mapa. El shader modifica las normales de la esfera para iluminar los cráteres. El relieve se exagera visualmente y no altera la silueta. La luz y el giro son ilustrativos, sin correspondencia con una fecha astronómica.
+
+`src/animations/moonRotation.ts` convierte los gestos en rotación horizontal libre e inclinación limitada a ±60°. El arrastre deja el encuadre intacto. Con movimiento reducido o el cielo pausado se puede explorar manualmente sin inercia ni giro automático.
 
 Las métricas de la fase 19 corresponden a la versión anterior de la portada (commit `150221c`).
 

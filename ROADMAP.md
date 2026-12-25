@@ -40,3 +40,4 @@
 - [x] Actualizar la presentación bilingüe, las capturas y las métricas de referencia.
 - [x] Desplegar en Vercel y comprobar el [dominio público](https://apollo-11-phi.vercel.app/).
 - [x] Retirar la foto de portada y conservar el modelo 3D estático al pausar el cielo.
+- [x] Girar la superficie lunar con el ratón o el dedo y explorar la cara oculta.

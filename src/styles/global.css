@@ -144,12 +144,6 @@ body {
   overflow: clip;
 }
 
-.moon-track {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
 .moon-hit {
   position: absolute;
   inset: 0;
@@ -162,16 +156,11 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
-.moon-track[data-held] .moon-hit {
+.moon[data-rendered][data-held] .moon-hit {
   cursor: grabbing;
 }
 .mission .explore {
   pointer-events: auto;
-}
-.moon-track[data-moved] + .mission {
-  text-shadow:
-    0 1px 5px #000,
-    0 1px 14px #000;
 }
 .moon {
   --approach: 1;
@@ -227,20 +216,6 @@ body {
   );
   mask-image: radial-gradient(ellipse 38% 54% at 13% 31%, black, transparent);
   opacity: 0.72;
-}
-@media (prefers-reduced-motion: no-preference) {
-  #space:not([data-static]) ~ main .moon {
-    animation: lunar-drift 24s ease-in-out infinite alternate;
-  }
-  #space:not([data-scene='apollo']) ~ main .moon {
-    animation-play-state: paused;
-  }
-  @keyframes lunar-drift {
-    to {
-      translate: -0.65% 0.55%;
-      rotate: -0.45deg;
-    }
-  }
 }
 
 .mission {
