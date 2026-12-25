@@ -27,7 +27,7 @@ After listening to the original descent recording, take the controls **38 metres
 
 Hold **↑** for thrust and use **← →** to tilt, or use the touch controls. Land between the orange markers at or below **2 m/s vertically, 1 m/s horizontally and 8° of tilt**. Your browser saves your best score for each level, up to 1,000 points.
 
-The game requires WebGL 2. The documentary remains available without it, with a lunar photograph as the cover fallback.
+The 3D Moon on the cover and the game require WebGL 2. Without it, the cover shows the starfield and text, and the documentary remains available.
 
 ## Run locally
 
@@ -82,4 +82,4 @@ Medians of three local Lighthouse 13.9.1 runs per profile using Edge with SwiftS
 
 Development: [EmilioCDZ](https://github.com/icloud2004). Lunar terrain: [NASA/GSFC, LROC and LOLA](https://svs.gsfc.nasa.gov/4720/). [NASA recordings](https://www.nasa.gov/historical-sounds/): Armstrong’s voice comes from Apollo 11; the engine and touchdown effects use Space Shuttle clips for illustration. Music: [Matio888](https://freesound.org/people/Matio888/sounds/797831/), transcoded to 160 kb/s, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Independent educational project. Code: [MIT](LICENSE). Mission photography: NASA. Cover Moon: [FullMoon2010 by Gregory H. Revera](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), cropped, converted and shaded, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See the [archive sources, adaptations and third-party licenses](docs/guia.md#fuentes-y-licencia).
+Independent educational project. Code: [MIT](LICENSE). Mission photography: NASA. Moon in the trajectory diagram: [FullMoon2010 by Gregory H. Revera](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), cropped, converted and shaded, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See the [archive sources, adaptations and third-party licenses](docs/guia.md#fuentes-y-licencia).

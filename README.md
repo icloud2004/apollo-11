@@ -27,7 +27,7 @@ Tras escuchar el descenso real, puedes tomar los mandos a **38 metros de la supe
 
 Usa **↑** para encender el motor y **← →** para inclinar el módulo, o toca los controles en pantalla. Aterriza entre las marcas naranjas con un máximo de **2 m/s en vertical, 1 m/s en horizontal y 8° de inclinación**. El navegador guarda tu mejor puntuación por nivel, hasta 1000 puntos.
 
-El juego requiere WebGL 2. Puedes recorrer el documental sin él: la portada conserva una fotografía lunar de respaldo.
+La Luna 3D de la portada y el juego requieren WebGL 2. Sin él, la portada muestra el cielo y el texto, y puedes recorrer el documental.
 
 ## Ejecutar en local
 
@@ -82,4 +82,4 @@ Medianas de tres pasadas locales por perfil con Lighthouse 13.9.1 en Edge y Swif
 
 Desarrollo: [EmilioCDZ](https://github.com/icloud2004). Relieve lunar: [NASA/GSFC, LROC y LOLA](https://svs.gsfc.nasa.gov/4720/). [Grabaciones de la NASA](https://www.nasa.gov/historical-sounds/): la voz de Armstrong procede del Apollo 11; el motor y el contacto usan fragmentos del transbordador como efectos ilustrativos. Música: [Matio888](https://freesound.org/people/Matio888/sounds/797831/), recodificada a 160 kb/s, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Proyecto educativo independiente. Código bajo [MIT](LICENSE). Fotografías de misión: NASA. Luna de portada: [FullMoon2010, Gregory H. Revera](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), recortada, convertida y sombreada, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Archivo, adaptaciones y licencias de terceros](docs/guia.md#fuentes-y-licencia).
+Proyecto educativo independiente. Código bajo [MIT](LICENSE). Fotografías de misión: NASA. Luna del diagrama de trayectoria: [FullMoon2010, Gregory H. Revera](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), recortada, convertida y sombreada, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [Archivo, adaptaciones y licencias de terceros](docs/guia.md#fuentes-y-licencia).

@@ -16,7 +16,7 @@ En el simulador, solo el combustible tiene una barra. Las lecturas peligrosas ca
 
 El sombreado exterior de la portada se desvanece desde un 60 % de opacidad. La sombra interior sigue el disco en ambas versiones. En móvil, la máscara inferior se funde con el cielo antes del título.
 
-La Luna 3D gira ±15° en ciclos de 90 segundos bajo una luz fija. La deriva y el acercamiento al desplazarse se mantienen también en la fotografía de respaldo. Solo las estrellas reaccionan al cursor. La pausa del cielo detiene también el movimiento ambiental de la Luna. Las cinco barras responden a la pista con Web Audio. Sin analizador, una animación indica la reproducción. En pausa o con movimiento reducido permanecen estáticas.
+La Luna de portada se dibuja exclusivamente en 3D bajo una luz fija. El arrastre gira la superficie 360° en horizontal y hasta ±60° en vertical, manteniendo el disco en su sitio. Al soltarla, la oscilación de ±15° se reanuda de inmediato en ciclos de 65 segundos mientras se amortigua la inercia del gesto. Con el cielo pausado o movimiento reducido solo responde al arrastre. Las cinco barras responden a la pista con Web Audio. Sin analizador, una animación indica la reproducción. En pausa o con movimiento reducido permanecen estáticas.
 
 Los retratos, las miniaturas y las fotografías del regreso se funden con el fondo mediante máscaras CSS. Los ajustes de contraste y saturación son solo de presentación. El visor muestra las imágenes sin estos efectos.
 

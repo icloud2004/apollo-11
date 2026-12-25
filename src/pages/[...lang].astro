@@ -1,7 +1,5 @@
 ---
 import '../styles/global.css';
-import moon from '../moon.webp';
-import { Picture } from 'astro:assets';
 import Crew from '../components/Crew.astro';
 import Saturn from '../components/Saturn.astro';
 import Launch from '../components/Launch.astro';
@@ -43,18 +41,8 @@ const t = messages[language].page;
     <Chapters language={language} />
     <main>
       <section class="cover" id="apollo">
-        <!-- sizes refleja el ancho de .moon en global.css antes de la animación. -->
         <div class="moon" aria-hidden="true">
-          <Picture
-            src={moon}
-            alt=""
-            formats={['avif']}
-            fallbackFormat="webp"
-            quality={52}
-            widths={[480, 640, 840, 980, 1120, 1440, 1800]}
-            sizes="(max-aspect-ratio: 1/1) min(135vw, 83svh), (max-width: 700px) min(135vw, 83svh), min(78vw, 122svh)"
-            priority
-          />
+          <div class="moon-hit"></div>
         </div>
         <div class="container mission">
           <div class="intro">
