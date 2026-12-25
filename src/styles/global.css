@@ -144,6 +144,35 @@ body {
   overflow: clip;
 }
 
+.moon-track {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.moon-hit {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(49.9%);
+}
+.moon[data-rendered] .moon-hit {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.moon-track[data-held] .moon-hit {
+  cursor: grabbing;
+}
+.mission .explore {
+  pointer-events: auto;
+}
+.moon-track[data-moved] + .mission {
+  text-shadow:
+    0 1px 5px #000,
+    0 1px 14px #000;
+}
 .moon {
   --approach: 1;
   scale: var(--approach);
@@ -215,6 +244,7 @@ body {
 }
 
 .mission {
+  pointer-events: none;
   box-sizing: border-box;
   max-width: 100rem;
   min-height: 100svh;
@@ -536,6 +566,19 @@ footer a span {
     left: 12%;
     top: 12%;
     transform: none;
+  }
+  .moon-hit {
+    clip-path: inset(0 0 44% 0);
+  }
+  .moon[data-rendered] .moon-hit {
+    pointer-events: none;
+  }
+  .moon[data-rendered] .moon-hit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    clip-path: circle(49.9%);
+    pointer-events: auto;
   }
   .moon[data-rendered]::after {
     content: '';

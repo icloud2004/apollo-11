@@ -1,3 +1,5 @@
+import { enableMoonDrag } from './moonDrag';
+
 const moon = document.querySelector<HTMLElement>('.moon')!;
 const sky = document.querySelector<HTMLElement>('#space')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,6 +21,7 @@ async function update() {
     if (!context) return;
     const { createLunarScene } = await import('./lunarScene');
     scene = await createLunarScene(moon, canvas, context);
+    enableMoonDrag(moon, sky, reduced);
     await update();
   } catch {
     canvas.remove();
