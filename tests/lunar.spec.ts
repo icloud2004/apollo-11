@@ -1,5 +1,47 @@
 import { expect, test } from '@playwright/test';
 
+test('la Tierra deja pasar los gestos y gira automáticamente', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en/');
+  test.skip(
+    !(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))),
+    'Sin WebGL 2',
+  );
+  const earth = page.locator('.earth[data-rendered]');
+  await expect(earth).toBeVisible({ timeout: 15000 });
+  const box = (await earth.boundingBox())!;
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  await expect(earth).toHaveCSS('pointer-events', 'none');
+  expect(
+    await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.earth') === null, {
+      x,
+      y,
+    }),
+  ).toBe(true);
+  if (isMobile) {
+    const session = await page.context().newCDPSession(page);
+    await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: y - 85 }],
+    });
+    await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  } else {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 48, y + 12);
+    await expect(earth).not.toHaveAttribute('data-held', '');
+    await page.mouse.up();
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const sample = () => page.screenshot({ clip: { x: x - 10, y: y - 10, width: 20, height: 20 } });
+  const initial = await sample();
+  await expect.poll(async () => initial.equals(await sample())).toBe(false);
+});
+
 test('el arrastre gira la superficie sin mover el disco ni desplazar la página', async ({
   page,
   isMobile,
@@ -77,7 +119,7 @@ test('sin WebGL la portada mantiene el acceso al documental sin foto', async ({ 
   });
   await page.goto('/en/');
   await expect(page.locator('body')).toHaveAttribute('data-webgl', 'unavailable');
-  await expect(page.locator('.moon img, .moon canvas')).toHaveCount(0);
+  await expect(page.locator('.moon img, .moon canvas, .earth canvas')).toHaveCount(0);
   await expect(page.locator('.cover h1')).toBeVisible();
   await page.locator('.cover .explore').click();
   await expect(page).toHaveURL(/#mission$/);

@@ -1,7 +1,7 @@
 import type { Euler } from 'three';
 
-export function moonRotation(moon: HTMLElement, rotation: Euler, redraw: () => void) {
-  const hit = moon.querySelector<HTMLElement>('.moon-hit')!;
+export function moonRotation(body: HTMLElement, rotation: Euler, redraw: () => void) {
+  const hit = body.querySelector<HTMLElement>('.moon-hit')!;
   const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
   let pointer: number | undefined;
   let x = 0,
@@ -21,18 +21,18 @@ export function moonRotation(moon: HTMLElement, rotation: Euler, redraw: () => v
   function stop() {
     if (pointer !== undefined && hit.hasPointerCapture(pointer)) hit.releasePointerCapture(pointer);
     pointer = undefined;
-    moon.removeAttribute('data-held');
+    body.removeAttribute('data-held');
     vx = vy = 0;
   }
   hit.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0 || pointer !== undefined) return;
     pointer = event.pointerId;
     hit.setPointerCapture(pointer);
-    moon.setAttribute('data-held', '');
+    body.setAttribute('data-held', '');
     x = event.clientX;
     y = event.clientY;
     last = event.timeStamp;
-    sensitivity = Math.PI / moon.getBoundingClientRect().width;
+    sensitivity = Math.PI / body.getBoundingClientRect().width;
     vx = vy = 0;
   });
   hit.addEventListener('pointermove', (event) => {
@@ -52,7 +52,7 @@ export function moonRotation(moon: HTMLElement, rotation: Euler, redraw: () => v
     if (pointer !== event.pointerId) return;
     if (event.type !== 'pointerup' || event.timeStamp - last > 90) vx = vy = 0;
     pointer = undefined;
-    moon.removeAttribute('data-held');
+    body.removeAttribute('data-held');
     redraw();
   }
   hit.addEventListener('pointerup', release);

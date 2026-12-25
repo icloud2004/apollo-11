@@ -389,7 +389,9 @@ for (const lang of ['es', 'en']) {
       const footer = page.getByRole('contentinfo');
       await footer.evaluate((element) => element.scrollIntoView({ block: 'end' }));
       await expect(page.locator('#space')).toHaveAttribute('data-scene', 'credits');
-      await expect(footer.getByRole('heading')).toHaveCount(2);
+      await expect(footer.getByRole('heading')).toHaveCount(4);
+      await expect(footer.locator('.technology a')).toHaveCount(5);
+      await expect(footer.locator('a[href="#apollo"]')).toBeVisible();
       await expect(footer.getByRole('link', { name: 'EmilioCDZ' })).toHaveAttribute(
         'href',
         'https://github.com/icloud2004',
