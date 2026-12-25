@@ -12,7 +12,7 @@ import OrbitMark from './OrbitMark.astro';
   const aperture = layer.querySelector<HTMLElement>('.aperture')!;
   const back = document.querySelector<HTMLAnchorElement>('#back');
   const link = back ?? document.querySelector<HTMLAnchorElement>('#pilot')!;
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  import { reduced } from '../scripts/motion';
   const embedded = back && location.hash === '#documentary';
   const origin = document.referrer && new URL(document.referrer);
   const useHistory =
@@ -28,7 +28,7 @@ import OrbitMark from './OrbitMark.astro';
     layer.hidden = true;
   }
   async function animate(exit: boolean) {
-    if (!motion.matches || !layer.animate) return;
+    if (reduced.matches || !layer.animate) return;
     clear();
     layer.hidden = false;
     const duration = exit ? 620 : 780;

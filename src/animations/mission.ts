@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { reduced } from '../scripts/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import { animateIntro } from './intro';
@@ -18,11 +19,20 @@ ScrollTrigger.addEventListener('refresh', endMeasure);
 
 // GSAP revierte los estilos y elimina los disparadores si cambia la preferencia.
 const media = gsap.matchMedia();
-media.add('(prefers-reduced-motion: no-preference) and (min-height: 531px)', animateJourney);
 media.add('all', trackStages);
-media.add('(prefers-reduced-motion: no-preference)', animateTotals);
-media.add('(prefers-reduced-motion: no-preference)', animateChapters);
-media.add('(prefers-reduced-motion: no-preference)', () => {
+const effects = gsap.matchMedia();
+function syncMotion() {
+  effects.revert();
+  if (!reduced.matches) {
+    effects.add('(min-height: 531px)', animateJourney);
+    effects.add('all', animateTotals);
+    effects.add('all', animateChapters);
+    effects.add('all', animateDocumentary);
+  }
+}
+syncMotion();
+reduced.addEventListener('change', syncMotion);
+function animateDocumentary() {
   animateIntro();
   revealStages();
   for (const trigger of ['.recovery', '.epilogue']) {
@@ -50,11 +60,13 @@ media.add('(prefers-reduced-motion: no-preference)', () => {
     ease: 'none',
     scrollTrigger: { trigger: '.reunion', start: 'top bottom', end: 'center center', scrub: true },
   });
-});
+}
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     media.revert();
+    effects.revert();
+    reduced.removeEventListener('change', syncMotion);
     ScrollTrigger.removeEventListener('refreshInit', beginMeasure);
     ScrollTrigger.removeEventListener('refresh', endMeasure);
     endMeasure();

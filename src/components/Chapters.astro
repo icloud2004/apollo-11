@@ -108,6 +108,14 @@ const number = (n: number) => String(n).padStart(2, '0');
     </a>
   ))}
   <p class="met-key">MET · {t.page.met}</p>
+  <label class="motion-setting">
+    {t.page.motion}
+    <select id="motion-mode">
+      <option value="auto">{t.page.automatic}</option>
+      <option value="full">{t.page.fullMotion}</option>
+      <option value="reduce">{t.page.lessMotion}</option>
+    </select>
+  </label>
   <button
     id="sky-toggle"
     hidden
@@ -121,6 +129,7 @@ const number = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import { createSky } from '../animations/sky';
+  import { reduced as reducedMotion } from '../scripts/motion';
 
   const setChapter = createSky();
   const bar = document.querySelector<HTMLElement>('#chapter-bar')!;
@@ -146,7 +155,6 @@ const number = (n: number) => String(n).padStart(2, '0');
   });
 
   let active = -1;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function stopTitleMotion() {
     for (const element of [name, count]) {
       element.getAnimations().forEach((animation) => animation.cancel());
@@ -306,7 +314,7 @@ const number = (n: number) => String(n).padStart(2, '0');
     transform-origin: center;
     transition: transform 110ms linear;
   }
-  @media (prefers-reduced-motion: reduce) {
+  :where(html[data-motion='reduce']) {
     #ambience path {
       transform: none !important;
       transition: none;
@@ -440,6 +448,25 @@ const number = (n: number) => String(n).padStart(2, '0');
   #chapters button {
     font-size: 2rem;
   }
+  .motion-setting {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+    align-items: center;
+    font: 0.94rem var(--body);
+  }
+  #motion-mode {
+    color-scheme: dark;
+    background: var(--space);
+    color: var(--moon);
+    font: inherit;
+    min-height: 44px;
+    padding-inline: 0.65rem;
+    border: 1px solid #ffffff50;
+    border-radius: 0.375rem;
+    cursor: pointer;
+  }
   #chapters #sky-toggle {
     background: transparent;
     border: 0;
@@ -537,15 +564,13 @@ const number = (n: number) => String(n).padStart(2, '0');
       font-size: 0.78rem;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    #chapters:popover-open {
-      animation: chapter-entry var(--duration) ease-out;
-    }
-    @keyframes chapter-entry {
-      from {
-        transform: translateX(1.25rem);
-        opacity: 0.8;
-      }
+  :where(html[data-motion='full']) #chapters:popover-open {
+    animation: chapter-entry var(--duration) ease-out;
+  }
+  @keyframes chapter-entry {
+    from {
+      transform: translateX(1.25rem);
+      opacity: 0.8;
     }
   }
 </style>

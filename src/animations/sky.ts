@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { reduced } from '../scripts/motion';
 
 // Opacidad del cielo y de sus estrellas, por separado.
 const scenes: Record<string, [number, number]> = {
@@ -18,7 +19,6 @@ export function createSky() {
   const sky = document.querySelector<HTMLElement>('#space')!;
   const canvas = sky.querySelector('canvas')!;
   const ctx = canvas.getContext('2d');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.querySelector<HTMLButtonElement>('#sky-toggle')!;
   if (!ctx) return () => {};
   const dust = new Image();
@@ -180,21 +180,31 @@ export function createSky() {
     if (chapter === 'return') applyScene();
   });
   document.querySelectorAll('.epilogue, #credits').forEach((element) => closing.observe(element));
-  window.addEventListener(
-    'pointermove',
-    (event) => {
-      if (still() || event.pointerType !== 'mouse' || !width || !height) return;
-      hovering = true;
-      targetX = (event.clientX / width) * 2 - 1;
-      targetY = (event.clientY / height) * 2 - 1;
-      schedule();
-    },
-    { passive: true },
-  );
-  document.addEventListener('pointerleave', () => {
+  let releaseTimer = 0;
+  function point(event: PointerEvent) {
+    if (still() || !event.isPrimary || !width || !height) return;
+    clearTimeout(releaseTimer);
+    hovering = true;
+    targetX = (event.clientX / width) * 2 - 1;
+    targetY = (event.clientY / height) * 2 - 1;
+    schedule();
+  }
+  function leave() {
     hovering = false;
     targetX = targetY = 0;
     schedule();
+  }
+  function release(event: PointerEvent) {
+    if (!event.isPrimary || event.pointerType === 'mouse' || !hovering) return;
+    clearTimeout(releaseTimer);
+    releaseTimer = window.setTimeout(leave, 320);
+  }
+  window.addEventListener('pointerdown', point, { passive: true });
+  window.addEventListener('pointermove', point, { passive: true });
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  document.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') leave();
   });
   window.addEventListener(
     'scroll',

@@ -1,6 +1,7 @@
+import { reduced } from '../scripts/motion';
+
 const moon = document.querySelector<HTMLElement>('.moon')!;
 const sky = document.querySelector<HTMLElement>('#space')!;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let visible = false;
 let requested = false;
 let scene: Awaited<ReturnType<typeof import('./lunarScene').createLunarScene>> | undefined;
