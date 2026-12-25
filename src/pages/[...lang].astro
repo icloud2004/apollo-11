@@ -11,6 +11,8 @@ import Return from '../components/Return.astro';
 import Chapters from '../components/Chapters.astro';
 import Metadata from '../components/Metadata.astro';
 import OrbitMark from '../components/OrbitMark.astro';
+import { Image } from 'astro:assets';
+import earth from '../earth.webp';
 import OrbitTransition from '../components/OrbitTransition.astro';
 
 import { messages, type Locale } from '../i18n';
@@ -24,6 +26,13 @@ export function getStaticPaths() {
 
 const { language } = Astro.props;
 const t = messages[language].page;
+const technologies = [
+  ['astro', 'Astro', 'https://astro.build/'],
+  ['typescript', 'TypeScript', 'https://www.typescriptlang.org/'],
+  ['threedotjs', 'Three.js', 'https://threejs.org/'],
+  ['gsap', 'GSAP', 'https://gsap.com/'],
+  ['vercel', 'Vercel', 'https://vercel.com/'],
+];
 ---
 
 <!doctype html>
@@ -41,6 +50,7 @@ const t = messages[language].page;
     <Chapters language={language} />
     <main>
       <section class="cover" id="apollo">
+        <div class="earth" aria-hidden="true"></div>
         <div class="moon" aria-hidden="true">
           <div class="moon-hit"></div>
         </div>
@@ -86,41 +96,84 @@ const t = messages[language].page;
       <Return language={language} />
     </main>
     <footer class="container" id="credits">
-      <div>
+      <div class="credit-intro">
         <div class="signature">
           <OrbitMark /> Apollo 11
         </div>
-        <p>{t.independent}</p>
         <p>
           {t.author} <a href="https://github.com/icloud2004">EmilioCDZ</a>
         </p>
-        <a href="https://github.com/icloud2004/apollo-11">{t.code}</a>
-      </div>
-      <div>
-        <h2>{t.sources}</h2>
-        <a href="https://www.nasa.gov/mission/apollo-11/">NASA: Apollo 11</a>
-        <a href="https://www.nasa.gov/historical-sounds/">NASA: Historical Sounds</a>
-        <a href="https://apollojournals.org/alsj/a11/images11.html">Apollo Lunar Surface Journal</a>
-        <a href="https://svs.gsfc.nasa.gov/4720/">{t.mapCredit}</a>
-        <a href="https://freesound.org/people/Matio888/sounds/797831/" lang="en">
-          Ethereal Ambient Sound for Film
+        <a class="repository" href="https://github.com/icloud2004/apollo-11">
+          <img class="mark" src="/marks/github.svg" width="22" height="22" alt="" />
+          {t.code}
         </a>
-        <p>
-          Matio888 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-          <br />
-          {t.soundCredit}
-        </p>
       </div>
-      <div>
-        <h2>{t.credits}</h2>
-        <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg">{t.earth}</a>
-        <a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">
-          FullMoon2010, Gregory H. Revera
-        </a>
-        <p>
-          {t.credit} <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-        </p>
+      <div class="references">
+        <section>
+          <h2>
+            <Image src={earth} width={32} height={32} alt="" />
+            {t.sources}
+          </h2>
+          <a href="https://www.nasa.gov/mission/apollo-11/">NASA: Apollo 11</a>
+          <a href="https://www.nasa.gov/historical-sounds/">NASA: Historical Sounds</a>
+          <a href="https://apollojournals.org/alsj/a11/images11.html">Apollo Lunar Surface Journal</a>
+          <a href="https://svs.gsfc.nasa.gov/4720/">{t.mapCredit}</a>
+        </section>
+        <section>
+          <h2>
+            <img class="mark" src="/marks/wikimediacommons.svg" width="28" height="28" alt="" />
+            {t.credits}
+          </h2>
+          <a href="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg">
+            {t.earth}
+          </a>
+          <a href="https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg">
+            FullMoon2010, Gregory H. Revera
+          </a>
+          <p>
+            {t.credit} <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </p>
+        </section>
+        <section>
+          <h2>
+            <img class="mark" src="/marks/freesound.svg" width="28" height="28" alt="" />
+            {t.audioSource}
+          </h2>
+          <a href="https://freesound.org/people/Matio888/sounds/797831/" lang="en">
+            Ethereal Ambient Sound for Film
+          </a>
+          <p>
+            Matio888 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            <br />
+            {t.soundCredit}
+          </p>
+        </section>
+      </div>
+      <section class="technology">
+        <h2>{t.technologies}</h2>
+        <ul>
+          {technologies.map(([icon, name, url]) => (
+            <li>
+              <a href={url}>
+                {icon === 'gsap' ? (
+                  <img class="mark wordmark" src="/marks/gsap.svg" width="60" height="36" alt={name} />
+                ) : (
+                  <>
+                    <img class="mark" src={`/marks/${icon}.svg`} width="24" height="24" alt="" />
+                    {name}
+                  </>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div class="credit-end">
+        <p>{t.independent}</p>
         <a href="/fonts.txt">{t.licenses}</a>
+        <a href="#apollo">
+          {t.toTop} <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </footer>
     <script>

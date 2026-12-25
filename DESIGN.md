@@ -4,9 +4,13 @@ La fotografía de la misión guía la composición. La instrumentación de 1969 
 
 ## Portada
 
-Luna parcialmente iluminada a la derecha y título a la izquierda. En móvil, ajustar el recorte para que el texto conserve contraste. Mantener visibles el selector de idioma y la entrada al recorrido.
+Luna parcialmente iluminada a la derecha y título a la izquierda. La Tierra aparece en segundo plano sobre el título y se aleja al iniciar la lectura. En móvil queda a la izquierda del arco lunar. La Tierra gira sola con un halo atmosférico azul que se atenúa en el lado nocturno. Solo la Luna responde al arrastre. Mantener visibles el selector de idioma y la entrada al recorrido.
 
 ## Estilo e interacción
+
+En la entrada animada, la Tierra y la Luna aparecen en secuencia y el texto gana contraste hasta llegar al enlace de exploración. La Tierra sigue el plano lejano del cielo con un desplazamiento máximo de 7 px por eje (3 px en móvil). El modo reducido muestra directamente la composición final.
+
+El cierre reúne la firma orbital, la autoría y el repositorio sobre el cielo estrellado. Las fuentes se agrupan por archivo, fotografías y sonido. Los logotipos monocromos enlazan a las tecnologías utilizadas. La Tierra del Apollo 17 identifica el archivo de la misión.
 
 Entre el alunizaje y la caminata, una captura del Eagle acompaña dos opciones: pilotar el módulo o seguir leyendo. La invitación forma parte del capítulo del alunizaje. El símbolo orbital enmarca una abertura transparente al cambiar de página. La órbita naranja invierte el sentido al volver. Las cinco barras del sonido reaccionan a la mezcla del juego. Con movimiento reducido se omite la transición y las barras permanecen estáticas.
 
@@ -23,7 +27,7 @@ Los retratos, las miniaturas y las fotografías del regreso se funden con el fon
 Los vídeos muestran los controles bajo la imagen para dejar libres los subtítulos. El tiempo indica la posición en el fragmento. El selector ofrece ES, EN y — (sin subtítulos). Se puede volver a los controles nativos, que también funcionan sin JavaScript.
 
 - Fondo `#050505`, texto `#F2F0EB`, acentos `#FF5722`.
-- Cielo ilustrativo en tres planos sobre azul casi negro. El ratón desplaza las estrellas en sentido opuesto y realza su brillo local. La caminata lunar conserva el fondo negro y las estrellas regresan en los créditos. Sin movimiento con `prefers-reduced-motion`.
+- Cielo ilustrativo en cinco planos sobre azul casi negro: una franja diagonal de polvo y cuatro capas de estrellas. Hasta 1800 estrellas según el área de pantalla, con halos suaves y destellos reservados a las más luminosas. El ratón desplaza las estrellas en sentido opuesto y realza su brillo local. La caminata lunar conserva el fondo negro y las estrellas regresan en los créditos. Sin movimiento con `prefers-reduced-motion`.
 - El polvo interestelar y las agrupaciones estelares son ilustraciones generadas en Canvas, sin correspondencia con un mapa astronómico. El menú de capítulos permite pausar la animación del fondo y recuerda la elección en el navegador.
 - Space Grotesk para títulos, Inter para lectura e IBM Plex Mono para datos.
 - Desplazamiento nativo, foco visible y audio desactivado al inicio.

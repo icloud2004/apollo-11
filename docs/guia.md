@@ -62,6 +62,8 @@ NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content
 
 **Portada 3D:** Al entrar en pantalla se solicita WebGL 2. Con ahorro de datos o conexión 2G se elige la textura más pequeña. La pausa del cielo y el movimiento reducido conservan la esfera estática. Sin WebGL 2 o si falla la textura, la portada mantiene el cielo y el texto. La fotografía lunar se utiliza únicamente en el diagrama de trayectoria.
 
+La Tierra de portada reutiliza el modelo de EAGLE y sus mapas NASA Blue Marble y MODIS descritos arriba. Las copias de 768 × 384 px se redujeron con Sharp (WebP, calidad 86). Su giro y el movimiento de las nubes son ilustrativos. Solo la Luna se puede girar manualmente. Ambas comparten la preferencia de movimiento y la pausa del cielo.
+
 Texturas globales derivadas de [CGI Moon Kit, NASA/GSFC, Ernie Wright, LROC/ASU y LOLA](https://svs.gsfc.nasa.gov/4720/). Los WebP de 2048, 3072 y 4608 píxeles de ancho combinan el brillo de `lroc_color_poles_8k.tif` en el canal verde y las pendientes de `ldem_16_uint.tif` (0,5 m por unidad) en rojo y azul. Para calcular la pendiente horizontal se unen los extremos del mapa. El shader modifica las normales de la esfera para iluminar los cráteres. El relieve se exagera visualmente y no altera la silueta. La luz y el giro son ilustrativos, sin correspondencia con una fecha astronómica.
 
 `src/animations/moonRotation.ts` convierte los gestos en rotación horizontal libre e inclinación limitada a ±60°. El arrastre deja el encuadre intacto. Con movimiento reducido o el cielo pausado se puede explorar manualmente sin inercia ni giro automático.
@@ -147,3 +149,5 @@ El código se distribuye bajo [licencia MIT](../LICENSE). Las fotografías, grab
 `src/moon.webp`: [FullMoon2010](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg), Gregory H. Revera, 2010. Recorte, conversión a WebP y AVIF y sombreado mediante CSS y SVG. Las adaptaciones de la imagen se distribuyen bajo [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Es una ilustración fotográfica posterior a la misión.
 
 Retratos oficiales de la NASA (dominio público en EE. UU., recortados y convertidos a WebP): [Armstrong](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg), [Aldrin](https://commons.wikimedia.org/wiki/File:Buzz_Aldrin.jpg) y [Collins](https://commons.wikimedia.org/wiki/File:Michael_Collins_(S69-31742).jpg).
+
+Iconos de los créditos (`public/marks`): [Simple Icons v15](https://github.com/simple-icons/simple-icons/tree/15.0.0) y [Freesound](https://freesound.org/static/bw-frontend/public/favicons/safari-pinned-tab.fbadd92e6975.svg). Las marcas pertenecen a sus respectivos titulares. Para identificar el archivo de la misión se usa la fotografía de la Tierra del Apollo 17, siguiendo las [indicaciones de NASA sobre enlaces](https://www.nasa.gov/nasa-brand-center/#website-links).

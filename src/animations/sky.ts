@@ -15,9 +15,41 @@ const scenes: Record<string, [number, number]> = {
   credits: [0.8, 0.92],
 };
 
+// Estas pequeñas texturas se reutilizan en todos los fotogramas.
+function starHalo(tint: string, rays: boolean) {
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 64;
+  const brush = sprite.getContext('2d')!;
+  const halo = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
+  halo.addColorStop(0, tint);
+  halo.addColorStop(0.12, tint + '88');
+  halo.addColorStop(0.35, tint + '2b');
+  halo.addColorStop(0.7, tint + '09');
+  halo.addColorStop(1, tint + '00');
+  brush.fillStyle = halo;
+  brush.fillRect(0, 0, 64, 64);
+  if (rays) {
+    brush.translate(32, 32);
+    for (let i = 0; i < 4; i++) {
+      const ray = brush.createLinearGradient(0, 0, 0, 28);
+      ray.addColorStop(0, '#ffffffde');
+      ray.addColorStop(1, tint + '00');
+      brush.fillStyle = ray;
+      brush.beginPath();
+      brush.moveTo(-2, 0);
+      brush.lineTo(0, 28);
+      brush.lineTo(2, 0);
+      brush.fill();
+      brush.rotate(Math.PI / 2);
+    }
+  }
+  return sprite;
+}
+
 export function createSky() {
   const sky = document.querySelector<HTMLElement>('#space')!;
   const canvas = sky.querySelector('canvas')!;
+  const earth = document.querySelector<HTMLElement>('.earth')!;
   const ctx = canvas.getContext('2d');
   const toggle = document.querySelector<HTMLButtonElement>('#sky-toggle')!;
   if (!ctx) return () => {};
@@ -25,7 +57,14 @@ export function createSky() {
   dust.fetchPriority = 'low';
   dust.onload = schedule;
   dust.src = '/dust.webp';
-  const layers = [1, 0.52, 0.16].map((depth) => ({ depth, x: 0, y: 0 }));
+  const layers = [1, 0.62, 0.32, 0.15, 0.055].map((depth) => ({ depth, x: 0, y: 0 }));
+  const distant = layers[3];
+  const background = layers[4];
+  const palette = ['#acceff', '#f2f4ff', '#ffdbac'].map((tint) => ({
+    tint,
+    halo: starHalo(tint, false),
+    rays: starHalo(tint, true),
+  }));
   const stars: {
     x: number;
     y: number;
@@ -33,6 +72,8 @@ export function createSky() {
     radius: number;
     light: number;
     tint: string;
+    sprite?: HTMLCanvasElement;
+    extent: number;
   }[] = [];
   let width = 0,
     height = 0,
@@ -70,13 +111,21 @@ export function createSky() {
       layer.y += (targetY - layer.y) * ease;
       moving ||= Math.abs(layer.x - targetX) + Math.abs(layer.y - targetY) > 0.0005;
     }
+    // Usar la capa lejana para que la Tierra siga el fondo sin capturar el gesto.
+    if (chapter === 'apollo' && !still()) {
+      const depth = width < 700 ? 3 : 7;
+      earth.style.setProperty(
+        '--earth-offset',
+        `${(-distant.x * depth).toFixed(2)}px ${(-distant.y * depth).toFixed(2)}px`,
+      );
+    }
     ctx.clearRect(0, 0, width, height);
     ctx.globalAlpha = chapter === 'journey' ? 0.95 : 0.68;
     if (dust.naturalWidth)
       ctx.drawImage(
         dust,
-        -40 + 20 * Math.sin(time * 0.043) - layers[2].x * 14,
-        -35 + 15 * Math.sin(time * 0.032) - layers[2].y * 10,
+        -40 + 12 * Math.sin(time * 0.043) - background.x * 3,
+        -35 + 8 * Math.sin(time * 0.032) - background.y * 2,
         width + 80,
         height + 70,
       );
@@ -99,7 +148,12 @@ export function createSky() {
       const dx = sx - px,
         dy = sy - py;
       const glow = proximity * Math.max(0, 1 - (dx * dx + dy * dy) / 27000);
-      const pulse = star.light > 0.55 ? 0.095 * Math.sin(time * (0.5 + star.radius * 0.3) + star.x) : 0;
+      const pulse = star.light > 0.55 ? 0.035 * Math.sin(time * (0.4 + star.radius * 0.2) + star.x) : 0;
+      if (star.sprite) {
+        const r = star.extent * (1 + glow * 0.35);
+        ctx.globalAlpha = Math.min(1, star.light * 0.78 + glow * 0.45 + pulse);
+        ctx.drawImage(star.sprite, sx - r, sy - r, r * 2, r * 2);
+      }
       ctx.fillStyle = star.tint;
       ctx.globalAlpha = Math.min(0.97, star.light + glow * 0.42 + pulse);
       ctx.beginPath();
@@ -126,24 +180,42 @@ export function createSky() {
     let seed = 19690720;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     stars.length = 0;
-    const count = Math.min(950, Math.ceil((width * height) / (width < 700 ? 1150 : 1550)));
+    const count = Math.min(1800, Math.ceil((width * height) / (width < 700 ? 660 : 880)));
     const clusters = Array.from({ length: width < 700 ? 4 : 9 }, () => ({
       x: random() * width,
       y: random() * height,
       spread: 35 + random() * 95,
     }));
     for (let i = 0; i < count; i++) {
-      const layer = layers[i % 7 === 0 ? 0 : i % 7 < 3 ? 1 : 2];
-      const cluster = i % 4 === 3 ? clusters[Math.floor(random() * clusters.length)] : null;
+      const featured = i % 177 === 0;
+      const band = !featured && i % 4 === 1;
+      const layer = featured
+        ? layers[0]
+        : band
+          ? distant
+          : layers[i % 11 === 0 ? 1 : i % 3 === 0 ? 2 : 3];
+      const cluster = i % 8 === 3 ? clusters[Math.floor(random() * clusters.length)] : null;
       const offset = () => random() + random() + random() - 1.5;
       const tint = random();
+      const color = palette[tint < 0.32 ? 0 : tint > 0.89 ? 2 : 1];
+      const x = cluster ? cluster.x + offset() * cluster.spread : random() * (width + 110) - 55;
+      const y = band
+        ? ((x / width) * 0.64 + offset() * 0.18) * height + 40
+        : cluster
+          ? cluster.y + offset() * cluster.spread
+          : random() * (height + 80);
+      const radius = featured
+        ? 1.25 + random() * 0.35
+        : 0.31 + layer.depth * 0.63 + random() ** 3 * 0.56;
       stars.push({
-        x: cluster ? cluster.x + offset() * cluster.spread : random() * (width + 110) - 55,
-        y: cluster ? cluster.y + offset() * cluster.spread : random() * (height + 80),
+        x,
+        y,
         layer,
-        radius: 0.38 + 0.65 * layer.depth + random() ** 2 * 0.55,
-        light: 0.17 + layer.depth * 0.28 + random() * 0.34,
-        tint: tint < 0.32 ? '#adceff' : tint > 0.88 ? '#ffdfb7' : '#f2f0eb',
+        radius,
+        light: featured ? 0.96 : 0.24 + layer.depth * 0.35 + random() * 0.37,
+        tint: color.tint,
+        sprite: featured ? color.rays : radius > 0.86 ? color.halo : undefined,
+        extent: radius * (featured ? 10 : 6),
       });
     }
     schedule();
@@ -221,6 +293,7 @@ export function createSky() {
     toggle.toggleAttribute('data-paused', paused);
     toggle.textContent = (paused ? toggle.dataset.resume : toggle.dataset.pause)!;
     sky.toggleAttribute('data-static', still());
+    earth.style.removeProperty('--earth-offset');
     hovering = false;
     time = proximity = targetX = targetY = 0;
     for (const layer of layers) layer.x = layer.y = 0;
