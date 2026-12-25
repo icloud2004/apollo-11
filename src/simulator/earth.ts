@@ -63,7 +63,6 @@ const air =
 
 export function createEarth(fallbackUrl: string, redraw: () => void) {
   const globe = new T.Group();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
   try {
     paused = localStorage.getItem('apollo-sky') === 'paused';
@@ -169,3 +168,4 @@ export function createEarth(fallbackUrl: string, redraw: () => void) {
     },
   };
 }
+import { reduced } from '../scripts/motion';

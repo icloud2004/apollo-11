@@ -190,7 +190,7 @@ const crew = [
         width: min(38%, 39rem);
       }
     }
-    @media (prefers-reduced-motion: no-preference) {
+    :where(:scope:is(html[data-motion='full'] *)) {
       @supports (interpolate-size: allow-keywords) {
         details::details-content {
           interpolate-size: allow-keywords;
@@ -209,7 +209,7 @@ const crew = [
         }
       }
     }
-    @media (prefers-reduced-motion: reduce) {
+    :where(:scope:is(html[data-motion='reduce'] *)) {
       .cross {
         transition: none;
       }

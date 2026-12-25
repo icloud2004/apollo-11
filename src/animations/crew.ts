@@ -1,10 +1,15 @@
 import { gsap } from 'gsap';
+import { reduced } from '../scripts/motion';
 
 const crew = document.querySelector<HTMLElement>('.crew')!;
 const desktop = matchMedia('(min-width: 56rem)');
-const motion = gsap.matchMedia();
+let cleanup = reduced.matches ? alignProfiles() : animateProfiles();
+reduced.addEventListener('change', () => {
+  cleanup();
+  cleanup = reduced.matches ? alignProfiles() : animateProfiles();
+});
 
-motion.add('(prefers-reduced-motion: reduce)', () => {
+function alignProfiles() {
   function align(event: Event) {
     const item = event.target;
     if (item instanceof HTMLDetailsElement && item.open && item.contains(document.activeElement)) {
@@ -13,9 +18,9 @@ motion.add('(prefers-reduced-motion: reduce)', () => {
   }
   crew.addEventListener('toggle', align, true);
   return () => crew.removeEventListener('toggle', align, true);
-});
+}
 
-motion.add('(prefers-reduced-motion: no-preference)', () => {
+function animateProfiles() {
   let animation: gsap.core.Timeline | undefined;
   let previous: HTMLElement | undefined;
   let selected = crew.querySelector<HTMLDetailsElement>('details[open]');
@@ -100,4 +105,4 @@ motion.add('(prefers-reduced-motion: no-preference)', () => {
     crew.removeEventListener('click', change);
     finish();
   };
-});
+}

@@ -27,7 +27,7 @@ Los vídeos muestran los controles bajo la imagen para dejar libres los subtítu
 - El polvo interestelar y las agrupaciones estelares son ilustraciones generadas en Canvas, sin correspondencia con un mapa astronómico. El menú de capítulos permite pausar la animación del fondo y recuerda la elección en el navegador.
 - Space Grotesk para títulos, Inter para lectura e IBM Plex Mono para datos.
 - Desplazamiento nativo, foco visible y audio desactivado al inicio.
-- Respetar `prefers-reduced-motion` y conservar la narrativa sin animaciones.
+- En la barra, junto al sonido, el botón de estrellas abre Animaciones. Permite seguir `prefers-reduced-motion` (Automático, por defecto), activar los efectos o reducirlos. La preferencia `apollo-motion` se comparte entre idiomas y con EAGLE. La pausa del cielo es independiente. El toque ilumina y desplaza las estrellas sin capturar el gesto.
 
 ## Composición y escala
 

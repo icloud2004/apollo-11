@@ -2,7 +2,6 @@
 export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement, mix?: GainNode) {
   const bars = Array.from(toggle.querySelectorAll<SVGPathElement>('path[data-height]'));
   const heights = bars.map((bar) => Number(bar.dataset.height));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const bins = new Uint8Array(512);
   const bands = [1, 3, 6, 13, 32, 90];
   let context: AudioContext | undefined = mix?.context as AudioContext | undefined;
@@ -90,3 +89,4 @@ export function setupMeter(audio: HTMLAudioElement, toggle: HTMLButtonElement, m
     start();
   };
 }
+import { reduced } from './motion';

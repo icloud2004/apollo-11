@@ -2,7 +2,6 @@ import * as T from 'three';
 
 // Se dibuja en el mismo pase que el resto del paisaje, detrás de la Tierra.
 export function starfield(scene: T.Scene, camera: T.OrthographicCamera) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false;
   try {
     paused = localStorage.getItem('apollo-sky') === 'paused';
@@ -104,3 +103,4 @@ export function starfield(scene: T.Scene, camera: T.OrthographicCamera) {
     scene.add(streak);
   }
 }
+import { reduced } from '../scripts/motion';

@@ -2,7 +2,6 @@ import * as T from 'three';
 
 // Solo modifica la presentación. El empuje, las colisiones y el récord usan el estado físico.
 export function flightEffects(ship: T.Group, flame: T.Mesh<T.BufferGeometry, T.ShaderMaterial>) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const glow = new T.PointLight(0xffad62, 0, 10, 1.5);
   glow.position.set(0, -2.48, 1.24);
   ship.add(glow);
@@ -90,3 +89,4 @@ export function flightEffects(ship: T.Group, flame: T.Mesh<T.BufferGeometry, T.S
   }
   return { reset, update };
 }
+import { reduced } from '../scripts/motion';

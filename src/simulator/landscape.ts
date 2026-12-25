@@ -140,7 +140,6 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
     new T.PointsMaterial({ color: 0xf5ecdc, size: 2, transparent: true, depthWrite: false }),
   );
   dust.frustumCulled = false;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const shadow = new T.Mesh(
     new T.PlaneGeometry(1, 1),
     new T.ShaderMaterial({
@@ -233,3 +232,4 @@ export function landscape(scene: T.Scene, earthUrl: string, redraw: () => void) 
     grains.needsUpdate = true;
   };
 }
+import { reduced } from '../scripts/motion';

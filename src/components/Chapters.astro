@@ -60,6 +60,28 @@ const number = (n: number) => String(n).padStart(2, '0');
         ))}
       </svg>
     </button>
+    <button
+      id="motion-toggle"
+      type="button"
+      popovertarget="motion-panel"
+      aria-label={t.page.motion}
+      title={t.page.motion}
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M10 4C11 10 12 11 18 12C12 13 11 14 10 20C9 14 8 13 2 12C8 11 9 10 10 4Z" />
+        <path d="M19 2v5m-2.5-2.5h5M19 17v4m-2-2h4" />
+      </svg>
+    </button>
     <nav aria-label={t.page.language}>
       <a
         lang="es"
@@ -108,6 +130,26 @@ const number = (n: number) => String(n).padStart(2, '0');
     </a>
   ))}
   <p class="met-key">MET · {t.page.met}</p>
+</nav>
+<div id="motion-panel" popover="auto">
+  <fieldset id="motion-mode">
+    <legend>{t.page.motion}</legend>
+    {(
+      [
+        ['auto', t.page.automatic],
+        ['full', t.page.fullMotion],
+        ['reduce', t.page.lessMotion],
+      ] as const
+    ).map(([value, label]) => (
+      <label>
+        <input type="radio" name="motion" value={value} checked={value === 'auto'} />
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="m3 9 4 4 8-8" stroke="currentColor" stroke-width="2" />
+        </svg>
+        {label}
+      </label>
+    ))}
+  </fieldset>
   <button
     id="sky-toggle"
     hidden
@@ -117,12 +159,35 @@ const number = (n: number) => String(n).padStart(2, '0');
   >
     {t.page.pauseSky}
   </button>
-</nav>
+</div>
 
 <script>
   import { createSky } from '../animations/sky';
+  import { reduced as reducedMotion } from '../scripts/motion';
 
   const setChapter = createSky();
+  const motionPanel = document.querySelector<HTMLElement>('#motion-panel')!;
+  const motionButton = document.querySelector<HTMLButtonElement>('#motion-toggle')!;
+  // WebKit puede dejar el foco en body al pulsar una opción con el ratón.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !motionPanel.matches(':popover-open')) return;
+    event.preventDefault();
+    motionPanel.hidePopover();
+    motionButton.focus({ preventScroll: true });
+  });
+  function placePanel() {
+    const rect = motionButton.getBoundingClientRect();
+    motionPanel.style.top = `${rect.bottom + 6}px`;
+    motionPanel.style.left = `${Math.max(12, Math.min(innerWidth - motionPanel.offsetWidth - 12, rect.left + rect.width / 2 - motionPanel.offsetWidth / 2))}px`;
+  }
+  motionPanel.addEventListener('toggle', () => {
+    if (!motionPanel.matches(':popover-open')) return;
+    placePanel();
+    motionPanel.querySelector<HTMLInputElement>('input:checked')?.focus({ preventScroll: true });
+  });
+  window.addEventListener('resize', () => {
+    if (motionPanel.matches(':popover-open')) placePanel();
+  });
   const bar = document.querySelector<HTMLElement>('#chapter-bar')!;
   const menu = document.querySelector<HTMLElement>('#chapters')!;
   const name = bar.querySelector<HTMLElement>('.chapter-name')!;
@@ -146,7 +211,6 @@ const number = (n: number) => String(n).padStart(2, '0');
   });
 
   let active = -1;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function stopTitleMotion() {
     for (const element of [name, count]) {
       element.getAnimations().forEach((animation) => animation.cancel());
@@ -288,7 +352,8 @@ const number = (n: number) => String(n).padStart(2, '0');
     position: relative;
     font-weight: 600;
   }
-  #ambience:not([hidden]) {
+  #ambience:not([hidden]),
+  #motion-toggle {
     display: grid;
     place-items: center;
     margin-left: auto;
@@ -306,16 +371,27 @@ const number = (n: number) => String(n).padStart(2, '0');
     transform-origin: center;
     transition: transform 110ms linear;
   }
-  @media (prefers-reduced-motion: reduce) {
+  :where(html[data-motion='reduce']) {
     #ambience path {
       transform: none !important;
       transition: none;
     }
   }
-  #chapter-bar #ambience:not([hidden]) + nav {
+  #chapter-bar #motion-toggle + nav,
+  #ambience:not([hidden]) + #motion-toggle {
     margin-left: 0;
   }
-  @media (max-width: 440px) {
+  #motion-toggle {
+    color: var(--moon);
+  }
+  #motion-toggle[data-mode='reduce'] {
+    color: #a1a9b3;
+  }
+  #motion-toggle[data-mode='full'],
+  #motion-toggle:hover {
+    color: var(--signal);
+  }
+  @media (max-width: 510px) {
     #chapter-bar:has(#ambience:not([hidden])) .brand span {
       display: none;
     }
@@ -324,7 +400,7 @@ const number = (n: number) => String(n).padStart(2, '0');
       overflow: hidden;
     }
   }
-  @media (max-width: 380px) {
+  @media (max-width: 430px) {
     #chapter-bar:has(#ambience:not([hidden])):has(.chapter-status:not([hidden])) .brand {
       display: none;
     }
@@ -440,9 +516,69 @@ const number = (n: number) => String(n).padStart(2, '0');
   #chapters button {
     font-size: 2rem;
   }
-  #chapters #sky-toggle {
+  #motion-panel {
+    position: fixed;
+    inset: var(--bar) auto auto 0;
+    box-sizing: border-box;
+    width: min(16rem, 100vw - 24px);
+    max-height: calc(100dvh - var(--bar) - 3rem);
+    margin: 0;
+    padding: 1rem 1.2rem 0.6rem;
+    background: rgb(3 7 14 / 96%);
+    color: var(--moon);
+    font: 0.94rem var(--body);
+    border: 1px solid #ffffff26;
+    box-shadow: 0 12px 32px #0005;
+  }
+  #motion-mode {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  #motion-mode legend {
+    padding: 0 0 0.6rem;
+    font-weight: 600;
+  }
+  #motion-mode label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.65rem;
+    color: var(--secondary);
+    cursor: pointer;
+  }
+  #motion-mode input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  #motion-mode label:has(:focus-visible) {
+    outline: 2px solid currentColor;
+  }
+  #motion-mode label:has(:checked),
+  #motion-mode label:hover {
+    color: var(--moon);
+  }
+  #motion-mode svg {
+    color: var(--signal);
+    visibility: hidden;
+  }
+  #motion-mode :checked + svg {
+    visibility: visible;
+  }
+  #motion-panel #sky-toggle {
     background: transparent;
     border: 0;
+    border-top: 1px solid #ffffff30;
+    width: 100%;
+    text-align: left;
+    margin-top: 0.35rem;
     padding: 0;
     min-height: 44px;
     color: var(--secondary);
@@ -457,7 +593,7 @@ const number = (n: number) => String(n).padStart(2, '0');
   #sky-toggle[data-paused]::before {
     content: '▷';
   }
-  #chapters #sky-toggle:hover {
+  #motion-panel #sky-toggle:hover {
     color: var(--moon);
   }
   #chapters a {
@@ -537,15 +673,24 @@ const number = (n: number) => String(n).padStart(2, '0');
       font-size: 0.78rem;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    #chapters:popover-open {
-      animation: chapter-entry var(--duration) ease-out;
+  @media (max-width: 359px) {
+    #chapter-bar .bar-inner {
+      padding-inline: 0.625rem;
     }
-    @keyframes chapter-entry {
-      from {
-        transform: translateX(1.25rem);
-        opacity: 0.8;
-      }
+    #chapter-bar .chapter-status:has(.met:not([hidden])) .chapter-name {
+      display: none;
+    }
+    .met abbr {
+      display: block;
+    }
+  }
+  :where(html[data-motion='full']) #chapters:popover-open {
+    animation: chapter-entry var(--duration) ease-out;
+  }
+  @keyframes chapter-entry {
+    from {
+      transform: translateX(1.25rem);
+      opacity: 0.8;
     }
   }
 </style>

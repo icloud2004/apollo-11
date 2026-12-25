@@ -195,7 +195,7 @@ body {
 .moon[data-rendered] canvas {
   opacity: 1;
 }
-@media (prefers-reduced-motion: reduce) {
+:where(html[data-motion='reduce']) {
   .moon canvas {
     transition: none;
   }
@@ -351,10 +351,10 @@ a:active {
   color: var(--secondary);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+html[data-motion='full'] {
+  scroll-behavior: smooth;
+}
+:where(html[data-motion='full']) {
   .explore:is(:hover, :focus-visible) svg {
     translate: 0 3px;
   }
@@ -371,13 +371,9 @@ html[data-measuring] {
   scroll-behavior: auto !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-  :root {
-    --duration: 0ms;
-  }
+html[data-motion='reduce'] {
+  scroll-behavior: auto !important;
+  --duration: 0ms;
 }
 
 :focus-visible {
@@ -470,7 +466,7 @@ footer.container {
   color: var(--moon);
   text-decoration-color: currentColor;
 }
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-motion='full']) {
   :is(main, footer) a[href^='https://'],
   :is(main, footer) a[href^='https://']::after {
     transition:

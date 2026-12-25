@@ -127,7 +127,7 @@ const t = messages[language].launch;
       mask-image: linear-gradient(transparent 25%, black 75%);
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  :where(html[data-motion='reduce']) {
     #launch::before {
       opacity: 0.4;
     }

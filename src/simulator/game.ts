@@ -433,7 +433,7 @@ export function simulate() {
         render();
       }
       impact = reason ? Math.min(1, Math.hypot(vy, vx) / 10 + 0.18) : 0;
-      if (y > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+      if (y > 0 || reduced.matches) return finish();
       contact = 0;
       function touchdown(stamp: number) {
         const delta = Math.min(0.08, (stamp - last) / 1000);
@@ -500,3 +500,4 @@ export function simulate() {
   renderer.setSize(innerWidth, innerHeight, false);
   reset(false);
 }
+import { reduced } from '../scripts/motion';

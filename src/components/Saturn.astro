@@ -202,7 +202,7 @@ const parts = [
     .stage.selected {
       filter: brightness(1.12);
     }
-    @media (prefers-reduced-motion: no-preference) {
+    :where(:scope:is(html[data-motion='full'] *)) {
       .stage,
       .leader {
         transition:
@@ -277,7 +277,7 @@ const parts = [
       color: var(--signal);
       font-size: 1.2rem;
     }
-    @media (prefers-reduced-motion: no-preference) {
+    :where(:scope:is(html[data-motion='full'] *)) {
       .notes a span {
         transition: translate 180ms ease-out;
       }
