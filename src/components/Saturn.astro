@@ -331,7 +331,7 @@ const parts = [
         scroll-margin-top: 43svh;
       }
     }
-    @media (max-height: 650px) {
+    @media (max-height: 650px) and (max-width: 720px) {
       .notes a {
         display: inline-flex;
       }
@@ -362,7 +362,7 @@ const parts = [
         scroll-margin-top: 0;
       }
     }
-    @media (orientation: landscape) and (min-width: 600px) and (max-height: 530px) {
+    @media (orientation: landscape) and (min-width: 600px) and (max-width: 720px) and (max-height: 530px) {
       .explorer {
         display: grid;
         grid-template-columns: 36% 1fr;
@@ -383,6 +383,26 @@ const parts = [
       .notes a {
         display: none;
         scroll-margin-top: 0;
+      }
+    }
+    @media (width > 720px) {
+      .explorer {
+        grid-template-columns: minmax(0, 1fr) 45%;
+      }
+      .notes {
+        grid-area: 1 / 1;
+      }
+      .diagram {
+        grid-area: 1 / 2;
+        width: min(100%, 37svh, (100svh - var(--bar) - 1rem) * 340 / 760);
+      }
+      :where(:scope:is(html[data-motion='full'] *)) {
+        svg .stage.selected ~ .stage {
+          opacity: 0.16;
+        }
+        svg:has(.selected) .stage:has(~ .stage.selected) {
+          opacity: 0.7;
+        }
       }
     }
   }

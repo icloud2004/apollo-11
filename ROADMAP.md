@@ -42,3 +42,4 @@
 - [x] Retirar la foto de portada y conservar el modelo 3D estático al pausar el cielo.
 - [x] Girar la superficie lunar con el ratón o el dedo y explorar la cara oculta.
 - [x] Elegir y guardar el nivel de animación y explorar el cielo con gestos táctiles.
+- [x] Sincronizar el Saturn V en escritorio y el recorrido Tierra-Luna en móvil con la lectura de cada bloque.

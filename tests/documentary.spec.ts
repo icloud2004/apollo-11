@@ -336,6 +336,39 @@ for (const lang of ['es', 'en']) {
       await expect(sky).toHaveCSS('opacity', '0.8');
     });
 
+    test('lectura en ambos sentidos: Saturn V en PC y trayectoria en móvil', async ({
+      page,
+      isMobile,
+    }) => {
+      if (!isMobile) await page.setViewportSize({ width: 1280, height: 600 });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await expect(page.locator('#craft')).toBeVisible();
+      const blocks = page.locator(isMobile ? '.milestones section' : '.notes section');
+      const diagram = page.locator(isMobile ? '.orbit' : '.diagram');
+      for (const i of isMobile ? [0, 1, 2, 1] : [0, 1, 2, 3, 1]) {
+        const block = blocks.nth(i);
+        await block.evaluate((el, mobile) => {
+          window.scrollBy({
+            top: el.getBoundingClientRect().top - innerHeight * (mobile ? 0.63 : 0.09),
+            behavior: 'instant',
+          });
+        }, isMobile);
+        await expect(diagram).toBeInViewport({ ratio: 0.98 });
+        if (isMobile) {
+          await expect(page.locator('.flight-event')).toHaveText(await block.locator('h3').innerText());
+          await expect
+            .poll(async () => Number(await page.locator('#travelled').getAttribute('stroke-dashoffset')))
+            .toBeCloseTo(1 - i / 2, 1);
+        } else {
+          await expect(page.locator('.diagram .stage.selected')).toHaveAttribute(
+            'data-stage',
+            (await block.getAttribute('id'))!,
+          );
+          expect((await diagram.boundingBox())!.x).toBeGreaterThan(640);
+        }
+      }
+    });
+
     test('trayectoria y movimiento reducido', async ({ page }) => {
       const craft = page.locator('#craft');
       await expect(craft).toBeHidden();
