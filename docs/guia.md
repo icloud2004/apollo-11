@@ -14,6 +14,8 @@ El SVG del Saturn V es una ilustración original con proporciones aproximadas. R
 
 ### Carga de las animaciones
 
+`src/animations/sky.ts` distribuye hasta 1800 estrellas en cuatro planos con velocidades distintas. Un quinto plano contiene una franja de polvo generada por `src/pages/dust.webp.ts` a 768 × 432 px. Canvas reutiliza seis texturas para los halos y destellos en tres tonos. La distribución es ilustrativa y no reproduce el cielo de julio de 1969.
+
 Astro genera `/dust.webp` con Sharp durante la compilación. La textura conserva la semilla y los cinco niveles de ruido del polvo estelar. El navegador la solicita con prioridad baja y Canvas la mueve junto con las estrellas. Si la imagen tarda en llegar, las estrellas se dibujan igualmente.
 
 En `src/animations/chapters.ts`, `IntersectionObserver` prepara cada título y bloque de texto al acercarse a la pantalla. Al activar el movimiento reducido se cancelan las observaciones y se restaura el texto original.
@@ -58,7 +60,7 @@ La [reseña de Apollo 11 de la NASA](https://www.nasa.gov/wp-content/uploads/sta
 
 NASA SP-4029: alturas y motores de [S-IC y S-II](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-11_Launch_Vehicle-Spacecraft_Key_Facts.htm) y [S-IVB](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-12_Launch_Vehicle-Spacecraft_Key_Facts.htm). Se convirtieron los pies a metros (× 0,3048) y las [masas totales de las etapas](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm) de libras a toneladas (× 0,00045359237). Las tres masas corresponden al mismo instante, 6,4 segundos antes del despegue. La [cronología](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) permite calcular los intervalos hasta el apagado de los últimos motores de cada etapa, redondeados al segundo.
 
-### Mapa de la Base de la Tranquilidad
+### Tierra y Luna en la portada
 
 **Portada 3D:** Al entrar en pantalla se solicita WebGL 2. Con ahorro de datos o conexión 2G se elige la textura más pequeña. La pausa del cielo y el movimiento reducido conservan la esfera estática. Sin WebGL 2 o si falla la textura, la portada mantiene el cielo y el texto. La fotografía lunar se utiliza únicamente en el diagrama de trayectoria.
 
@@ -68,7 +70,7 @@ Texturas globales derivadas de [CGI Moon Kit, NASA/GSFC, Ernie Wright, LROC/ASU 
 
 `src/animations/moonRotation.ts` convierte los gestos en rotación horizontal libre e inclinación limitada a ±60°. El arrastre deja el encuadre intacto. Con movimiento reducido o el cielo pausado se puede explorar manualmente sin inercia ni giro automático.
 
-Las métricas de la fase 19 corresponden a la versión anterior de la portada (commit `150221c`).
+### Mapa de la Base de la Tranquilidad
 
 Fuente: [CGI Moon Kit, NASA Scientific Visualization Studio, Ernie Wright, LROC/ASU](https://svs.gsfc.nasa.gov/4720/). Del mosaico cilíndrico `lroc_color_poles_8k.tif` (8192 × 4096, meridiano central 0°) se extrajo un recorte de 1536 × 1024 desde el píxel (3862, 1521), convertido a escala de grises, normalizado y comprimido en WebP.
 
