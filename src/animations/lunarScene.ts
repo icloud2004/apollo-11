@@ -95,7 +95,7 @@ export async function createLunarScene(
     if (!active || lost) return;
     const delta = Math.max(0, Math.min(100, now - last));
     last = now;
-    const delay = spin.update(now, delta / 1000, rotating);
+    const delay = spin.update(delta / 1000, rotating);
     if (delay === 0) redraw();
     else if (delay !== Infinity) timer = window.setTimeout(redraw, delay ?? (compact ? 55 : 40));
     if (portrait.matches) light.set(-0.32, 0.95, 0.09);
