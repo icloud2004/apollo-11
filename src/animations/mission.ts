@@ -24,7 +24,8 @@ const effects = gsap.matchMedia();
 function syncMotion() {
   effects.revert();
   if (!reduced.matches) {
-    effects.add('(min-height: 531px)', animateJourney);
+    effects.add('(min-height: 531px) and (width > 820px)', () => animateJourney(false));
+    effects.add('(min-height: 531px) and (max-width: 820px)', () => animateJourney(true));
     effects.add('all', animateTotals);
     effects.add('all', animateChapters);
     effects.add('all', animateDocumentary);
