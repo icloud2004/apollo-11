@@ -138,10 +138,18 @@ body {
 }
 
 .cover {
-  background: radial-gradient(ellipse 58% 85% at 86% 52%, rgb(0 0 0 / 60%), transparent);
   position: relative;
   isolation: isolate;
-  overflow: clip;
+  overflow-x: clip;
+}
+/* La sombra termina en el cielo, más allá del límite del capítulo. */
+.cover::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 -40%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 60.714% at 86% 37.143%, rgb(0 0 0 / 60%), transparent);
 }
 
 .moon-hit {
@@ -408,6 +416,7 @@ a {
 }
 
 .timeline {
+  position: relative;
   padding-block: var(--chapter-space) 0;
 }
 
@@ -529,9 +538,10 @@ footer a span {
 }
 
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
-  .cover {
+  .cover::before {
+    bottom: -10%;
     background: radial-gradient(
-      circle min(88vw, 54svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12% + min(67.5vw, 41.5svh)),
+      circle min(88vw, 54svh) at calc(12% + min(67.5vw, 41.5svh)) calc(12svh + min(67.5vw, 41.5svh)),
       rgb(0 0 0 / 60%),
       transparent
     );
